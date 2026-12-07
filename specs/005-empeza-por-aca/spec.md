@@ -57,8 +57,8 @@ visibles y hablados son como en la spec 001.
    `Moneda` y `Vencimiento`, aparece `Guardar` junto a `Ahora no` y el foco va a
    `Acreedor`. Se puede cambiar de opción sin perder lo escrito.
 6. **Dado** los campos, **cuando** se ven, **entonces** `Acreedor` tiene la ayuda
-   `Por ejemplo: Banco Galicia, el almacén, mi hermana`, `Moneda` viene en
-   `Pesos` y se puede cambiar a `Dólares`, y `Vencimiento` viene vacío.
+   `Por ejemplo: Banco Galicia, el almacén, mi hermana`, `Moneda` viene sin
+   elegir y se elige entre `Pesos` y `Dólares`, y `Vencimiento` viene vacío.
 
 ### Guardar
 
@@ -78,10 +78,16 @@ visibles y hablados son como en la spec 001.
 ### Saltear y errores
 
 10. **Dado** la ventana abierta, con o sin opción elegida, **cuando** se toca
-    `Ahora no` o se presiona `Escape`, **entonces** se cierra sin guardar nada,
-    Inicio queda vacío como hoy y el foco va al botón +. No vuelve a aparecer
-    hasta la próxima vez que se entre con la app vacía.
-11. **Dado** un campo vacío o inválido, **cuando** se intenta guardar,
+    `Ahora no` o se presiona `Escape`, **entonces** aparece el aviso `La moneda
+    va a quedar en pesos. La podés cambiar después.` con `Seguir` y `Volver`, y
+    el foco va al aviso.
+11. **Dado** el aviso, **cuando** se toca `Seguir`, **entonces** la ventana se
+    cierra sin guardar nada, Inicio queda vacío como hoy y el foco va al botón +.
+    No vuelve a aparecer hasta la próxima vez que se entre con la app vacía.
+    **Cuando** se toca `Volver` o se presiona `Escape`, **entonces** el aviso se
+    cierra, la ventana sigue con lo elegido y lo escrito, y el foco vuelve a
+    `Ahora no`.
+12. **Dado** un campo vacío o inválido, **cuando** se intenta guardar,
     **entonces** no se guarda nada, cada campo dice qué le falta, el foco va al
     primero con error y lo escrito se conserva.
 
@@ -103,11 +109,11 @@ Ver `docs/sdd/accesibilidad.md`.
 | 1.3.1 Info y relaciones | Escuchar la pregunta y que las seis opciones son un grupo del que se elige una; escuchar cada campo con su nombre y su ayuda | Recorrer con lector de pantalla |
 | 1.4.3 y 1.4.11 Contraste | Leer los textos y distinguir la opción elegida, campos, botones y foco | Revisar el contraste a mano |
 | 1.4.10 Reflow | Usar la ventana a 320 px sin scroll horizontal | Achicar la ventana a 320 px |
-| 2.1.1 Teclado | Elegir una opción, completar, guardar y saltear sin mouse (criterios 5, 7 y 10) | Hacer el recorrido con teclado |
-| 2.4.3 Orden del foco | Saber dónde queda el foco en cada paso (criterios 1, 5, 8, 10 y 11) | Recorrer los criterios con teclado |
+| 2.1.1 Teclado | Elegir una opción, completar, guardar y saltear sin mouse (criterios 5, 7, 10 y 11) | Hacer el recorrido con teclado |
+| 2.4.3 Orden del foco | Saber dónde queda el foco en cada paso (criterios 1, 5, 8, 10, 11 y 12) | Recorrer los criterios con teclado |
 | 2.4.7 y 2.4.11 Foco visible y no tapado | Ver siempre dónde está el foco | Recorrer con `Tab` |
 | 2.5.8 Tamaño del objetivo | Tocar cada opción y `Ahora no` sin errar | Usarlo con el dedo en un teléfono |
-| 3.3.1 y 3.3.3 Errores | Saber qué campo falló y cómo corregirlo (criterio 11) | Guardar con campos vacíos |
+| 3.3.1 y 3.3.3 Errores | Saber qué campo falló y cómo corregirlo (criterio 12) | Guardar con campos vacíos |
 | 4.1.2 Nombre, función, valor | Escuchar qué opción está elegida | Elegir una opción con lector de pantalla |
 | 4.1.3 Mensajes de estado | Enterarse de que se guardó sin perder el foco (criterio 8) | Guardar con lector de pantalla |
 
@@ -123,7 +129,9 @@ Ver `docs/sdd/accesibilidad.md`.
 | Ayuda de Acreedor | `Por ejemplo: Banco Galicia, el almacén, mi hermana` |
 | Opciones de moneda | `Pesos` · `Dólares` |
 | Botones | `Guardar` · `Ahora no` |
-| Errores por campo | `Escribí el acreedor.` · `Ingresá un monto válido.` · `Ingresá una fecha válida.` |
+| Aviso al saltear | `La moneda va a quedar en pesos. La podés cambiar después.` |
+| Botones del aviso | `Seguir` · `Volver` |
+| Errores por campo | `Escribí el acreedor.` · `Ingresá un monto válido.` · `Elegí la moneda.` · `Ingresá una fecha válida.` |
 | Mensaje al guardar | `Listo, ya lo cargaste. Vence el 10 de diciembre de 2026.` |
 | Error al guardar | `No pudimos guardarlo. Intentá de nuevo.` |
 
