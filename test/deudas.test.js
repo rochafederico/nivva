@@ -6,6 +6,7 @@ import { listMontos } from '../src/features/montos/montoRepository.js';
 import { getDB } from '../src/shared/database/initDB.js';
 import { getInitials, getAvatarClasses, getTipoIcon, getEstado, formatDate, DebtRowItem } from '../src/features/deudas/components/DebtRowItem.js';
 
+import { testDebtRowItemBadgeSoloVencido } from './debt-row-badge.test.js';
 // Import DebtDetailModal component
 import '../src/features/deudas/components/DebtDetailModal.js';
 import '../src/features/montos/components/DuplicateMontoModal.js';
@@ -1191,7 +1192,7 @@ async function testDebtRowItem() {
         tipoDeuda: 'Prestamo',
         monto: 1000,
         moneda: 'ARS',
-        vencimiento: '2026-12-01',
+        vencimiento: '2099-12-01',
         pagado: false,
         _reload: () => {},
         _onRowClick: () => {},
@@ -1238,7 +1239,7 @@ async function testDebtRowItem() {
 
     // Fecha corta sin año ni ícono
     assert(tr.querySelector('i.bi-calendar3') === null, 'La fecha no lleva ícono de calendario');
-    assert(tr.textContent.includes('01 dic') && !tr.textContent.includes('01/12/2026'), 'Fecha corta "01 dic"');
+    assert(tr.textContent.includes('01 dic') && !tr.textContent.includes('01/12/2099'), 'Fecha corta "01 dic"');
 
     // Un solo control por fila: sin chevron; el título es el botón que abre el detalle
     assert(tr.querySelector('i.bi-chevron-right') === null, 'No debe mostrar chevron');
@@ -1263,18 +1264,6 @@ async function testDebtRowItem() {
     assert(typeof row._renderEstadoPagoCard === 'function', 'Debe exponer _renderEstadoPagoCard en el row');
 
     document.body.removeChild(table);
-}
-
-// ===================================================================
-// DebtRowItem: badge solo cuando aporta información (vencido); pagado lo indica el switch
-// ===================================================================
-async function testDebtRowItemBadgeSoloVencido() {
-    console.log('  DebtRowItem: sin badge Pagado/Pendiente; solo Vencido');
-    const base = { id: 9001, acreedor: 'Badge Test', monto: 10, moneda: 'ARS', _onRowClick: () => {} };
-    const pagado = new DebtRowItem({ ...base, vencimiento: '2000-01-01', pagado: true }, { showDetailAction: true }).element;
-    assert(pagado.querySelector('.badge') === null, 'Un monto pagado no muestra badge (lo indica el switch)');
-    const vencido = new DebtRowItem({ ...base, vencimiento: '2000-01-01', pagado: false }, { showDetailAction: true }).element;
-    assert(vencido.querySelector('.badge')?.textContent === 'Vencido', 'Un monto impago vencido muestra "Vencido"');
 }
 
 export const tests = [
