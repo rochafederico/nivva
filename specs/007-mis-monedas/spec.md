@@ -24,11 +24,12 @@ paso cuando se rehaga.
 - Incluye: la ventana "Mis monedas" desde `Configuración`; elegir entre
   Pesos, Dólares, Euros y Reales; agregar monedas propias con nombre y signo;
   cambiar el nombre y el signo; dejar de usar una moneda sin montos ni
-  ingresos; el aviso de que queda en pesos si no se configura; ver el nombre
+  ingresos; elegir la moneda principal, la que muestran los indicadores del
+  Inicio; el aviso de que queda en pesos si no se configura; ver el nombre
   en el campo `Moneda` y el signo en cada cifra.
-- No incluye: cambiar "Empezá por acá" (lo hace la 005), cambiar los
-  indicadores del Inicio (siguen en pesos), una moneda principal, tipos de
-  cambio ni convertir entre monedas, ni borrar una moneda propia de la lista.
+- No incluye: cambiar "Empezá por acá" (lo hace la 005), cambiar qué
+  muestra la Deuda total (sigue separada por moneda), tipos de cambio ni
+  convertir entre monedas, ni borrar una moneda propia de la lista.
 
 ## Criterios de aceptación
 
@@ -57,8 +58,11 @@ la primera vez que se abre esta versión.
 4. **Dado** la lista, **cuando** se marca o desmarca una casilla con el dedo,
    el mouse o `Espacio`, **entonces** cambia y no se guarda hasta tocar
    `Guardar`.
-5. **Dado** `Pesos`, **cuando** se ve, **entonces** está marcada, no se puede
-   desmarcar y dice `Por ahora, pesos queda siempre.`
+5. **Dado** la lista, **cuando** se ve, **entonces** una sola moneda marcada
+   dice `Principal` junto a su nombre y no se puede desmarcar. Arranca en
+   `Pesos`. Cada otra moneda marcada tiene `Hacer principal`: al tocarlo pasa
+   a ser la principal, la anterior deja de serlo y el foco queda en la nueva.
+   Si se desmarca una moneda, su `Hacer principal` desaparece.
 6. **Dado** una moneda con al menos un monto o un ingreso cargado, **cuando**
    se ve, **entonces** está marcada, no se puede desmarcar y dice
    `La usás en lo que ya cargaste.`
@@ -100,8 +104,16 @@ la primera vez que se abre esta versión.
     `Escape`, **entonces** la ventana se cierra sin guardar y el foco vuelve a
     `Mis monedas`.
 15. **Dado** una copia de seguridad, **cuando** se hace, **entonces** incluye
-    las monedas. **Cuando** se restaura una hecha antes de esta versión,
-    **entonces** quedan `Pesos` y `Dólares` y las que usen sus datos.
+    las monedas y cuál es la principal. **Cuando** se restaura una hecha antes de esta versión,
+    **entonces** quedan `Pesos` y `Dólares` y las que usen sus datos, con
+    `Pesos` como principal.
+
+### Moneda principal en el Inicio
+
+16. **Dado** una moneda principal guardada, **cuando** se ve el Inicio,
+    **entonces** los indicadores muestran las cifras con el signo de esa
+    moneda y suman solo lo cargado en ella, sin convertir las otras. Si no
+    hay nada cargado en ella, muestran cero con su signo.
 
 ## Escenarios
 
@@ -120,12 +132,12 @@ Ver `docs/sdd/accesibilidad.md`.
 | 1.3.1 Info y relaciones | Escuchar que las monedas son un grupo de casillas y cada una con su nombre, su signo y su ayuda | Recorrer con lector de pantalla |
 | 1.4.3 y 1.4.11 Contraste | Leer los textos y distinguir casillas marcadas, bloqueadas y el foco | Revisar el contraste a mano |
 | 1.4.10 Reflow | Usar la ventana a 320 px sin scroll horizontal | Achicar la ventana a 320 px |
-| 2.1.1 Teclado | Marcar, agregar, cambiar, guardar y salir sin mouse (criterios 4, 7 a 11, 13 y 14) | Hacer el recorrido con teclado |
-| 2.4.3 Orden del foco | Saber dónde queda el foco en cada paso (criterios 1, 7, 8, 10, 11, 13 y 14) | Recorrer los criterios con teclado |
+| 2.1.1 Teclado | Marcar, elegir la principal, agregar, cambiar, guardar y salir sin mouse (criterios 4, 5, 7 a 11, 13 y 14) | Hacer el recorrido con teclado |
+| 2.4.3 Orden del foco | Saber dónde queda el foco en cada paso (criterios 1, 5, 7, 8, 10, 11, 13 y 14) | Recorrer los criterios con teclado |
 | 2.4.7 y 2.4.11 Foco visible y no tapado | Ver siempre dónde está el foco | Recorrer con `Tab` |
-| 2.5.8 Tamaño del objetivo | Tocar cada casilla y `Cambiar` sin errar | Usarlo con el dedo en un teléfono |
+| 2.5.8 Tamaño del objetivo | Tocar cada casilla, `Hacer principal` y `Cambiar` sin errar | Usarlo con el dedo en un teléfono |
 | 3.3.1 y 3.3.3 Errores | Saber qué campo falló y cómo corregirlo (criterio 10) | Agregar con campos vacíos o un nombre repetido |
-| 4.1.2 Nombre, función, valor | Escuchar si cada moneda está marcada y si se puede desmarcar | Recorrer la lista con lector de pantalla |
+| 4.1.2 Nombre, función, valor | Escuchar si cada moneda está marcada, si se puede desmarcar y cuál es la principal | Recorrer la lista con lector de pantalla |
 | 4.1.3 Mensajes de estado | Enterarse de que se guardó sin perder el foco (criterio 11) | Guardar con lector de pantalla |
 
 ## Textos de UI
@@ -136,9 +148,9 @@ Ver `docs/sdd/accesibilidad.md`.
 | Título de la ventana | `Mis monedas` |
 | Bajada | `Elegí con qué monedas cargás tus montos.` |
 | Monedas sugeridas | `Pesos ($)` · `Dólares (US$)` · `Euros (€)` · `Reales (R$)` |
-| Ayuda de Pesos | `Por ahora, pesos queda siempre.` |
+| Marca de la principal | `Principal` |
 | Ayuda de moneda usada | `La usás en lo que ya cargaste.` |
-| Botones | `Agregar moneda` · `Cambiar` · `Agregar` · `Guardar` · `Cancelar` |
+| Botones | `Agregar moneda` · `Hacer principal` · `Cambiar` · `Agregar` · `Guardar` · `Cancelar` |
 | Campos | `Nombre` · `Signo` |
 | Ayudas | `Por ejemplo: Pesos chilenos` · `Por ejemplo: CLP` |
 | Errores por campo | `Escribí el nombre.` · `Escribí el signo.` · `Ya tenés una moneda con ese nombre.` |
