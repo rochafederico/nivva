@@ -9,8 +9,10 @@ import { addIngreso, deleteAllIngresos } from '../src/features/ingresos/ingresoR
 import { listMontos } from '../src/features/montos/montoRepository.js';
 import { addGasto, deleteAllGastos } from '../src/features/gastos/gastoRepository.js';
 
-const MES = '2026-11';
-const fecha = '2026-11-03';
+// El mes que viene, para que el vencimiento nunca quede en el pasado
+const proximo = new Date(new Date().getFullYear(), new Date().getMonth() + 1, 1);
+const MES = `${proximo.getFullYear()}-${String(proximo.getMonth() + 1).padStart(2, '0')}`;
+const fecha = `${MES}-03`;
 const gasto = (monto, moneda = 'ARS') => ({ descripcion: 'Súper', monto, moneda, fecha });
 
 async function cargarMes() {
@@ -18,7 +20,7 @@ async function cargarMes() {
     await addIngreso({ fecha, descripcion: 'Sueldo', monto: 100000, moneda: 'ARS' });
     await addDeuda({
         acreedor: 'Banco', tipoDeuda: 'Préstamo', notas: '',
-        montos: [{ monto: 30000, moneda: 'ARS', vencimiento: '2026-11-20', periodo: MES, pagado: false }],
+        montos: [{ monto: 30000, moneda: 'ARS', vencimiento: `${MES}-20`, periodo: MES, pagado: false }],
     });
     await addGasto(gasto(5000));
 }
