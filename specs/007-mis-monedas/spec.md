@@ -1,7 +1,7 @@
 ---
 id: 007-mis-monedas
 estado: borrador   # borrador | aprobada | implementada | baseline
-issue: "#000"
+issue: "#339"
 ---
 
 # 007 — Mis monedas: elegir con qué monedas cargo
