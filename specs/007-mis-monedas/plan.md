@@ -31,12 +31,13 @@ al iniciar y las deja en memoria, así `formatMoneda`, los formularios y la form
 
 Almacén `ajustes`, `keyPath: clave`, `VERSION` 8 → 9, solo se agrega. Un registro:
 `{ clave: 'monedas', lista: [{ id, nombre, signo, elegida }], principal: 'ARS', guardada: false }`.
-Semilla: `ARS` Pesos `$`, `USD` Dólares `US$`, `EUR` Euros `€`, `BRL` Reales `R$`. Una propia usa `id` `propia-N`.
+Semilla: `ARS` Pesos `$`, `USD` Dólares `US$`, `EUR` Euros `€`, `BRL` Reales `R$`. Una propia usa `id` `propia-` más `crypto.randomUUID()`, para que no choque con otra copia.
 Si al iniciar no hay registro, se crea: con algún egreso, gasto o ingreso, `ARS` y `USD` elegidas; si no, `ARS`
 (criterio 3). `guardada` pasa a `true` con `Guardar` y decide el aviso (13). "En uso" (6) se calcula al abrir, con
 los códigos de montos, gastos e ingresos. Forma hablada: la semilla con su nombre sin cambios usa singular y plural
 (peso, dólar, euro, real); si no, el nombre tal cual. La copia agrega `monedas` con el registro; una copia sin él
-deja `ARS` y `USD` con `ARS` principal (15).
+deja `ARS` y `USD` con `ARS` principal (15). Al importar sobre datos existentes, una propia de la copia con el
+mismo nombre que una local (sin importar mayúsculas) se une a la local y sus registros cambian de `id`; si no, se suma.
 
 ## Eventos
 
