@@ -1,5 +1,5 @@
 // src/database/initDB.js
-import { DEUDAS_STORE, MONTOS_STORE, INGRESOS_STORE, GASTOS_STORE, REFINANCIADOS_STORE, REFINANCIACIONES_STORE, DB_NAME, VERSION } from './schema.js';
+import { DEUDAS_STORE, MONTOS_STORE, INGRESOS_STORE, GASTOS_STORE, REFINANCIADOS_STORE, REFINANCIACIONES_STORE, AJUSTES_STORE, DB_NAME, VERSION } from './schema.js';
 import { FakeIDB } from './localStorageFallback.js';
 
 let db;
@@ -54,6 +54,9 @@ export function initDB() {
             }
             if (!db.objectStoreNames.contains(REFINANCIACIONES_STORE)) {
                 db.createObjectStore(REFINANCIACIONES_STORE, { keyPath: 'id', autoIncrement: true }).createIndex('by_deudaId', 'deudaId');
+            }
+            if (!db.objectStoreNames.contains(AJUSTES_STORE)) {
+                db.createObjectStore(AJUSTES_STORE, { keyPath: 'id' });
             }
         };
         request.onsuccess = (event) => {
