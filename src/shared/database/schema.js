@@ -7,4 +7,5 @@ export const INGRESOS_STORE = 'ingresos';
 export const GASTOS_STORE = 'gastos';
 export const REFINANCIADOS_STORE = 'refinanciados';
 export const REFINANCIACIONES_STORE = 'refinanciaciones';
-export const VERSION = 8;
+export const AJUSTES_STORE = 'ajustes';
+export const VERSION = 9;
