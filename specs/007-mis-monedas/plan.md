@@ -29,8 +29,8 @@ al iniciar y las deja en memoria, así `formatMoneda`, los formularios y la form
 
 ## Datos
 
-Almacén `ajustes`, `keyPath: clave`, `VERSION` 8 → 9, solo se agrega. Un registro:
-`{ clave: 'monedas', lista: [{ id, nombre, signo, elegida }], principal: 'ARS', guardada: false }`.
+Almacén `ajustes`, `keyPath: id` (el respaldo sin IndexedDB solo maneja `id`), `VERSION` 8 → 9, solo se agrega. Un registro:
+`{ id: 'monedas', lista: [{ id, nombre, signo, elegida }], principal: 'ARS', guardada: false }`.
 Semilla: `ARS` Pesos `$`, `USD` Dólares `US$`, `EUR` Euros `€`, `BRL` Reales `R$`. Una propia usa `id` `propia-` más `crypto.randomUUID()`, para que no choque con otra copia.
 Si al iniciar no hay registro, se crea: con algún egreso, gasto o ingreso, `ARS` y `USD` elegidas; si no, `ARS`
 (criterio 3). `guardada` pasa a `true` con `Guardar` y decide el aviso (13). "En uso" (6) se calcula al abrir, con
