@@ -1,6 +1,6 @@
 ---
 id: 007-mis-monedas
-estado: borrador   # borrador | aprobada | implementada | baseline
+estado: aprobada   # borrador | aprobada | implementada | baseline
 issue: "#339"
 ---
 
