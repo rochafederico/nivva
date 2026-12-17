@@ -5,9 +5,7 @@ import { initDB } from './shared/database/initDB.js';
 import routes, { redirectFor } from './routes.js';
 import AppHeader from './layout/AppHeader.js';
 import ResumenHeader from './layout/ResumenHeader.js';
-import { TourManager } from './features/tour/TourManager.js';
-import { checkAndNotify } from './features/notifications/NotificationService.js';
-import { listDeudas } from './features/deudas/deudaRepository.js';
+import { iniciarAvisos } from './layout/avisosInicio.js';
 import { createRouteRenderer } from './shared/routeRenderer.js';
 
 function shouldRegisterServiceWorker() {
@@ -57,41 +55,10 @@ layoutContainer.appendChild(mainArea);
 document.body.appendChild(layoutContainer);
 
 // Initialize the IndexedDB and only after DB is ready render the initial route
-initDB().then(async (db) => {
+initDB().then((db) => {
     window.db = db;
-
-    // Inicialización de rutas después que DB esté lista
     renderRoute(window.location.pathname);
-
-    // Verificar y enviar notificaciones de pagos próximos a vencer
-    async function runNotificationCheck() {
-        try {
-            const deudas = await listDeudas();
-            await checkAndNotify(deudas);
-        } catch (err) {
-            console.warn('No se pudo verificar notificaciones:', err);
-        }
-    }
-
-    await runNotificationCheck();
-
-    // Volver a verificar cada vez que el usuario regresa a la pestaña
-    document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'visible') {
-            runNotificationCheck();
-        }
-    });
-
-    // Iniciar tour guiado en la primera visita (con delay para que el DOM esté listo)
-    setTimeout(() => {
-        const tour = new TourManager();
-        tour.start();
-        // Botón "Tour" en el header puede forzar el tour en cualquier momento
-        window.addEventListener('tour:start', () => {
-            tour._cleanup();
-            tour.forceStart();
-        });
-    }, 500);
+    iniciarAvisos();
 });
 
 
