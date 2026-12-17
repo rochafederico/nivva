@@ -2,9 +2,14 @@
 // Forma hablada (spec 001): lo que dice el lector de pantalla y la confirmación al eliminar.
 // Fija en español de Argentina, sin depender de la región del dispositivo.
 
+import { monedasActuales } from '../../monedas/monedasRepository.js';
+
+// Spec 007: las sugeridas con su nombre de siempre se dicen en singular o plural; si no, con el nombre tal cual.
 const NOMBRES_MONEDA = {
-    ARS: ['peso', 'pesos'],
-    USD: ['dólar', 'dólares']
+    ARS: ['Pesos', 'peso', 'pesos'],
+    USD: ['Dólares', 'dólar', 'dólares'],
+    EUR: ['Euros', 'euro', 'euros'],
+    BRL: ['Reales', 'real', 'reales'],
 };
 
 const MESES = [
@@ -26,11 +31,13 @@ function cifraHablada(valor) {
 /**
  * Monto en la forma hablada: "15000 pesos", "1 dólar", "1,50 pesos".
  * @param {number|string} valor
- * @param {string} moneda Código ISO (ARS, USD).
+ * @param {string} moneda Código de la moneda (ARS, USD, propia-…).
  * @returns {string}
  */
 export function montoHablado(valor, moneda) {
-    const [singular, plural] = NOMBRES_MONEDA[moneda] || NOMBRES_MONEDA.ARS;
+    const nombre = monedasActuales().lista.find((m) => m.id === moneda)?.nombre;
+    const [deSiempre, singular, plural] = NOMBRES_MONEDA[moneda] || NOMBRES_MONEDA.ARS;
+    if (nombre && nombre !== deSiempre) return `${cifraHablada(valor)} ${nombre}`;
     return `${cifraHablada(valor)} ${Number(valor) === 1 ? singular : plural}`;
 }
 
