@@ -17,7 +17,8 @@ al iniciar y las deja en memoria, así `formatMoneda`, los formularios y la form
 | `src/main.js` | Cambia (T01), extrae `src/layout/avisosInicio.js` | Carga las monedas antes de dibujar | 128 → <110 |
 | `src/features/monedas/components/MisMonedas.js`, `misMonedasFila.js` | Nuevo (T02 a T04, T07) | Lista, casillas, principal, guardar, salir | — |
 | `src/features/monedas/components/monedaCampos.js` | Nuevo (T04) | Nombre, Signo y errores | — |
-| `src/layout/SettingsDataModal.js` | Cambia (T02) | Botón y cambio de contenido | 97 → <100 |
+| `src/layout/UserMenuButton.js`, `SettingsDataModal.js` | Cambia (T02) | Opción `Mis monedas` y `Mis datos` en el menú; título `Mis datos` | 79, 97 → <100 |
+| `src/layout/dataActions.js` | Cambia (T02) | Abre "Mis monedas" con el foco de vuelta en el menú | 99 → <100 |
 | `src/features/stats/components/StatsIndicators.js` | Cambia (T03), extrae `kpiBanner.js` | Indicadores en la principal | 117 → <100 |
 | `src/shared/config/monedas.js` | Cambia (T03, T05) | Signo y opciones desde la memoria | 11 |
 | `src/shared/components/AppForm.js` | Cambia (T05), extrae `appFormSelect.js` | Opciones `{ value, label }` | 283 → <265 |
