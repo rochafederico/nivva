@@ -1,6 +1,7 @@
 // src/components/AppForm.js
 // Formulario reutilizable que usa Bootstrap directamente (sin Shadow DOM)
 import { getFormValues } from '../utils/dom.js';
+import { appFormSelect } from './appFormSelect.js';
 
 export class AppForm extends HTMLElement {
     static nextFormId = 0;
@@ -113,28 +114,10 @@ export class AppForm extends HTMLElement {
                 if (required) input.required = true;
                 if (value !== '' && value != null) input.value = value;
             } else if (field.type === 'select') {
-                input = document.createElement('select');
-                input.className = 'form-select';
+                input = appFormSelect(field, value);
                 input.id = inputId;
                 input.name = name;
                 if (required) input.required = true;
-                if (field.placeholder) {
-                    const placeholderOption = document.createElement('option');
-                    placeholderOption.value = '';
-                    placeholderOption.textContent = field.placeholder;
-                    placeholderOption.disabled = false;
-                    placeholderOption.selected = value === '' || value == null;
-                    input.appendChild(placeholderOption);
-                }
-                if (field.options) {
-                    field.options.forEach(opt => {
-                        const option = document.createElement('option');
-                        option.value = opt;
-                        option.textContent = opt;
-                        if (value === opt) option.selected = true;
-                        input.appendChild(option);
-                    });
-                }
             } else {
                 input = document.createElement('input');
                 input.type = field.type || 'text';
