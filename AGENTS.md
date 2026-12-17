@@ -66,6 +66,11 @@ Si no entra, se parte en PRs apilados más chicos. No se pide excepción.
 
 - `npm run lint` y `npm test` en verde.
 - Un PR hace una sola cosa. El título dice cuál.
+- **Un solo commit por PR, rebaseado sobre su base** (`main`, o el PR de
+  abajo si está apilado). Es obligatorio para mergear. Las correcciones
+  se suman a ese commit (`git commit --amend` y `git push
+  --force-with-lease` sobre la rama del propio PR), nunca con commits
+  nuevos ni con merges de la base.
 - La descripción enlaza la spec y la tarea que implementa.
 - Textos de UI según `docs/wiki/04-Voz-y-tono.md` y `05-Glosario.md`.
 

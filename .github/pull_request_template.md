@@ -22,6 +22,7 @@
 - [ ] Textos según voz y tono y glosario
 - [ ] Spec actualizada si algo cambió durante la implementación
 - [ ] Dentro de los límites (`node scripts/check-pr-size.mjs`)
+- [ ] Un solo commit, rebaseado sobre su base
 
 ## Validación humana
 

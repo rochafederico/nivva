@@ -35,7 +35,8 @@ abrir el PR o crear issues o comentarios, mostrá el resumen y esperá el OK.
 9. Abrí el PR con la plantilla, con pasos concretos para validar. No mergees.
    Si está apilado, la descripción dice su base y el orden de merge: primero
    la base, después este. Al mergear la base se borra su rama, para que este
-   PR pase a apuntar a `main` antes de mergearlo.
+   PR pase a apuntar a `main`, y se rebasea sobre `main` antes de mergearlo.
+   El PR tiene un solo commit: los ajustes se suman con `--amend`.
 10. Antes de pedir `validado`, respondé cada comentario de la revisión
     automática: corregido (con el commit) o por qué no aplica. Lo que no se
     corrige en la tarea va a un issue.
