@@ -4,92 +4,139 @@ estado: borrador   # borrador | aprobada | implementada | baseline
 issue: "#326"
 ---
 
-# 005 — Empezá por acá: cargar solo lo que más preocupa
+# 005 — Empezá por acá: aprender a usar Nivva haciéndolo
 
 ## Historia
 
-Como **persona que entra a Nivva sin nada cargado y se siente abrumada**,
-quiero **cargar solo lo que más me preocupa este mes** para **empezar en un
-minuto, sin tener que ordenar todo de entrada**.
+Como **persona que entra a Nivva por primera vez**, quiero **que la ayuda
+me acompañe mientras cargo mis datos en las pantallas de siempre** para
+**aprender a usar la app sola, sin depender de atajos**.
 
 ## Contexto
 
-Las barreras que más se repiten en las encuestas son "no sé por dónde empezar",
-"me abruma el detalle" y "me falta tiempo". Hoy la primera visita abre un tour y
-después la app vacía, y cargar un gasto con vencimiento pide acreedor, tipo de
-deuda y montos. Es la propuesta 1 de
-`docs/investigacion/2026-11-14-benchmark-problema-real.md`.
+Las barreras que más se repiten en las encuestas son "no sé por dónde empezar"
+y "me abruma el detalle" (`docs/investigacion/2026-11-14-benchmark-problema-real.md`).
+Hoy la guía rápida solo muestra la pantalla: no enseña a cargar. Una ventana
+que cargue por la persona la dejaría sin saber usar el formulario real, así
+que la ayuda pasa a ser una lista de misiones que la persona hace ella misma.
 
 ## Alcance
 
-- Incluye: una ventana que aparece al entrar con la app vacía, una pregunta con
-  opciones rápidas, tres campos (acreedor, monto con moneda y vencimiento),
-  guardar un gasto con vencimiento con un solo monto, saltearla siempre con
-  `Ahora no` y dejar de abrir el tour solo.
-- No incluye: cargar ingresos o gastos sin vencimiento desde esta ventana, más de
-  un monto, cuotas, priorizar qué pagar primero, cambiar el tour ni el botón ❓,
-  ni cambiar el formulario de siempre.
+- Incluye: la lista "Empezá por acá" que reemplaza a la guía rápida del ❓;
+  que se abra sola al entrar con la app vacía; cinco misiones (cargar un
+  ingreso, un gasto con vencimiento y un gasto, gestionar tus datos y
+  conocer el Inicio); señalar en cada paso qué tocar y avanzar cuando la
+  persona lo hace; marcar como hechas las misiones que ya se ven en los datos;
+  cerrar la ayuda en cualquier momento.
+- No incluye: cambiar los formularios, sus campos ni sus validaciones; una
+  misión de "Mis monedas" (se suma cuando la 007 esté implementada); guardar
+  el avance de la ayuda.
 
 ## Criterios de aceptación
 
-"App vacía" es que no hay ningún egreso ni ingreso cargado. Monto y fecha
-visibles y hablados son como en la spec 001.
+"App vacía" es que no hay ningún egreso ni ingreso cargado. Una misión está
+**hecha** cuando los datos muestran que ya se hizo: hay al menos un ingreso,
+un gasto con vencimiento o un gasto, según la misión. No se guarda nada sobre
+la ayuda: lo hecho se calcula cada vez.
 
-### Cuándo aparece
+### Abrir y cerrar
 
 1. **Dado** la app vacía, **cuando** se abre Nivva o se recarga la página,
-   **entonces** se abre la ventana "Empezá por acá", con el foco en la pregunta.
+   **entonces** se abre la lista "Empezá por acá" con el foco en su título.
    Aparece cada vez que se entra con la app vacía.
 2. **Dado** al menos un egreso o un ingreso cargado, **cuando** se abre Nivva,
-   **entonces** la ventana no aparece.
-3. **Dado** cualquier persona, nueva o no, **cuando** se abre Nivva, **entonces**
-   el tour ya no arranca solo. Sigue arrancando al tocar ❓ en el header.
+   **entonces** la lista no se abre sola.
+3. **Dado** cualquier pantalla, **cuando** se toca ❓ en el header,
+   **entonces** se abre la lista "Empezá por acá", con o sin datos.
+4. **Dado** la lista o cualquier paso de una misión, **cuando** se toca
+   `Cerrar ayuda`, **entonces** la ayuda se cierra sin deshacer nada de lo
+   que se guardó y el foco vuelve a ❓. `Escape` hace lo mismo en la lista y
+   en los pasos fuera de una ventana.
 
-### La pregunta
+### La lista
 
-4. **Dado** la ventana abierta, **cuando** se ve, **entonces** muestra
-   `¿Qué te preocupa más este mes?`, debajo `Cargá solo eso. El resto puede
-   esperar.` y seis opciones: `Tarjeta de crédito`, `Préstamo`, `Alquiler`,
-   `Servicio`, `Familia o conocidos` y `Otro`. Ninguna viene elegida y abajo está
-   `Ahora no`.
-5. **Dado** las opciones, **cuando** se elige una con el dedo, el mouse o el
-   teclado, **entonces** queda marcada, aparecen los campos `Acreedor`, `Monto`,
-   `Moneda` y `Vencimiento`, aparece `Guardar` junto a `Ahora no` y el foco va a
-   `Acreedor`. Se puede cambiar de opción sin perder lo escrito.
-6. **Dado** los campos, **cuando** se ven, **entonces** `Acreedor` tiene la ayuda
-   `Por ejemplo: Banco Galicia, el almacén, mi hermana`, `Moneda` viene sin
-   elegir y se elige entre `Pesos` y `Dólares`, y `Vencimiento` viene vacío.
+5. **Dado** la lista abierta, **cuando** se ve, **entonces** muestra
+   `Empezá por acá`, debajo `Elegí qué querés aprender. Lo hacés vos y te
+   vamos guiando.` y las misiones `Cargar un ingreso`, `Cargar un gasto con
+   vencimiento`, `Cargar un gasto`, `Gestionar tus datos` y `Conocer el
+   Inicio`, en ese orden, con `Cerrar ayuda` abajo.
+6. **Dado** una misión de carga hecha, **cuando** se ve la lista, **entonces**
+   muestra un tilde y `Hecho` junto a su nombre, y se puede elegir igual para
+   volver a practicarla. `Gestionar tus datos` y `Conocer el Inicio` nunca
+   llevan tilde.
+7. **Dado** las tres misiones de carga hechas, **cuando** se ve la lista,
+   **entonces** muestra arriba `Ya sabés lo básico. Podés volver acá desde ❓.`
 
-### Guardar
+### Hacer una misión
 
-7. **Dado** los campos completos, **cuando** se toca `Guardar` o se presiona
-   `Enter`, **entonces** se guarda un gasto con vencimiento con ese acreedor, el
-   tipo de deuda igual a la opción elegida y un solo monto sin pagar, con su
-   moneda, su vencimiento y el período del mes del vencimiento. Se acepta una
-   fecha pasada.
-8. **Dado** que se guardó, **cuando** se cierra la ventana, **entonces** Inicio
-   muestra el mes del vencimiento con el egreso nuevo, la Deuda total acumulada lo
-   incluye y se anuncia, sin mover el foco, `Listo, ya lo cargaste. Vence el 10 de
-   diciembre de 2026.` El foco queda en el botón +.
-9. **Dado** un egreso cargado desde esta ventana, **cuando** se usa después,
-   **entonces** se ve, se edita, se marca como pagado, se refinancia y se elimina
-   como cualquier otro gasto con vencimiento.
+8. **Dado** la lista, **cuando** se elige una misión con el dedo, el mouse o
+   el teclado, **entonces** la lista se cierra, el control del primer paso
+   queda resaltado con una burbuja que dice qué hacer y `Paso 1 de N`, el
+   resto de la pantalla queda atenuado y el foco va al control resaltado.
+   Se anuncia la instrucción.
+9. **Dado** un paso fuera de una ventana, **cuando** la persona toca el
+   control resaltado, **entonces** pasa lo de siempre (se abre el menú o la
+   ventana) y la ayuda muestra el paso siguiente. Mientras tanto solo
+   responden el control resaltado y `Cerrar ayuda`.
+10. **Dado** que se abrió una ventana de la misión, **cuando** se ve,
+    **entonces** queda resaltada la ventana entera y todo lo de adentro
+    funciona como siempre. Dentro de la ventana, una burbuja señala el
+    elemento del paso actual con su instrucción, `Paso X de N` y `Cerrar
+    ayuda`, sin tapar ese elemento.
+11. **Dado** un formulario de la misión, **cuando** se ve, **entonces** el
+    paso actual es el primer campo obligatorio que falta completar, en el
+    orden del formulario. Cuando se completa y se sale del campo, la ayuda
+    pasa al siguiente que falte. Si se completan en otro orden, salta los ya
+    completos. Con todos completos, el paso es el botón que guarda. Los
+    campos opcionales no son pasos. El formulario valida y avisa los errores
+    como siempre.
+12. **Dado** el formulario completo, **cuando** se guarda, **entonces** se
+    guarda como siempre, se anuncia `¡Listo! Ya sabés cargar <misión>.`, se
+    abre la lista con esa misión hecha y el foco va a la primera misión sin
+    hacer, o a `Cerrar ayuda` si están todas.
+13. **Dado** un paso con opciones, **cuando** se toca una que no es la
+    resaltada, **entonces** la ayuda sigue con los pasos de esa opción. Si
+    en `Elegí Ingreso.` se toca Egreso, el paso siguiente es `Elegí el tipo
+    de egreso.` con las dos opciones resaltadas, y la misión pasa a ser la
+    del tipo que se elija.
+14. **Dado** una misión empezada, **cuando** se cierra la ventana de la
+    misión (su `Cancelar`, `Escape` o la cruz), **entonces** la ayuda no se
+    cierra: vuelve al paso 1 de la misión, con el foco en su control
+    resaltado. Lo que tiene su propio `Cancelar` dentro de la ventana, como
+    la fila de un monto, no reinicia la misión.
 
-### Saltear y errores
+### Las misiones
 
-10. **Dado** la ventana abierta, con o sin opción elegida, **cuando** se toca
-    `Ahora no` o se presiona `Escape`, **entonces** aparece el aviso `La moneda
-    va a quedar en pesos. La podés cambiar después.` con `Seguir` y `Volver`, y
-    el foco va al aviso.
-11. **Dado** el aviso, **cuando** se toca `Seguir`, **entonces** la ventana se
-    cierra sin guardar nada, Inicio queda vacío como hoy y el foco va al botón +.
-    No vuelve a aparecer hasta la próxima vez que se entre con la app vacía.
-    **Cuando** se toca `Volver` o se presiona `Escape`, **entonces** el aviso se
-    cierra, la ventana sigue con lo elegido y lo escrito, y el foco vuelve a
-    `Ahora no`.
-12. **Dado** un campo vacío o inválido, **cuando** se intenta guardar,
-    **entonces** no se guarda nada, cada campo dice qué le falta, el foco va al
-    primero con error y lo escrito se conserva.
+Cada campo es un paso con la instrucción `Completá <campo>.`
+
+15. `Cargar un ingreso` (7 pasos): `Tocá + para agregar.`, `Elegí
+    Ingreso.`, Descripción, Monto, Moneda, Fecha y `Tocá Agregar ingreso.`
+16. `Cargar un gasto con vencimiento` (11 pasos): `Tocá + para agregar.`,
+    `Elegí Egreso.`, `Elegí Gasto con vencimiento.`, Acreedor, Tipo de deuda,
+    `Tocá Agregar monto.`, Monto, Moneda, Vencimiento, `Tocá Listo.` y `Tocá
+    Guardar.` Si se cancela la fila del monto, el paso vuelve a `Tocá Agregar
+    monto.`
+17. `Cargar un gasto` (8 pasos): `Tocá + para agregar.`, `Elegí Egreso.`,
+    `Elegí Gasto.`, Descripción, Monto, Moneda, Fecha y `Tocá Agregar gasto.`
+18. `Gestionar tus datos`: `Abrí tu menú de usuario.`, `Elegí Mis
+    datos.` y `Elegí qué querés hacer con tus datos.`, con `Exportar
+    datos`, `Importar datos` y `Eliminar todo` resaltados. Sigue según la
+    opción:
+    - Exportar (3 pasos): termina al tocarla. Se anuncia `¡Listo! Guardá ese
+      archivo en un lugar seguro.` y se abre la lista. Si la descarga falla,
+      se ve el aviso de siempre.
+    - Importar (5 pasos): `Tocá Seleccionar archivo.` y `Revisá lo que vas a
+      importar y tocá Importar datos.` Termina al importar: se anuncia
+      `¡Listo! Ya sabés importar una copia.` y se abre la lista con las
+      misiones hechas según lo importado. Si el archivo no sirve, se ve el
+      error de siempre y el paso vuelve a `Tocá Seleccionar archivo.`
+    - Eliminar todo (3 pasos): la burbuja sobre `Eliminar todo` dice `Esto
+      borra todos tus egresos e ingresos y no se puede deshacer.` Al tocarlo,
+      la ayuda se cierra y aparece la confirmación de siempre. Si se
+      confirma, la app queda vacía y vale el criterio 1.
+19. `Conocer el Inicio`: recorre los pasos de la guía rápida de hoy, con sus
+    mismos textos, avanzando con `Siguiente` y volviendo con `Anterior`. En el
+    último, `Volver a la lista` abre la lista.
 
 ## Escenarios
 
