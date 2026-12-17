@@ -1,5 +1,5 @@
-// Spec 007, criterios 2, 5 y 6: una fila de "Mis monedas" con su casilla.
-const escapar = (texto) => String(texto).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+// Spec 007, criterios 2, 5, 6 y 9: una fila de "Mis monedas" con su casilla.
+export const escapar = (texto) => String(texto).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 /**
  * @param {{ id: string, nombre: string, signo: string, elegida: boolean }} moneda
@@ -11,8 +11,9 @@ export function filaMoneda(moneda, { enUso, principal }) {
     const bloqueada = enUso || principal;
     const ayuda = enUso ? `<div id="${id}-ayuda" class="form-text w-100 mt-0">La usás en lo que ya cargaste.</div>` : '';
     const marca = principal ? ' <span class="badge text-bg-primary">Principal</span>' : '';
-    const hacer = moneda.elegida && !principal ? `<button type="button" class="btn btn-link p-0 ms-auto"
-        data-principal="${escapar(moneda.id)}" aria-label="Hacer principal ${escapar(moneda.nombre)}">Hacer principal</button>` : '';
+    const boton = (dato, texto) => `<button type="button" class="btn btn-link p-0" data-${dato}="${escapar(moneda.id)}"
+        aria-label="${texto} ${escapar(moneda.nombre)}">${texto}</button>`;
+    const hacer = moneda.elegida && !principal ? boton('principal', 'Hacer principal') : '';
     return `
         <div class="list-group-item d-flex flex-wrap align-items-center column-gap-3">
             <div class="form-check d-flex flex-wrap align-items-center column-gap-2">
@@ -22,6 +23,6 @@ export function filaMoneda(moneda, { enUso, principal }) {
                 <label class="form-check-label opacity-100" for="${id}">${escapar(moneda.nombre)} (${escapar(moneda.signo)})${marca}</label>
                 ${ayuda}
             </div>
-            ${hacer}
+            <div class="d-flex flex-wrap column-gap-3 ms-auto">${hacer}${boton('cambiar', 'Cambiar')}</div>
         </div>`;
 }
