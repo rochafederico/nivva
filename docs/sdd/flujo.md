@@ -27,6 +27,9 @@ Reglas:
 - Una spec cubre algo que se termina en uno o dos días. Si `tareas.md`
   tiene más de 8 tareas, la spec se parte en dos iteraciones.
 - Cada tarea entra en un PR dentro de los límites de `.sdd/limits.json`.
+- Para mergear, cada PR tiene un solo commit rebaseado sobre su base. Si
+  está apilado y se mergea la base, se rebasea sobre `main` antes de
+  mergearlo.
   Si una tarea no entra, se divide en `tareas.md` antes de implementarla.
 - Si la spec cambia la UI, el PR del plan incluye `flujo.md`: el
   recorrido en Mermaid, el componente de Bootstrap de cada paso, un
