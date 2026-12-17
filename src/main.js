@@ -5,6 +5,7 @@ import { initDB } from './shared/database/initDB.js';
 import routes, { redirectFor } from './routes.js';
 import AppHeader from './layout/AppHeader.js';
 import ResumenHeader from './layout/ResumenHeader.js';
+import { cargarMonedas } from './features/monedas/monedasRepository.js';
 import { iniciarAvisos } from './layout/avisosInicio.js';
 import { createRouteRenderer } from './shared/routeRenderer.js';
 
@@ -55,8 +56,10 @@ layoutContainer.appendChild(mainArea);
 document.body.appendChild(layoutContainer);
 
 // Initialize the IndexedDB and only after DB is ready render the initial route
-initDB().then((db) => {
+initDB().then(async (db) => {
     window.db = db;
+    // Spec 007: las monedas se leen antes de dibujar, para que cada cifra salga con su signo.
+    await cargarMonedas().catch((err) => console.warn('No se pudieron cargar las monedas:', err));
     renderRoute(window.location.pathname);
     iniciarAvisos();
 });
