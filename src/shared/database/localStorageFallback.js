@@ -44,8 +44,7 @@ function _nextId(name) {
     return _mem[mk];
 }
 
-// Imita la interfaz de un IDBRequest: onsuccess/onerror se asignan sincrónicamente
-// y el callback se dispara en el siguiente macrotask (igual que IDB real).
+// Imita un IDBRequest: onsuccess/onerror se asignan antes y el callback va en el siguiente macrotask, como IDB.
 class FakeRequest {
     constructor(fn, transaction) {
         this.result = undefined;
@@ -217,7 +216,7 @@ class FakeTransaction {
 export class FakeIDB {
     constructor() {
         this._stores = {};
-        ['deudas', 'montos', 'ingresos', 'gastos', 'refinanciados', 'refinanciaciones'].forEach(n => {
+        ['deudas', 'montos', 'ingresos', 'gastos', 'refinanciados', 'refinanciaciones', 'ajustes'].forEach(n => {
             this._stores[n] = new FakeObjectStore(n);
         });
     }
