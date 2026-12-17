@@ -54,6 +54,13 @@ tiene que poder hacer. La técnica va en el plan. Ver
 |---|---|
 | … | … |
 
+## Aclaraciones
+
+Lo que se preguntó en el barrido de ambigüedades de `/spec` y qué se
+decidió. Lo decidido también se refleja en los criterios.
+
+- **Pregunta:** … → **Respuesta:** …
+
 ## Preguntas abiertas
 
 Deben quedar vacías antes de aprobar.

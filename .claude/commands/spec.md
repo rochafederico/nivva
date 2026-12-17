@@ -17,8 +17,24 @@ abrir el PR o crear issues o comentarios, mostrá el resumen y esperá el OK.
 3. Si hay un issue, leelo con `gh issue view`. Si no hay, lo creás en
    el paso 10: toda spec nueva tiene su issue.
 4. Elegí el próximo número libre `NNN` y creá la rama `it/NNN-descripcion`.
-5. Antes de escribir, hacé las preguntas necesarias para que no queden
-   criterios ambiguos. No inventes comportamiento: si no sabés, preguntá.
+5. Antes de escribir, hacé un barrido de ambigüedades. Para cada categoría
+   que toque la spec, revisá si los criterios la resuelven; si no, preguntá.
+   No inventes comportamiento: si no sabés, preguntá.
+   1. Bordes de fechas: fin de mes, días 29, 30 y 31, cambio de año y
+      zona horaria.
+   2. Bordes de números: cero, mínimo, máximo, decimales y coma decimal.
+   3. Vacío, error y cancelación: sin datos, guardar con errores, cerrar
+      o `Escape` en medio de una acción.
+   4. Foco y teclado después de cada acción, incluido borrar lo que tiene
+      el foco.
+   5. Datos reales: varios elementos iguales, el mismo día, textos largos,
+      a 320 px y en PC.
+   6. Lo ya guardado: datos existentes, importar copias anteriores y
+      eliminar todos los datos.
+   7. Nombres y textos de UI que la spec todavía no define.
+   Hacé como máximo 5 preguntas por ronda, las de más impacto primero,
+   cada una con una opción recomendada. Anotá cada respuesta en
+   "Aclaraciones" de la spec.
 6. Copiá `docs/sdd/plantillas/spec.md` a `specs/NNN-descripcion/spec.md`
    y completala con `estado: borrador`.
    - **La spec es 100 % funcional.** Describe lo que la persona ve, escucha
