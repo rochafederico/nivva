@@ -33,7 +33,8 @@ escribe de dos formas (`01 nov` y `Gasto · 01/11/2026`).
 ## Forma hablada
 
 Monto y fecha se leen como define la spec 001 (`5000 pesos`,
-`1 de noviembre de 2026`).
+`1 de noviembre de 2026`), con el signo y el nombre de la moneda de cada
+cifra como define la spec 007 (`US$ 4.124,00` se dice `4124 dólares`).
 
 ## Criterios de aceptación
 
@@ -41,8 +42,9 @@ Monto y fecha se leen como define la spec 001 (`5000 pesos`,
 
 1. **Dado** el mes elegido, **cuando** se ve cualquier fila de "Todo",
    "Ingresos" o "Egresos", **entonces** tiene siempre la misma forma: a la
-   izquierda el título y debajo `tipo · fecha`; a la derecha el monto, debajo
-   el estado si corresponde, y al final un botón ⋮.
+   izquierda el ícono o las iniciales que tiene hoy, al lado el título y
+   debajo `tipo · fecha`; a la derecha el monto, debajo el estado si
+   corresponde, y al final un botón ⋮.
 2. **Dado** una fila, **cuando** se ve debajo del título, **entonces** dice
    `Ingreso · 01 nov` en un ingreso, `Vence · 01 nov` en un monto de un gasto
    con vencimiento y `Gasto · 01 nov` en un gasto. La fecha siempre es día
@@ -50,9 +52,10 @@ Monto y fecha se leen como define la spec 001 (`5000 pesos`,
 3. **Dado** varias filas seguidas, **cuando** se miran los montos, **entonces**
    todos terminan en la misma línea vertical, sin importar el tipo de fila, y
    todos los botones ⋮ quedan uno debajo del otro.
-4. **Dado** un ingreso, **cuando** se ve su monto, **entonces** está en verde y
-   con signo, como hoy: `+ $ 2.794.589,26`. El tipo se entiende por el texto
-   `Ingreso`, no solo por el color.
+4. **Dado** un ingreso, **cuando** se ve su monto, **entonces** está en verde,
+   con `+` delante y el signo de su moneda, como hoy: `+ $ 2.794.589,26` o
+   `+ US$ 1.200,00`. El tipo se entiende por el texto `Ingreso`, no solo por
+   el color.
 5. **Dado** un monto de un gasto con vencimiento, **cuando** se ve su fila,
    **entonces** debajo del monto dice su estado: `Pagado`, `Pendiente`,
    `Vence hoy` o `Vencido`, siempre con texto además del color.
@@ -60,9 +63,9 @@ Monto y fecha se leen como define la spec 001 (`5000 pesos`,
    muestra estado debajo del monto.
 7. **Dado** un monto de un gasto con vencimiento, **cuando** se ve su fila,
    **entonces** ya no tiene interruptor de pagado.
-8. **Dado** una fila de monto de un gasto con vencimiento, **cuando** se toca
-   en cualquier lugar que no sea el botón ⋮, **entonces** se abre el detalle
-   del egreso, como hoy.
+8. **Dado** una fila, **cuando** se toca en cualquier lugar que no sea el
+   botón ⋮, **entonces** en un monto de un gasto con vencimiento se abre el
+   detalle del egreso, como hoy, y en un ingreso o un gasto no pasa nada.
 
 ### El botón ⋮ de un monto con vencimiento
 
@@ -95,7 +98,8 @@ Monto y fecha se leen como define la spec 001 (`5000 pesos`,
     `Eliminar`, con el mismo funcionamiento de teclado y mouse.
 16. **Dado** un ingreso, **cuando** se elige `Editar`, **entonces** se abre
     "Editar ingreso" con su descripción, monto, moneda y fecha cargados, el
-    foco en Descripción y los botones `Guardar cambios` y `Cancelar`.
+    foco en Descripción y los botones `Guardar cambios` y `Cancelar`. El
+    campo `Moneda` ofrece las monedas como el criterio 12 de la spec 007.
 17. **Dado** "Editar ingreso" con cambios válidos, **cuando** se toca
     `Guardar cambios` o se presiona `Enter`, **entonces** se guarda, la ventana
     se cierra, la fila y los totales se actualizan sin recargar, el foco va a
@@ -173,6 +177,19 @@ Ver `docs/sdd/accesibilidad.md`.
 | Botones | `Guardar cambios` · `Cancelar` |
 | Confirmación al eliminar | `¿Eliminar el ingreso "Sueldo octubre" de 752500 pesos del 1 de noviembre de 2026?` |
 | Mensajes | `✅ Monto marcado como pagado.` · `⚠️ Monto marcado como pendiente.` · `❌ No pudimos actualizar el estado de pago. Intentá de nuevo.` · `Ingreso actualizado.` · `Ingreso actualizado en octubre de 2026.` · `Ingreso eliminado.` · `No pudimos guardar el ingreso. Intentá de nuevo.` · `No pudimos eliminar el ingreso. Intentá de nuevo.` |
+
+## Aclaraciones
+
+Lo que se preguntó en el barrido de ambigüedades de `/spec` y qué se
+decidió. Lo decidido también se refleja en los criterios.
+
+- **Pregunta:** ¿El signo y el nombre de cada cifra siguen la spec 001 o la
+  007? → **Respuesta:** la 007, también en el campo `Moneda` de
+  "Editar ingreso" (forma hablada y criterios 4 y 16).
+- **Pregunta:** ¿Se mantiene el ícono o las iniciales a la izquierda de cada
+  fila? → **Respuesta:** sí, como hoy (criterio 1).
+- **Pregunta:** ¿Qué pasa al tocar una fila de ingreso o de gasto fuera del
+  botón ⋮? → **Respuesta:** nada (criterio 8).
 
 ## Preguntas abiertas
 
