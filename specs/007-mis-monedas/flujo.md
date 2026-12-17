@@ -8,30 +8,31 @@ Lienzo: no disponible en este entorno. Lo que vale es este archivo.
 
 ```mermaid
 flowchart TD
-  C[Configuración] -->|Mis monedas · 1| M[Mis monedas: lista con casillas · 2, 3]
+  U[Menú de usuario: Mis monedas · Mis datos] -->|Mis monedas · 1| M[Mis monedas: lista con casillas · 2, 3]
   M -->|marca o desmarca · 4| M
   M -->|Hacer principal · 5| M
   M -->|Agregar moneda o Cambiar · 7, 9| F[Nombre y Signo]
   F -->|Agregar o Enter · 8, 9| M
   F -->|vacío o repetido · 10| F
   F -->|Cancelar| M
-  M -->|Guardar · 11| C2[Configuración, foco en Mis monedas, mensaje]
+  M -->|Guardar · 11| C2[Se cierra, foco en el menú de usuario, mensaje]
   M -->|no se pudo guardar| M
   M -->|Cancelar o Escape, sin configurar y sin datos · 13| A[Aviso: queda en pesos]
-  A -->|Seguir| C
+  A -->|Seguir| C[Se cierra, foco en el menú de usuario]
   A -->|Volver o Escape| M
   M -->|Cancelar o Escape, otro caso · 14| C
 ```
 
-Decisión: Bootstrap no recomienda una ventana sobre otra. "Mis monedas" reemplaza el contenido de la ventana
-`Configuración`, con su propio título; "se cierra" es volver al contenido de `Configuración` con el foco en `Mis
-monedas` (criterios 11, 13 y 14). `Escape` en "Mis monedas" no cierra todo: vuelve o muestra el aviso.
+Decisión: "Mis monedas" es una opción del menú de usuario, hermana de `Mis datos` (antes `Configuración`), y abre
+su propia ventana: un toque menos que pasar por `Mis datos`, y ninguna ventana sobre otra. Al cerrarse, el foco
+vuelve al botón del menú de usuario (criterios 11, 13 y 14). `Escape` la cierra, salvo en el caso del aviso (13).
 
 ## Componentes de Bootstrap
 
 | Paso del recorrido | Componente de Bootstrap | ¿Cubre lo que pide la spec? |
 |---|---|---|
-| Ventana | [Modal](https://getbootstrap.com/docs/5.3/components/modal/), la de `Configuración` | sí, cambiando su contenido |
+| Menú de usuario | [Popover](https://getbootstrap.com/docs/5.3/components/popovers/) con list group, el de hoy | sí, con una opción más |
+| Ventana | [Modal](https://getbootstrap.com/docs/5.3/components/modal/) propia | sí |
 | Lista de monedas | [List group](https://getbootstrap.com/docs/5.3/components/list-group/) con [casillas](https://getbootstrap.com/docs/5.3/forms/checks-radios/) | sí |
 | `Principal` | [Badge](https://getbootstrap.com/docs/5.3/components/badge/) | sí |
 | `Hacer principal`, `Cambiar` | Botón `btn-link` dentro de la fila | sí, la fila no es clickeable |
@@ -77,7 +78,7 @@ Agregar moneda (debajo de la lista, en el lugar del botón):
 1. Sí: casillas y badge cambian al instante y al guardar hay mensaje.
 2. Sí: nombres de moneda, no códigos. "Signo" es la palabra común.
 3. Sí: nada se guarda hasta `Guardar`; `Cancelar` no pierde lo de antes.
-4. Sí: mismos controles que el resto de `Configuración`.
+4. Sí: mismos controles que `Mis datos`, y las dos opciones juntas en el menú de usuario.
 5. Quitar una moneda en uso: se evita con la casilla bloqueada y su ayuda.
 6. Sí: cada fila muestra el nombre y el signo.
 7. Sí: lo común (marcar Dólares) es una casilla y `Guardar`.

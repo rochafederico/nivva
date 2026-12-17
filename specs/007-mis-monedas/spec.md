@@ -21,7 +21,8 @@ paso cuando se rehaga.
 
 ## Alcance
 
-- Incluye: la ventana "Mis monedas" desde `Configuración`; elegir entre
+- Incluye: la opción `Mis monedas` en el menú de usuario, al lado de
+  `Configuración`, que pasa a llamarse `Mis datos`; elegir entre
   Pesos, Dólares, Euros y Reales; agregar monedas propias con nombre y signo;
   cambiar el nombre y el signo; dejar de usar una moneda sin montos ni
   ingresos; elegir la moneda principal, la que muestran los indicadores del
@@ -41,9 +42,10 @@ la primera vez que se abre esta versión.
 
 ### Abrir
 
-1. **Dado** la ventana `Configuración`, **cuando** se ve, **entonces** tiene
-   el botón `Mis monedas`. Al tocarlo se abre la ventana "Mis monedas" con el
-   foco en su título.
+1. **Dado** el menú de usuario, **cuando** se abre, **entonces** tiene
+   `Mis monedas` y `Mis datos`, en ese orden. `Mis datos` abre la ventana que
+   antes se llamaba `Configuración`, con el título `Mis datos`. Al tocar
+   `Mis monedas` se abre la ventana "Mis monedas" con el foco en su título.
 2. **Dado** la ventana abierta, **cuando** se ve, **entonces** muestra
    `Elegí con qué monedas cargás tus montos.` y la lista `Pesos ($)`,
    `Dólares (US$)`, `Euros (€)` y `Reales (R$)`, después las monedas propias
@@ -89,7 +91,7 @@ la primera vez que se abre esta versión.
 
 11. **Dado** cambios en la lista, **cuando** se toca `Guardar`, **entonces**
     la ventana se cierra, se anuncia sin mover el foco `Listo, guardamos tus
-    monedas.` y el foco vuelve a `Mis monedas`.
+    monedas.` y el foco vuelve al botón del menú de usuario.
 12. **Dado** monedas guardadas, **cuando** se abre cualquier formulario con
     el campo `Moneda`, **entonces** ofrece solo las monedas marcadas, por su
     nombre y en el orden de la lista, y viene sin elegir. Al editar algo
@@ -98,11 +100,11 @@ la primera vez que se abre esta versión.
     se toca `Cancelar` o se presiona `Escape`, **entonces** aparece el aviso
     `La moneda va a quedar en pesos. La podés cambiar después.` con `Seguir` y
     `Volver`, y el foco va al aviso. `Seguir` cierra sin guardar y deja el
-    foco en `Mis monedas`; `Volver` o `Escape` cierran el aviso y el foco
+    foco en el botón del menú de usuario; `Volver` o `Escape` cierran el aviso y el foco
     vuelve a `Cancelar`, con lo marcado sin cambios.
 14. **Dado** cualquier otro caso, **cuando** se toca `Cancelar` o se presiona
-    `Escape`, **entonces** la ventana se cierra sin guardar y el foco vuelve a
-    `Mis monedas`.
+    `Escape`, **entonces** la ventana se cierra sin guardar y el foco vuelve al
+    botón del menú de usuario.
 15. **Dado** una copia de seguridad, **cuando** se hace, **entonces** incluye
     las monedas y cuál es la principal. **Cuando** se restaura una hecha antes de esta versión,
     **entonces** quedan `Pesos` y `Dólares` y las que usen sus datos, con
@@ -144,7 +146,8 @@ Ver `docs/sdd/accesibilidad.md`.
 
 | Lugar | Texto |
 |---|---|
-| Botón en `Configuración` | `Mis monedas` |
+| Opciones del menú de usuario | `Mis monedas` · `Mis datos` |
+| Título de la ventana de datos | `Mis datos` |
 | Título de la ventana | `Mis monedas` |
 | Bajada | `Elegí con qué monedas cargás tus montos.` |
 | Monedas sugeridas | `Pesos ($)` · `Dólares (US$)` · `Euros (€)` · `Reales (R$)` |
@@ -159,7 +162,8 @@ Ver `docs/sdd/accesibilidad.md`.
 | Botones del aviso | `Seguir` · `Volver` |
 | Error al guardar | `No pudimos guardar tus monedas. Intentá de nuevo.` |
 
-El botón dice `Configuración` como hoy, aunque el glosario dice Ajustes.
+`Mis datos` reemplaza a `Configuración` en el menú y en el título de su ventana. El glosario
+dice Ajustes para ese lugar: se actualiza en la retro.
 
 ## Preguntas abiertas
 
