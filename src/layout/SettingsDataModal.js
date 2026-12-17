@@ -1,6 +1,6 @@
 import '../shared/components/UiModal.js';
 
-const SETTINGS_MODAL_TITLE = 'Configuración';
+const SETTINGS_MODAL_TITLE = 'Mis datos';
 
 let _settingsModal = null;
 
