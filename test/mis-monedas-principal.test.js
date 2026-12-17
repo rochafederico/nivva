@@ -2,7 +2,7 @@
 import { assert, waitFor } from './setup.js';
 import StatsIndicators from '../src/features/stats/components/StatsIndicators.js';
 import { addIngreso } from '../src/features/ingresos/ingresoRepository.js';
-import { monedasActuales } from '../src/features/monedas/monedasRepository.js';
+import { borrarMonedas, monedasActuales } from '../src/features/monedas/monedasRepository.js';
 import { $, abrir, casilla, cerrada, ventana } from './mis-monedas.test.js';
 
 const principal = () => ventana()._modalEl.querySelector('.badge')?.closest('.form-check').querySelector('input').value;
@@ -43,6 +43,7 @@ async function criterio16() {
     assert((await cifras()).every((c) => c === 'US$ 0,00'), 'sin nada en Dólares: cero con su signo, sin convertir los pesos');
     await addIngreso({ descripcion: 'Freelance', monto: 50, moneda: 'USD', fecha: '2030-02-02' });
     assert((await cifras())[0] === 'US$ 50,00', 'Ingresos suma solo lo cargado en Dólares');
+    await borrarMonedas(); // los demás tests esperan las monedas de una persona nueva
 }
 
 export const tests = [criterio5, criterio16];
