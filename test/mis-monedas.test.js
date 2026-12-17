@@ -70,7 +70,7 @@ async function criterio6() {
     await abrir({ ingreso: 'EUR' });
     const euros = casilla('EUR');
     const ayuda = document.getElementById(euros.getAttribute('aria-describedby'));
-    assert(euros.checked && euros.disabled, 'marcada y bloqueada');
+    assert(euros.checked && euros.getAttribute('aria-disabled') === 'true', 'marcada y bloqueada');
     assert(ayuda?.textContent === 'La usás en lo que ya cargaste.', 'ayuda asociada');
     $('[data-cancelar]').click();
     await cerrada();

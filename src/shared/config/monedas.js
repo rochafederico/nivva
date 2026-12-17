@@ -1,7 +1,9 @@
+import { monedasActuales } from '../../features/monedas/monedasRepository.js';
+
 export default ['ARS', 'USD'];
-export const KPI_CURRENCY = 'ARS';
-const signos = { 'ARS': '$', 'USD': 'US$' };
-const getSigno = (moneda) => signos[moneda] || '$';
+/** Spec 007, criterio 16: los indicadores del Inicio usan la moneda principal. */
+export const monedaPrincipal = () => monedasActuales().principal;
+const getSigno = (moneda) => monedasActuales().lista.find((m) => m.id === moneda)?.signo || '$';
 export const formatMoneda = (valor, moneda) => {
     const signo = getSigno(moneda);
     return `${signo} ${Intl.NumberFormat('es-AR', {

@@ -2,8 +2,7 @@
 // Resumen del mes en un banner compacto (una sola tarjeta, ~120px):
 // Ingresos, Egresos, Balance y "Por pagar este mes". Cada dato lleva a la lista que lo detalla.
 import { getMonthlySummary } from '../statsService.js';
-import { kpiCell } from './kpiCell.js';
-import { formatMoneda, KPI_CURRENCY } from '../../../shared/config/monedas.js';
+import { kpiBanner } from './kpiBanner.js';
 import { getSelectedMonth } from '../../../shared/MonthFilter.js';
 
 // Module-level refs so only one listener per event is active at a time.
@@ -11,7 +10,7 @@ import { getSelectedMonth } from '../../../shared/MonthFilter.js';
 // that render into the current (newly created) container node.
 let _monthHandler = null;
 let _dataChangedHandler = null;
-const DATA_CHANGE_EVENTS = ['data-imported', 'ingreso:added', 'deuda:saved', 'deuda:updated', 'deuda:deleted', 'monto:updated', 'gasto:saved', 'gasto:updated', 'gasto:deleted'];
+const DATA_CHANGE_EVENTS = ['data-imported', 'ingreso:added', 'deuda:saved', 'deuda:updated', 'deuda:deleted', 'monto:updated', 'gasto:saved', 'gasto:updated', 'gasto:deleted', 'monedas:saved'];
 
 // Destino de cada dato al tocarlo: el filtro de Inicio que lo detalla (Balance no tiene listado propio).
 export const DEFAULT_KPI_LINKS = {
@@ -28,8 +27,6 @@ export const KPI_ITEMS = [
   { key: 'balance', label: 'Balance', icon: 'bi-briefcase', color: 'primary', source: 'saldo' },
   { key: 'pendientes', label: 'Por pagar este mes', icon: 'bi-hourglass-split', color: 'warning', source: 'pendientes' },
 ];
-
-const plural = (n, singular, pluralForm) => `${n} ${n === 1 ? singular : pluralForm}`;
 
 function navigate(href) {
   const current = window.location.pathname + window.location.search;
@@ -62,22 +59,7 @@ export default function StatsIndicators({ mes, links = DEFAULT_KPI_LINKS } = {})
       const summary = await getMonthlySummary(periodo);
       container.innerHTML = '';
 
-      const card = document.createElement('div');
-      card.className = 'card kpi-banner rounded-4 shadow-sm';
-      const body = document.createElement('div');
-      body.className = 'card-body kpi-body px-3 py-2';
-      const row = document.createElement('div');
-      row.className = 'row row-cols-2 row-cols-md-4 g-2 g-md-3';
-
-      const vencidos = summary.counts?.vencidos || 0;
-      for (const item of KPI_ITEMS) {
-        const value = Number(summary.byCurrency[item.source]?.[KPI_CURRENCY]) || 0;
-        const alert = item.key === 'pendientes' && vencidos ? plural(vencidos, 'vencido', 'vencidos') : '';
-        row.appendChild(kpiCell(item, formatMoneda(value, KPI_CURRENCY), links[item.key], alert));
-      }
-
-      body.appendChild(row);
-      card.appendChild(body);
+      const card = kpiBanner(summary, KPI_ITEMS, links);
       container.appendChild(card);
     } catch (err) {
       container.innerHTML = '';

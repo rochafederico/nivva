@@ -22,15 +22,20 @@ export class MisMonedas extends HTMLElement {
         pie.querySelector('[data-guardar]').addEventListener('click', () => this.guardar());
         pie.querySelector('[data-cancelar]').addEventListener('click', () => this._ui.close());
         this._ui.addFooter(pie);
+        this._ui._bodyEl.addEventListener('change', (e) => this._cambiar(e));
+        this._ui._bodyEl.addEventListener('click', (e) => {
+            if (e.target.getAttribute('aria-disabled') === 'true') e.preventDefault();
+            else if (e.target.dataset.principal) this._cambiar(e);
+        });
     }
 
     /** Muestra lo guardado (criterio 3). Al cerrar, el foco vuelve a `opener` (criterios 11 y 14). */
     async abrir(opener) {
         const { lista, principal } = monedasActuales();
-        this._lista = lista;
         this._principal = principal;
-        const enUso = await monedasEnUso();
-        this.render((m) => filaMoneda(m, { enUso: enUso.has(m.id), principal: m.id === principal }));
+        this._enUso = await monedasEnUso();
+        this._lista = lista.map((m) => ({ ...m, elegida: m.elegida || this._enUso.has(m.id) }));
+        this.render();
         this._ui.returnFocusTo(opener);
         await this._ui.open();
         const titulo = this._ui._titleEl;
@@ -40,10 +45,8 @@ export class MisMonedas extends HTMLElement {
 
     /** Criterio 11 y escenario de error. */
     async guardar() {
-        const marcadas = new Set([...this._ui._bodyEl.querySelectorAll('input:checked')].map((c) => c.value));
-        const lista = this._lista.map((m) => ({ ...m, elegida: marcadas.has(m.id) }));
         try {
-            await guardarMonedas({ lista, principal: this._principal });
+            await guardarMonedas({ lista: this._lista, principal: this._principal });
         } catch {
             this._ui._bodyEl.querySelector('[data-error]').hidden = false;
             return;
@@ -52,7 +55,17 @@ export class MisMonedas extends HTMLElement {
         this._ui.close();
     }
 
-    render(fila) {
+    /** Criterios 4 y 5: marcar o desmarcar redibuja la fila; Hacer principal cambia la principal y deja ahí el foco. */
+    _cambiar(e) {
+        const id = e.target.dataset.principal || e.target.value;
+        if (e.target.dataset.principal) this._principal = id;
+        else this._lista = this._lista.map((m) => (m.id === id ? { ...m, elegida: e.target.checked } : m));
+        this.render();
+        [...this._ui._bodyEl.querySelectorAll('input')].find((c) => c.value === id)?.focus();
+    }
+
+    render() {
+        const fila = (m) => filaMoneda(m, { enUso: this._enUso.has(m.id), principal: m.id === this._principal });
         this._ui._bodyEl.innerHTML = `
             <fieldset>
                 <legend class="fs-6 text-body-secondary mb-3">Elegí con qué monedas cargás tus montos.</legend>
