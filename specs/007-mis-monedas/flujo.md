@@ -55,9 +55,10 @@ vuelve al botón del menú de usuario (criterios 11, 13 y 14). `Escape` la cierr
 │ [ ] Reales (R$)        [Cambiar] │
 │ [x] Pesos chilenos (CLP)         │  nombre largo: baja de línea
 │   [Hacer principal] [Cambiar]    │
-│ [Agregar moneda]                 │  btn-outline
+│ [+ Agregar moneda]               │  btn-outline-primary
 │ ──                               │
-│ [Guardar]  [Cancelar]            │  modal-footer
+│            [Cancelar] [Guardar]  │  modal-footer · secundario a la
+│                                  │  izquierda, primario a la derecha
 └──────────────────────────────────┘
 
 Persona nueva, sin nada: solo «Pesos ($)» marcada y «Principal». Al tocar Cancelar:
@@ -70,15 +71,23 @@ Agregar moneda (debajo de la lista, en el lugar del botón):
 │ «Por ejemplo: Pesos chilenos»    │  form-text
 │ «Signo»  [CLP_]                  │  form-control · maxlength 4
 │ «Por ejemplo: CLP»               │
-│ [Agregar]  [Cancelar]            │
+│ [Descartar] [Agregar]            │  al cambiar: [Descartar] [Cambiar]
+
+Con cambios sin guardar, al tocar Cancelar, ✕ o Escape:
+│ ⚠ «Tenés cambios sin guardar.»   │  alert
+│ [Salir sin guardar] [Guardar]    │
 ```
 
 ## Heurísticas de Nielsen
 
 1. Sí: casillas y badge cambian al instante y al guardar hay mensaje.
 2. Sí: nombres de moneda, no códigos. "Signo" es la palabra común.
-3. Sí: nada se guarda hasta `Guardar`; `Cancelar` no pierde lo de antes.
+3. Sí: nada se guarda hasta `Guardar`; `Cancelar` no pierde lo de antes, y
+   si hay cambios sin guardar avisa antes de cerrar (criterio 18).
 4. Sí: mismos controles que `Mis datos`, y las dos opciones juntas en el menú de usuario.
+   El pie sigue el manual de UI: `Cancelar` a la izquierda y `Guardar`, el
+   primario, a la derecha. Un solo `Cancelar` en pantalla: los campos usan
+   `Descartar`.
 5. Quitar una moneda en uso: se evita con la casilla bloqueada y su ayuda.
 6. Sí: cada fila muestra el nombre y el signo.
 7. Sí: lo común (marcar Dólares) es una casilla y `Guardar`.
