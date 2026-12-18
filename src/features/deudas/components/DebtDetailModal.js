@@ -3,7 +3,7 @@
 
 import '../../../shared/components/UiModal.js';
 import { el } from '../../../shared/utils/dom.js';
-import { formatMoneda } from '../../../shared/config/monedas.js';
+import { resumenDetalle } from './detalleResumen.js';
 import { abrirRefinanciar } from '../../refinanciar/components/abrirRefinanciar.js';
 import { historialRefinanciacion } from './historialRefinanciacion.js';
 import { seccionMontos } from './detalleMontos.js';
@@ -57,69 +57,12 @@ export class DebtDetailModal extends HTMLElement {
         this.ui.returnFocusTo(el);
     }
 
-    _calcTotalesPendientes() {
-        const totales = {};
-        (this.deuda?.montos || []).forEach(m => {
-            if (!m.pagado) {
-                totales[m.moneda] = (totales[m.moneda] || 0) + (Number(m.monto) || 0);
-            }
-        });
-        return totales;
-    }
-
-    _nextVencimiento() {
-        const today = new Date().toISOString().slice(0, 10);
-        const pendientes = (this.deuda?.montos || [])
-            .filter(m => !m.pagado && m.vencimiento >= today)
-            .sort((a, b) => a.vencimiento.localeCompare(b.vencimiento));
-        return pendientes[0]?.vencimiento || '—';
-    }
-
     _renderContent() {
         this.ui.clearBody();
         if (!this.deuda) return;
 
         const montos = this.deuda.montos || [];
-        const totales = this._calcTotalesPendientes();
-        const nextVenc = this._nextVencimiento();
-
-        const totalesStr = Object.entries(totales)
-            .map(([moneda, monto]) => formatMoneda(monto, moneda))
-            .join(' / ') || '—';
-
-        const headerSection = el('div', {
-            className: 'text-center mb-4 p-3 rounded',
-            style: 'background: var(--bs-primary-bg-subtle, #e7f0f2);',
-            children: [
-                el('div', { className: 'text-muted small mb-1', text: 'Total pendiente' }),
-                el('div', {
-                    className: 'fw-bold fs-2',
-                    style: 'color: var(--bs-primary, #3d7982);',
-                    text: totalesStr
-                })
-            ]
-        });
-
-        const makeRow = (label, value) => el('div', {
-            className: 'd-flex justify-content-between py-1 border-bottom',
-            children: [
-                el('span', { className: 'text-muted', text: label }),
-                el('span', { className: 'fw-semibold text-end', text: value || '—' })
-            ]
-        });
-
-        const monedas = [...new Set(montos.map(m => m.moneda))].join(', ') || '—';
-
-        const infoSection = el('div', {
-            className: 'mb-4',
-            children: [
-                makeRow('Acreedor', this.deuda.acreedor),
-                makeRow('Tipo de deuda', this.deuda.tipoDeuda),
-                makeRow('Moneda', monedas),
-                makeRow('Próximo vencimiento', nextVenc),
-                ...(this.deuda.notas ? [makeRow('Notas', this.deuda.notas)] : [])
-            ]
-        });
+        const [headerSection, infoSection] = resumenDetalle(this.deuda);
 
         // Montos section — priority visual section
         const montosSection = seccionMontos(montos);
