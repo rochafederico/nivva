@@ -5,6 +5,7 @@ import '../../../shared/components/AppSpinner.js';
 import { GastoModel } from '../../gastos/GastoModel.js';
 import { importarDeuda } from './importarDeuda.js';
 import { importarLista, leerLista } from './importarMovimientos.js';
+import { importarMonedas } from './importarMonedas.js';
 import {
     trackEvent,
     trackFlowStart,
@@ -176,25 +177,13 @@ export class ImportDataModal extends HTMLElement {
             }
 
             const { addIngreso } = await import('../../ingresos/ingresoRepository.js');
-            const deudas = this.importData.deudas || (this.importData.data && this.importData.data.deudas) || [];
             const { addGasto } = await import('../../gastos/gastoRepository.js');
-            let importedCount = 0;
-            let errorCount = 0;
-
-            for (const deudaData of deudas) {
-                try {
-                    await importarDeuda(deudaData);
-                    importedCount++;
-
-                } catch (error) {
-                    console.error('Error al importar deuda:', deudaData, error);
-                    errorCount++;
-                }
-            }
+            const datos = await importarMonedas(this.importData);
+            const { importados: importedCount, errores: errorCount } = await importarLista(leerLista(datos, 'deudas'), importarDeuda);
 
             this.#showLoading('Importando ingresos...');
-            const { importados: ingresosImported, errores: ingresosErrors } = await importarLista(leerLista(this.importData, 'ingresos'), addIngreso);
-            const gastos = await importarLista(leerLista(this.importData, 'gastos'), (g) => addGasto(new GastoModel(g)));
+            const { importados: ingresosImported, errores: ingresosErrors } = await importarLista(leerLista(datos, 'ingresos'), addIngreso);
+            const gastos = await importarLista(leerLista(datos, 'gastos'), (g) => addGasto(new GastoModel(g)));
             const egresos = importedCount + gastos.importados;
             const egresosErrors = errorCount + gastos.errores;
 
