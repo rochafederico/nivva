@@ -1,6 +1,6 @@
 // Formulario de la refinanciación: qué se reemplaza y los campos. Guardar es de la ventana.
 import '../../../shared/components/AppForm.js';
-import monedas, { formatMoneda } from '../../../shared/config/monedas.js';
+import { formatMoneda, todasLasMonedas } from '../../../shared/config/monedas.js';
 import { mostrarErrores } from '../../gastos/components/gastoFormErrores.js';
 import { armarPlan, leerCuotas, textoTotal } from '../planCuotas.js';
 import { refinanciarErrores } from './refinanciarErrores.js';
@@ -45,7 +45,7 @@ export class RefinanciarForm extends HTMLElement {
     preparar(deuda) {
         this.deuda = deuda;
         this.acreedor.textContent = deuda.acreedor;
-        const opciones = monedas.filter((m) => montosAReemplazar(deuda, m).length);
+        const opciones = todasLasMonedas().filter((m) => montosAReemplazar(deuda, m.id).length).map((m) => ({ value: m.id, label: m.nombre }));
         const campos = opciones.length > 1
             ? CAMPOS.map((c) => (c.name === 'moneda' ? { ...c, options: opciones } : c))
             : CAMPOS.filter((c) => c.name !== 'moneda');
@@ -55,7 +55,7 @@ export class RefinanciarForm extends HTMLElement {
         formEl.noValidate = true;
         this._agregarAyudaYTotal(formEl);
         formEl.querySelector('button[type="submit"]').setAttribute('aria-label', `Refinanciar ${deuda.acreedor}`);
-        this._elegirMoneda(opciones.length > 1 ? '' : opciones[0]);
+        this._elegirMoneda(opciones.length > 1 ? '' : opciones[0]?.value);
         this._actualizar();
     }
 

@@ -6,6 +6,8 @@ export default ['ARS', 'USD'];
 export const opcionesMoneda = (actual) => monedasActuales().lista
     .filter((m) => m.elegida || m.id === actual)
     .map((m) => ({ value: m.id, label: m.nombre }));
+/** Todas las monedas de la lista, elegidas o no, en su orden. */
+export const todasLasMonedas = () => monedasActuales().lista;
 export const monedaPrincipal = () => monedasActuales().principal;
 const getSigno = (moneda) => monedasActuales().lista.find((m) => m.id === moneda)?.signo || '$';
 export const formatMoneda = (valor, moneda) => {
