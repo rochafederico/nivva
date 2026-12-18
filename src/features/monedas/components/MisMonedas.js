@@ -3,7 +3,7 @@ import '../../../shared/components/UiModal.js';
 import { guardarMonedas, monedasActuales, monedasEnUso } from '../monedasRepository.js';
 import { filaMoneda } from './misMonedasFila.js';
 import { camposMoneda } from './monedaCampos.js';
-import { cuerpoMisMonedas, pieMisMonedas } from './misMonedasPlantilla.js';
+import { cuerpoMisMonedas, pieMisMonedas, prepararVentana } from './misMonedasPlantilla.js';
 
 const GUARDADO = 'Listo, guardamos tus monedas.';
 let instancia = null;
@@ -13,8 +13,7 @@ export class MisMonedas extends HTMLElement {
         if (this._ui) return;
         this.innerHTML = '<ui-modal id="mis-monedas-modal"></ui-modal>';
         this._ui = this.querySelector('ui-modal');
-        this._ui.setTitle('Mis monedas');
-        this._ui._focusFirst = () => {}; // el foco va al título (criterio 1)
+        prepararVentana(this._ui);
         const pie = pieMisMonedas();
         pie.querySelector('[data-guardar]').addEventListener('click', () => this.guardar());
         pie.querySelector('[data-cancelar]').addEventListener('click', () => this._ui.close());
