@@ -2,6 +2,7 @@
 import '../../../shared/components/AppForm.js';
 import '../../../shared/components/UiModal.js';
 import { mapDeudasParaExportar } from './exportarDeudas.js';
+import { monedasActuales } from '../../monedas/monedasRepository.js';
 import {
     trackEvent,
     trackFlowStart,
@@ -15,7 +16,8 @@ export class ExportDataModal extends HTMLElement {
     }
 
     #createAndDownloadJsonFile(deudas, ingresos, gastos) {
-        const json = JSON.stringify({ deudas, ingresos, gastos }, null, 2);
+        const { lista, principal } = monedasActuales();
+        const json = JSON.stringify({ deudas, ingresos, gastos, monedas: { lista, principal } }, null, 2);
         const blob = new Blob([json], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
