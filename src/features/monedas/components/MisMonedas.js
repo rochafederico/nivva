@@ -3,7 +3,8 @@ import '../../../shared/components/UiModal.js';
 import { guardarMonedas, monedasActuales, monedasEnUso } from '../monedasRepository.js';
 import { filaMoneda } from './misMonedasFila.js';
 import { camposMoneda } from './monedaCampos.js';
-import { cuerpoMisMonedas, pieMisMonedas, prepararVentana } from './misMonedasPlantilla.js';
+import { cuerpoMisMonedas, enfocarTitulo, pieMisMonedas, prepararVentana } from './misMonedasPlantilla.js';
+import { salidaMisMonedas } from './misMonedasSalir.js';
 
 const GUARDADO = 'Listo, guardamos tus monedas.';
 let instancia = null;
@@ -16,8 +17,9 @@ export class MisMonedas extends HTMLElement {
         prepararVentana(this._ui);
         const pie = pieMisMonedas();
         pie.querySelector('[data-guardar]').addEventListener('click', () => this.guardar());
-        pie.querySelector('[data-cancelar]').addEventListener('click', () => this._ui.close());
         this._ui.addFooter(pie);
+        this._salida = salidaMisMonedas(this._ui, () => !monedasActuales().guardada && !this._enUso.size);
+        pie.querySelector('[data-cancelar]').addEventListener('click', () => this._salida.salir());
         this._ui._bodyEl.addEventListener('change', (e) => this._cambiar(e));
         this._ui._bodyEl.addEventListener('click', (e) => {
             if (e.target.getAttribute('aria-disabled') === 'true') e.preventDefault();
@@ -36,11 +38,10 @@ export class MisMonedas extends HTMLElement {
         this._ui._bodyEl.innerHTML = cuerpoMisMonedas();
         this.render();
         this._zona();
+        this._salida.reiniciar();
         this._ui.returnFocusTo(opener);
         await this._ui.open();
-        const titulo = this._ui._titleEl;
-        titulo.tabIndex = -1;
-        titulo.focus();
+        enfocarTitulo(this._ui);
     }
 
     /** Criterio 11 y escenario de error. */
