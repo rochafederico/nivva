@@ -40,6 +40,7 @@ async function criterios1a3() {
     assert(nombres.join(' · ') === 'Pesos ($) · Dólares (US$) · Euros (€) · Reales (R$)', 'lista en orden');
     assert(marcadas() === 'ARS', 'persona nueva: solo Pesos');
     $('[data-cancelar]').click();
+    $('[data-seguir]').click(); // el aviso del criterio 13 está en mis-monedas-salir
     await cerrada();
     await abrir({ ingreso: 'ARS' });
     assert(marcadas() === 'ARS,USD', 'ya usaba: Pesos y Dólares');
@@ -52,14 +53,14 @@ async function criterios1a3() {
 
 async function criterios4y14() {
     console.log('  Criterios 4 y 14: marcar no guarda; Cancelar cierra sin guardar');
-    await abrir();
+    await abrir({ ingreso: 'ARS' });
     casilla('EUR').click();
-    assert(marcadas() === 'ARS,EUR', 'la casilla cambia');
+    assert(marcadas() === 'ARS,USD,EUR', 'la casilla cambia');
     $('[data-cancelar]').click();
     assert(await cerrada(), 'Cancelar cierra y el foco vuelve al menú');
     assert(monedasActuales().lista.find((m) => m.id === 'EUR').elegida === false, 'no guardó');
     await abrirMisMonedas(opener);
-    assert(marcadas() === 'ARS', 'al volver a abrir, lo de antes');
+    assert(marcadas() === 'ARS,USD', 'al volver a abrir, lo de antes');
     // Escape lo resuelve el modal de Bootstrap (keyboard: true), que en happy-dom no corre: se valida a mano.
     $('[data-cancelar]').click();
     await cerrada();
