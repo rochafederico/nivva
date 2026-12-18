@@ -12,13 +12,15 @@ Spec: `specs/007-mis-monedas/spec.md` · Plan: `plan.md`
 | T06 | Montos, refinanciar y forma hablada con las monedas | 12 e introducción | Agregar un monto en Reales y escucharlo con el lector | `MontoForm.js`, `montoCampos.js`, `RefinanciarForm.js`, `montoHablado.js`, `test/monedas-montos.test.js`, `test/iteraciones.suite.js`, `tareas.md` | 170 | pendiente |
 | T07 | Aviso al salir sin configurar y nombre en el detalle | 13 | Con la app vacía, cancelar y ver el aviso; abrir el detalle de un egreso | `MisMonedas.js`, `DebtDetailModal.js`, `detalleResumen.js`, `test/mis-monedas-salir.test.js`, `test/iteraciones.suite.js`, `tareas.md` | 170 | pendiente |
 | T08 | Copia de seguridad con monedas y revisión a mano | 15 y escenarios | Exportar, borrar todo e importar; importar una copia vieja; importar una copia con una moneda propia sobre datos que ya tienen otra; recorrer a 320 px, con teclado y lector | `ExportDataModal.js`, `ImportDataModal.js`, `importarMonedas.js`, `test/monedas-copia.test.js`, `test/iteraciones.suite.js`, `tareas.md` | 160 | pendiente |
+| T09 | Cambios sin guardar, `Descartar` y orden del pie | 7, 9, 18 | Agregar una moneda y tocar `Cancelar`: ver el aviso; `Descartar` en los campos; pie con `Guardar` a la derecha | `MisMonedas.js`, `misMonedasSalir.js`, `misMonedasPlantilla.js`, `monedaCampos.js`, `test/mis-monedas-cambios.test.js`, `test/mis-monedas-agregar.test.js`, `test/iteraciones.suite.js`, `tareas.md` | 180 | pendiente |
+| T10 | Aclaración en los indicadores del Inicio | 17 | Con montos en Pesos y Dólares como principal, ver la aclaración debajo de los indicadores | `StatsIndicators.js`, `kpiBanner.js`, `test/mis-monedas-principal.test.js`, `tareas.md` | 60 | pendiente |
 
 Estados: pendiente · en curso · en PR · mergeada.
 Solo una tarea puede estar **en curso**.
 
 ## Orden y dependencias
 
-T01 → T02 → T03 → T04 → T05 → T06 → T07 → T08
+T01 → T02 → T03 → T04 → T05 → T06 → T07 → T08 → T09 → T10
 
 T02 es la primera que cambia lo que ve la persona: se valida en el teléfono antes de seguir. T08 incluye la revisión a
 mano: teclado, lector de pantalla, contraste, zoom al 200 % y ancho de 320 px.

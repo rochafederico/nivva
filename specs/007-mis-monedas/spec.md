@@ -72,15 +72,17 @@ la primera vez que se abre esta versión.
 ### Agregar y cambiar
 
 7. **Dado** la ventana, **cuando** se toca `Agregar moneda`, **entonces**
-   aparecen los campos `Nombre` y `Signo` con `Agregar` y `Cancelar`, y el
-   foco va a `Nombre`. `Nombre` tiene la ayuda `Por ejemplo: Pesos chilenos`
+   aparecen los campos `Nombre` y `Signo` con `Descartar` y `Agregar`, y el
+   foco va a `Nombre`. `Descartar` cierra los campos sin agregar y el foco
+   vuelve a `Agregar moneda`. `Nombre` tiene la ayuda `Por ejemplo: Pesos chilenos`
    y `Signo` la ayuda `Por ejemplo: CLP`.
 8. **Dado** los dos campos completos, **cuando** se toca `Agregar` o se
    presiona `Enter`, **entonces** la moneda aparece al final de la lista,
    marcada, y el foco va a su casilla.
 9. **Dado** cualquier moneda de la lista, **cuando** se toca `Cambiar` en
-   ella, **entonces** aparecen `Nombre` y `Signo` con lo que tiene, y al
-   tocar `Agregar` o presionar `Enter` la lista muestra lo nuevo. Si tiene
+   ella, **entonces** aparecen `Nombre` y `Signo` con lo que tiene, con
+   `Descartar` y `Cambiar`, y al tocar `Cambiar` o presionar `Enter` la lista
+   muestra lo nuevo. Si tiene
    montos o ingresos, se ven con el nombre y el signo nuevos.
 10. **Dado** `Nombre` o `Signo` vacíos, o un nombre que ya está en la lista
     sin importar mayúsculas, **cuando** se intenta agregar, **entonces** no se
@@ -96,14 +98,15 @@ la primera vez que se abre esta versión.
     el campo `Moneda`, **entonces** ofrece solo las monedas marcadas, por su
     nombre y en el orden de la lista, y viene sin elegir. Al editar algo
     ya cargado, viene con su moneda.
-13. **Dado** que nunca se guardó "Mis monedas" y no usaba Nivva, **cuando**
-    se toca `Cancelar` o se presiona `Escape`, **entonces** aparece el aviso
+13. **Dado** que nunca se guardó "Mis monedas", no usaba Nivva y no hay
+    cambios sin guardar, **cuando** se toca `Cancelar` o `✕`, o se presiona
+    `Escape`, **entonces** aparece el aviso
     `La moneda va a quedar en pesos. La podés cambiar después.` con `Seguir` y
     `Volver`, y el foco va al aviso. `Seguir` cierra sin guardar y deja el
     foco en el botón del menú de usuario; `Volver` o `Escape` cierran el aviso y el foco
     vuelve a `Cancelar`, con lo marcado sin cambios.
-14. **Dado** cualquier otro caso, **cuando** se toca `Cancelar` o se presiona
-    `Escape`, **entonces** la ventana se cierra sin guardar y el foco vuelve al
+14. **Dado** cualquier otro caso, **cuando** se toca `Cancelar` o `✕`, o se
+    presiona `Escape`, **entonces** la ventana se cierra sin guardar y el foco vuelve al
     botón del menú de usuario.
 15. **Dado** una copia de seguridad, **cuando** se hace, **entonces** incluye
     las monedas y cuál es la principal. **Cuando** se restaura una hecha antes de esta versión,
@@ -116,6 +119,19 @@ la primera vez que se abre esta versión.
     **entonces** los indicadores muestran las cifras con el signo de esa
     moneda y suman solo lo cargado en ella, sin convertir las otras. Si no
     hay nada cargado en ella, muestran cero con su signo.
+17. **Dado** montos o ingresos cargados en otras monedas que no son la
+    principal, **cuando** se ve el Inicio, **entonces** debajo de los
+    indicadores dice `Solo se suma lo cargado en <nombre de la principal>.`
+
+### Cambios sin guardar
+
+18. **Dado** cambios sin guardar (una casilla, la principal, o una moneda
+    agregada o cambiada), **cuando** se toca `Cancelar` o `✕`, o se presiona
+    `Escape`, **entonces** aparece el aviso `Tenés cambios sin guardar.` con
+    `Salir sin guardar` y `Guardar`, y el foco va al aviso. `Guardar` hace lo
+    del criterio 11; `Salir sin guardar` cierra sin guardar y el foco vuelve
+    al botón del menú de usuario; `Escape` cierra el aviso y el foco vuelve a
+    `Cancelar`. Este caso va antes que los criterios 13 y 14.
 
 ## Escenarios
 
