@@ -2,9 +2,10 @@
 import '../../../shared/components/UiModal.js';
 import { guardarMonedas, monedasActuales, monedasEnUso } from '../monedasRepository.js';
 import { filaMoneda } from './misMonedasFila.js';
+import { camposMoneda } from './monedaCampos.js';
+import { cuerpoMisMonedas, pieMisMonedas } from './misMonedasPlantilla.js';
 
 const GUARDADO = 'Listo, guardamos tus monedas.';
-const ERROR = 'No pudimos guardar tus monedas. Intentá de nuevo.';
 let instancia = null;
 
 export class MisMonedas extends HTMLElement {
@@ -14,11 +15,7 @@ export class MisMonedas extends HTMLElement {
         this._ui = this.querySelector('ui-modal');
         this._ui.setTitle('Mis monedas');
         this._ui._focusFirst = () => {}; // el foco va al título (criterio 1)
-        const pie = document.createElement('div');
-        pie.className = 'd-flex flex-wrap gap-2 justify-content-end';
-        pie.innerHTML = `
-            <button type="button" class="btn btn-primary" data-guardar>Guardar</button>
-            <button type="button" class="btn btn-outline-secondary" data-cancelar>Cancelar</button>`;
+        const pie = pieMisMonedas();
         pie.querySelector('[data-guardar]').addEventListener('click', () => this.guardar());
         pie.querySelector('[data-cancelar]').addEventListener('click', () => this._ui.close());
         this._ui.addFooter(pie);
@@ -26,6 +23,8 @@ export class MisMonedas extends HTMLElement {
         this._ui._bodyEl.addEventListener('click', (e) => {
             if (e.target.getAttribute('aria-disabled') === 'true') e.preventDefault();
             else if (e.target.dataset.principal) this._cambiar(e);
+            else if ('agregar' in e.target.dataset) this._zona({});
+            else if (e.target.dataset.cambiar) this._zona(this._lista.find((m) => m.id === e.target.dataset.cambiar));
         });
     }
 
@@ -35,7 +34,9 @@ export class MisMonedas extends HTMLElement {
         this._principal = principal;
         this._enUso = await monedasEnUso();
         this._lista = lista.map((m) => ({ ...m, elegida: m.elegida || this._enUso.has(m.id) }));
+        this._ui._bodyEl.innerHTML = cuerpoMisMonedas();
         this.render();
+        this._zona();
         this._ui.returnFocusTo(opener);
         await this._ui.open();
         const titulo = this._ui._titleEl;
@@ -60,18 +61,32 @@ export class MisMonedas extends HTMLElement {
         const id = e.target.dataset.principal || e.target.value;
         if (e.target.dataset.principal) this._principal = id;
         else this._lista = this._lista.map((m) => (m.id === id ? { ...m, elegida: e.target.checked } : m));
-        this.render();
-        [...this._ui._bodyEl.querySelectorAll('input')].find((c) => c.value === id)?.focus();
+        this.render(id);
     }
 
-    render() {
+    /** Criterios 7 a 10: sin moneda, el botón Agregar moneda; con una, sus campos (vacíos para agregar). */
+    _zona(moneda) {
+        const zona = this._ui._bodyEl.querySelector('[data-zona]');
+        zona.innerHTML = '<button type="button" class="btn btn-outline-secondary" data-agregar>Agregar moneda</button>';
+        if (!moneda) return;
+        const onCancelar = () => { this._zona(); zona.querySelector('button').focus(); };
+        zona.replaceChildren(camposMoneda({ moneda, lista: this._lista, onListo: (datos) => this._listo(moneda, datos), onCancelar }));
+        zona.querySelector('input').focus();
+    }
+
+    _listo(moneda, datos) {
+        const id = moneda.id || `propia-${crypto.randomUUID()}`;
+        this._lista = moneda.id ? this._lista.map((m) => (m.id === id ? { ...m, ...datos } : m))
+            : [...this._lista, { id, ...datos, elegida: true }];
+        this._zona();
+        this.render(id);
+    }
+
+    /** Dibuja la lista y, si se indica, deja el foco en la casilla de esa moneda. */
+    render(foco) {
         const fila = (m) => filaMoneda(m, { enUso: this._enUso.has(m.id), principal: m.id === this._principal });
-        this._ui._bodyEl.innerHTML = `
-            <fieldset>
-                <legend class="fs-6 text-body-secondary mb-3">Elegí con qué monedas cargás tus montos.</legend>
-                <div class="list-group">${this._lista.map(fila).join('')}</div>
-            </fieldset>
-            <p class="text-danger mt-3 mb-0" role="alert" data-error hidden>${ERROR}</p>`;
+        this._ui._bodyEl.querySelector('[data-lista]').innerHTML = this._lista.map(fila).join('');
+        [...this._ui._bodyEl.querySelectorAll('[data-lista] input')].find((c) => c.value === foco)?.focus();
     }
 }
 
