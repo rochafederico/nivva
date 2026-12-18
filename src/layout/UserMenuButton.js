@@ -1,5 +1,6 @@
 import { createNavbarPopover } from './navbarPopoversController.js';
 import { openSettingsFrom } from './settingsShortcutAction.js';
+import { abrirMisMonedas } from '../features/monedas/components/MisMonedas.js';
 import { createIconButton } from '../shared/components/createIconButton.js';
 import { destroyPopover } from '../shared/ui/bootstrap/index.js';
 
@@ -30,6 +31,11 @@ export class UserMenuButton extends HTMLElement {
     if (!popoverElement) return;
     this._popoverElement = popoverElement;
     this._onPopoverClick = (e) => {
+      if (e.target.closest('[data-user-monedas]')) {
+        e.preventDefault();
+        this._popover?.hide();
+        abrirMisMonedas(btn);
+      }
       if (e.target.closest('[data-user-settings]')) {
         e.preventDefault();
         this._popover?.hide();
@@ -54,10 +60,11 @@ export class UserMenuButton extends HTMLElement {
     this._popover = createNavbarPopover(btn, {
       html: true,
       content: '<div class="list-group list-group-flush">' +
-        '<button type="button" class="list-group-item list-group-item-action" data-user-settings><i class="bi bi-gear me-2" aria-hidden="true"></i>Configuración</button>' +
+        '<button type="button" class="list-group-item list-group-item-action" data-user-monedas><i class="bi bi-cash-coin me-2" aria-hidden="true"></i>Mis monedas</button>' +
+        '<button type="button" class="list-group-item list-group-item-action" data-user-settings><i class="bi bi-database me-2" aria-hidden="true"></i>Mis datos</button>' +
         '</div>',
       allowList: {
-        button: ['type', 'class', 'data-user-settings'],
+        button: ['type', 'class', 'data-user-settings', 'data-user-monedas'],
         i: ['class', 'aria-hidden'],
       },
     });
@@ -70,7 +77,7 @@ export class UserMenuButton extends HTMLElement {
       icon: 'bi-person-circle',
       label: 'Abrir menú de usuario',
     });
-    // Ajustes (exportar / importar) viven en este menú: el tour lo señala
+    // Mis monedas y Mis datos (exportar / importar) viven en este menú: el tour lo señala
     button.dataset.tourStep = 'config';
     this.replaceChildren(button);
   }

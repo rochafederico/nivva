@@ -1,6 +1,6 @@
 // Spec 007: las monedas de la persona, en un registro de `ajustes`, y en memoria para leerlas sin esperar.
 import { getDB } from '../../shared/database/initDB.js';
-import { AJUSTES_STORE, DEUDAS_STORE, GASTOS_STORE, INGRESOS_STORE } from '../../shared/database/schema.js';
+import { AJUSTES_STORE, DEUDAS_STORE, GASTOS_STORE, INGRESOS_STORE, MONTOS_STORE } from '../../shared/database/schema.js';
 
 const CLAVE = 'monedas';
 
@@ -56,6 +56,15 @@ export async function cargarMonedas() {
 /** Las monedas en memoria. Antes de cargar, las de una persona nueva. */
 export function monedasActuales() {
     return actuales || monedasIniciales(false);
+}
+
+/** Los códigos de moneda que ya usan montos, gastos o ingresos (criterio 6). */
+export async function monedasEnUso() {
+    const enUso = new Set();
+    for (const store of [MONTOS_STORE, GASTOS_STORE, INGRESOS_STORE]) {
+        (await pedir(store, 'readonly', (s) => s.getAll())).forEach((r) => r.moneda && enUso.add(r.moneda));
+    }
+    return enUso;
 }
 
 /** Guarda lo que la persona eligió (criterio 11) y avisa a quien muestra cifras. */
