@@ -72,15 +72,17 @@ la primera vez que se abre esta versión.
 ### Agregar y cambiar
 
 7. **Dado** la ventana, **cuando** se toca `Agregar moneda`, **entonces**
-   aparecen los campos `Nombre` y `Signo` con `Agregar` y `Cancelar`, y el
-   foco va a `Nombre`. `Nombre` tiene la ayuda `Por ejemplo: Pesos chilenos`
+   aparecen los campos `Nombre` y `Signo` con `Listo` y `Cancelar`, y el
+   foco va a `Nombre`. Mientras están los campos, la ventana no muestra
+   `Guardar` ni su `Cancelar`. `Nombre` tiene la ayuda `Por ejemplo: Pesos chilenos`
    y `Signo` la ayuda `Por ejemplo: CLP`.
-8. **Dado** los dos campos completos, **cuando** se toca `Agregar` o se
+8. **Dado** los dos campos completos, **cuando** se toca `Listo` o se
    presiona `Enter`, **entonces** la moneda aparece al final de la lista,
-   marcada, y el foco va a su casilla.
+   marcada, vuelven `Guardar` y `Cancelar` y el foco va a su casilla.
 9. **Dado** cualquier moneda de la lista, **cuando** se toca `Cambiar` en
-   ella, **entonces** aparecen `Nombre` y `Signo` con lo que tiene, y al
-   tocar `Agregar` o presionar `Enter` la lista muestra lo nuevo. Si tiene
+   ella, **entonces** aparecen `Nombre` y `Signo` con lo que tiene, como en
+   el criterio 7, y al tocar `Listo` o presionar `Enter` la lista muestra lo
+   nuevo. Si tiene
    montos o ingresos, se ven con el nombre y el signo nuevos.
 10. **Dado** `Nombre` o `Signo` vacíos, o un nombre que ya está en la lista
     sin importar mayúsculas, **cuando** se intenta agregar, **entonces** no se
@@ -153,7 +155,7 @@ Ver `docs/sdd/accesibilidad.md`.
 | Monedas sugeridas | `Pesos ($)` · `Dólares (US$)` · `Euros (€)` · `Reales (R$)` |
 | Marca de la principal | `Principal` |
 | Ayuda de moneda usada | `La usás en lo que ya cargaste.` |
-| Botones | `Agregar moneda` · `Hacer principal` · `Cambiar` · `Agregar` · `Guardar` · `Cancelar` |
+| Botones | `Agregar moneda` · `Hacer principal` · `Cambiar` · `Listo` · `Guardar` · `Cancelar` |
 | Campos | `Nombre` · `Signo` |
 | Ayudas | `Por ejemplo: Pesos chilenos` · `Por ejemplo: CLP` |
 | Errores por campo | `Escribí el nombre.` · `Escribí el signo.` · `Ya tenés una moneda con ese nombre.` |
