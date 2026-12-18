@@ -12,7 +12,7 @@ flowchart TD
   M -->|marca o desmarca · 4| M
   M -->|Hacer principal · 5| M
   M -->|Agregar moneda o Cambiar · 7, 9| F[Nombre y Signo]
-  F -->|Agregar o Enter · 8, 9| M
+  F -->|Listo o Enter · 8, 9| M
   F -->|vacío o repetido · 10| F
   F -->|Cancelar| M
   M -->|Guardar · 11| C2[Se cierra, foco en el menú de usuario, mensaje]
@@ -65,12 +65,12 @@ Persona nueva, sin nada: solo «Pesos ($)» marcada y «Principal». Al tocar Ca
 │   La podés cambiar después.»      │
 │ [Seguir]  [Volver]               │
 
-Agregar moneda (debajo de la lista, en el lugar del botón):
+Agregar moneda (debajo de la lista, en el lugar del botón; sin Guardar ni Cancelar abajo):
 │ «Nombre» [Pesos chilenos______]  │  form-control · maxlength 20
 │ «Por ejemplo: Pesos chilenos»    │  form-text
 │ «Signo»  [CLP_]                  │  form-control · maxlength 4
 │ «Por ejemplo: CLP»               │
-│ [Agregar]  [Cancelar]            │
+│ [Listo]  [Cancelar]              │
 ```
 
 ## Heurísticas de Nielsen
