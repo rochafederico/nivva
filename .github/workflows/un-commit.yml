@@ -1,0 +1,31 @@
+name: Un commit por PR
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  un-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Un solo commit, rebaseado sobre la base
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if ! git merge-base --is-ancestor "$BASE_SHA" "$HEAD_SHA"; then
+            echo "::error::El PR no está rebaseado sobre su base. Rebaseá y pusheá con --force-with-lease."
+            exit 1
+          fi
+          COMMITS=$(git rev-list --count "$BASE_SHA..$HEAD_SHA")
+          if [ "$COMMITS" -ne 1 ]; then
+            echo "::error::El PR tiene $COMMITS commits y debe tener uno solo. Unilos con --amend o un rebase."
+            exit 1
+          fi
+          echo "✓ Un solo commit, rebaseado sobre la base."
