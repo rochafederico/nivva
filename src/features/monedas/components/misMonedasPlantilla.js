@@ -1,6 +1,13 @@
 // Spec 007: el esqueleto de la ventana "Mis monedas" (ver el wireframe de flujo.md).
 const ERROR = 'No pudimos guardar tus monedas. Intentá de nuevo.';
 
+/** Título, foco en el título (criterio 1) y lista con scroll propio, para que el pie quede siempre a la vista. */
+export function prepararVentana(ui) {
+    ui.setTitle('Mis monedas');
+    ui._focusFirst = () => {};
+    ui._modalEl.querySelector('.modal-dialog').classList.add('modal-dialog-scrollable');
+}
+
 /** La bajada y la lista (criterio 2), el lugar de Agregar moneda (7) y el error al guardar. */
 export function cuerpoMisMonedas() {
     return `

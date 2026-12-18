@@ -1,14 +1,16 @@
 // Spec 007, criterios 7 a 10: los campos Nombre y Signo para agregar o cambiar una moneda.
 import { escapar } from './misMonedasFila.js';
 
+const elCampo = (form, name) => form.querySelector(`#moneda-campo-${name}`);
 const ERRORES = { denominacion: 'Escribí el nombre.', signo: 'Escribí el signo.', repetido: 'Ya tenés una moneda con ese nombre.' };
 
+// "search" en el name: Safari en iOS no ofrece autorrellenar contactos ahí, aunque la etiqueta diga Nombre.
 function campo(name, label, valor, max, ayuda) {
     const id = `moneda-campo-${name}`;
     return `
         <div class="mb-3">
             <label class="form-label" for="${id}">${label}</label>
-            <input class="form-control" id="${id}" name="${name}" maxlength="${max}" value="${escapar(valor)}"
+            <input class="form-control" id="${id}" name="${name}-search" maxlength="${max}" value="${escapar(valor)}"
                 autocomplete="off" aria-describedby="${id}-ayuda">
             <div class="invalid-feedback" id="${id}-error"></div>
             <div class="form-text" id="${id}-ayuda">${ayuda}</div>
@@ -16,7 +18,7 @@ function campo(name, label, valor, max, ayuda) {
 }
 
 function marcar(form, name, texto) {
-    const input = form.elements[name];
+    const input = elCampo(form, name);
     form.querySelector(`#${input.id}-error`).textContent = texto;
     input.classList.toggle('is-invalid', Boolean(texto));
     input.setAttribute('aria-invalid', String(Boolean(texto)));
@@ -37,13 +39,13 @@ export function camposMoneda({ moneda, lista, onListo, onCancelar }) {
         </div>`;
     form.addEventListener('submit', (e) => {
         e.preventDefault();
-        const nombre = form.elements.denominacion.value.trim();
-        const signo = form.elements.signo.value.trim();
+        const nombre = elCampo(form, 'denominacion').value.trim();
+        const signo = elCampo(form, 'signo').value.trim();
         const repetido = nombres.has(nombre.toLocaleLowerCase('es'));
         const errores = { denominacion: !nombre ? ERRORES.denominacion : repetido ? ERRORES.repetido : '', signo: signo ? '' : ERRORES.signo };
         Object.entries(errores).forEach(([name, texto]) => marcar(form, name, texto));
         const primero = Object.keys(errores).find((name) => errores[name]);
-        if (primero) form.elements[primero].focus();
+        if (primero) elCampo(form, primero).focus();
         else onListo({ nombre, signo });
     });
     form.querySelector('[data-cancelar-campos]').addEventListener('click', onCancelar);

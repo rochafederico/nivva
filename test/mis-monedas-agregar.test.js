@@ -4,7 +4,7 @@ import { assert } from './setup.js';
 import { formatMoneda } from '../src/shared/config/monedas.js';
 import { $, abrir, casilla, cerrada, ventana } from './mis-monedas.test.js';
 
-const campo = (name) => $(`[data-zona] [name="${name}"]`);
+const campo = (name) => $(`[data-zona] #moneda-campo-${name}`);
 const etiquetas = () => [...ventana()._modalEl.querySelectorAll('[data-lista] label')].map((l) => l.textContent.replace('Principal', '').trim());
 const error = (name) => document.getElementById(`moneda-campo-${name}-error`).textContent;
 
