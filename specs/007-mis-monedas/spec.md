@@ -24,10 +24,9 @@ paso cuando se rehaga.
 - Incluye: la opción `Mis monedas` en el menú de usuario, al lado de
   `Configuración`, que pasa a llamarse `Mis datos`; elegir entre
   Pesos, Dólares, Euros y Reales; agregar monedas propias con nombre y signo;
-  cambiar el nombre y el signo; dejar de usar una moneda sin montos ni
-  ingresos; elegir la moneda principal, la que muestran los indicadores del
-  Inicio; el aviso de que queda en pesos si no se configura; ver el nombre
-  en el campo `Moneda` y el signo en cada cifra.
+  editar el nombre y el signo de una moneda propia; dejar de usar una moneda
+  sin montos ni ingresos; elegir la moneda principal, la que se ve en el Inicio; ver el
+  nombre en el campo `Moneda` y el signo en cada cifra.
 - No incluye: cambiar "Empezá por acá" (lo hace la 005), cambiar qué
   muestra la Deuda total (sigue separada por moneda), tipos de cambio ni
   convertir entre monedas, ni borrar una moneda propia de la lista.
@@ -38,7 +37,8 @@ Monto visible y hablado como en la spec 001, con el signo y el nombre de cada
 moneda: `$` y peso, `US$` y dólar, `€` y euro, `R$` y real. Una moneda propia
 se ve con su signo y se dice con su nombre tal como se escribió, sin cambiarlo
 a singular. "Ya usaba Nivva" es tener al menos un egreso o un ingreso cargado
-la primera vez que se abre esta versión.
+la primera vez que se abre esta versión. Cada cambio se guarda en el momento:
+la ventana no tiene `Guardar`.
 
 ### Abrir
 
@@ -47,81 +47,93 @@ la primera vez que se abre esta versión.
    antes se llamaba `Configuración`, con el título `Mis datos`. Al tocar
    `Mis monedas` se abre la ventana "Mis monedas" con el foco en su título.
 2. **Dado** la ventana abierta, **cuando** se ve, **entonces** muestra
-   `Elegí con qué monedas cargás tus montos.` y la lista `Pesos ($)`,
-   `Dólares (US$)`, `Euros (€)` y `Reales (R$)`, después las monedas propias
-   en el orden en que se agregaron, cada una con su casilla, y abajo
-   `Agregar moneda`, `Guardar` y `Cancelar`.
-3. **Dado** que nunca se guardó "Mis monedas", **cuando** se abre,
-   **entonces** viene marcada solo `Pesos`, o `Pesos` y `Dólares` si ya usaba
-   Nivva. Si ya se guardó, vienen marcadas las que se eligieron.
+   `Elegí con qué monedas cargás tus montos e ingresos.`, el campo
+   `Moneda principal` y la lista `Pesos ($)`, `Dólares (US$)`, `Euros (€)` y
+   `Reales (R$)`, después las monedas propias en el orden en que se
+   agregaron, cada una con su interruptor, y abajo `+ Agregar moneda`. Se
+   cierra con `✕` o `Escape`, sin pie de botones. En el teléfono ocupa toda
+   la pantalla.
+3. **Dado** que nunca se cambió "Mis monedas", **cuando** se abre,
+   **entonces** viene activada solo `Pesos`, o `Pesos` y `Dólares` si ya
+   usaba Nivva.
 
 ### Elegir
 
-4. **Dado** la lista, **cuando** se marca o desmarca una casilla con el dedo,
-   el mouse o `Espacio`, **entonces** cambia y no se guarda hasta tocar
-   `Guardar`.
-5. **Dado** la lista, **cuando** se ve, **entonces** una sola moneda marcada
-   dice `Principal` junto a su nombre y no se puede desmarcar. Arranca en
-   `Pesos`. Cada otra moneda marcada tiene `Hacer principal`: al tocarlo pasa
-   a ser la principal, la anterior deja de serlo y el foco queda en la nueva.
-   Si se desmarca una moneda, su `Hacer principal` desaparece.
+4. **Dado** la lista, **cuando** se activa o desactiva un interruptor con el
+   dedo, el mouse o `Espacio`, **entonces** se guarda en ese momento y el foco
+   queda en él.
+5. **Dado** la ventana, **cuando** se ve, **entonces** `Moneda principal`,
+   con la ayuda `Es la que ves en el Inicio.`, ofrece las monedas activadas
+   por su nombre y en el orden de la lista, y viene con la principal, que
+   arranca en `Pesos`. Al elegir otra se guarda en ese momento y el foco queda
+   en el campo. Una moneda desactivada deja de estar en el campo. La
+   principal no se puede desactivar y dice `No la podés quitar: es la principal.`
 6. **Dado** una moneda con al menos un monto o un ingreso cargado, **cuando**
-   se ve, **entonces** está marcada, no se puede desmarcar y dice
-   `La usás en lo que ya cargaste.`
+   se ve, **entonces** está activada, no se puede desactivar y dice
+   `No la podés quitar: la usás en lo que ya cargaste.` Si además es la
+   principal, dice solo esto. Un interruptor que no se puede desactivar se ve
+   con el mismo contraste que los demás y sin otra marca.
 
-### Agregar y cambiar
+### Agregar y editar
 
-7. **Dado** la ventana, **cuando** se toca `Agregar moneda`, **entonces**
-   aparecen los campos `Nombre` y `Signo` con `Agregar` y `Cancelar`, y el
-   foco va a `Nombre`. `Nombre` tiene la ayuda `Por ejemplo: Pesos chilenos`
-   y `Signo` la ayuda `Por ejemplo: CLP`.
-8. **Dado** los dos campos completos, **cuando** se toca `Agregar` o se
-   presiona `Enter`, **entonces** la moneda aparece al final de la lista,
-   marcada, y el foco va a su casilla.
-9. **Dado** cualquier moneda de la lista, **cuando** se toca `Cambiar` en
-   ella, **entonces** aparecen `Nombre` y `Signo` con lo que tiene, y al
-   tocar `Agregar` o presionar `Enter` la lista muestra lo nuevo. Si tiene
-   montos o ingresos, se ven con el nombre y el signo nuevos.
-10. **Dado** `Nombre` o `Signo` vacíos, o un nombre que ya está en la lista
-    sin importar mayúsculas, **cuando** se intenta agregar, **entonces** no se
-    agrega, el campo dice qué le falta y el foco va al primero con error.
-    `Nombre` no deja escribir más de 20 caracteres ni `Signo` más de 4.
+7. **Dado** la lista, **cuando** se toca `+ Agregar moneda`, **entonces** la
+   lista se reemplaza por la vista `Nueva moneda`, con `← Volver`, los campos
+   `Nombre` y `Signo`, la vista previa `Así se ve: <signo> 1.500,00` y abajo
+   `Cancelar` y `Guardar`, y el foco va a `Nombre`. `Nombre` tiene la ayuda
+   `Por ejemplo: Pesos chilenos` y `Signo` la ayuda `Por ejemplo: CLP$`.
+8. **Dado** los dos campos completos, **cuando** se toca `Guardar` o se
+   presiona `Enter`, **entonces** la moneda se guarda, vuelve la lista con
+   ella al final y activada, el foco va a su interruptor y se anuncia sin
+   mover el foco `Agregamos <nombre>.`
+9. **Dado** una moneda propia, **cuando** se toca `Editar` en ella,
+   **entonces** se ve la vista `Editar moneda`, como la del criterio 7, con
+   lo que tiene. Si tiene montos o ingresos, dice `Lo que ya cargaste se va
+   a ver con el nombre y el signo nuevos.` Al guardar vuelve la lista con lo
+   nuevo, el foco va a su `Editar` y se anuncia `Guardamos <nombre>.`
+   `Pesos`, `Dólares`, `Euros` y `Reales` no tienen `Editar`.
+10. **Dado** `Nombre` o `Signo` vacíos, o un nombre o un signo que ya están
+    en la lista sin importar mayúsculas, **cuando** se intenta guardar,
+    **entonces** no se guarda, el campo dice qué le falta y el foco va al
+    primero con error. `Nombre` no deja escribir más de 20 caracteres ni
+    `Signo` más de 4.
+11. **Dado** la vista `Nueva moneda` o `Editar moneda`, **cuando** se toca
+    `Cancelar` o `← Volver`, o se presiona `Escape`, **entonces** vuelve la
+    lista sin guardar y el foco va al botón que abrió la vista. Si se escribió
+    algo, antes aparece `Tenés cambios sin guardar.` con `Seguir editando` y
+    `Descartar`, y el foco va al aviso; `Seguir editando` o `Escape` lo
+    cierran y el foco vuelve al campo donde estaba.
 
-### Guardar y salir
+### Usar y salir
 
-11. **Dado** cambios en la lista, **cuando** se toca `Guardar`, **entonces**
-    la ventana se cierra, se anuncia sin mover el foco `Listo, guardamos tus
-    monedas.` y el foco vuelve al botón del menú de usuario.
 12. **Dado** monedas guardadas, **cuando** se abre cualquier formulario con
-    el campo `Moneda`, **entonces** ofrece solo las monedas marcadas, por su
+    el campo `Moneda`, **entonces** ofrece solo las monedas activadas, por su
     nombre y en el orden de la lista, y viene sin elegir. Al editar algo
     ya cargado, viene con su moneda.
-13. **Dado** que nunca se guardó "Mis monedas" y no usaba Nivva, **cuando**
-    se toca `Cancelar` o se presiona `Escape`, **entonces** aparece el aviso
-    `La moneda va a quedar en pesos. La podés cambiar después.` con `Seguir` y
-    `Volver`, y el foco va al aviso. `Seguir` cierra sin guardar y deja el
-    foco en el botón del menú de usuario; `Volver` o `Escape` cierran el aviso y el foco
-    vuelve a `Cancelar`, con lo marcado sin cambios.
-14. **Dado** cualquier otro caso, **cuando** se toca `Cancelar` o se presiona
-    `Escape`, **entonces** la ventana se cierra sin guardar y el foco vuelve al
-    botón del menú de usuario.
-15. **Dado** una copia de seguridad, **cuando** se hace, **entonces** incluye
+13. **Dado** la lista, **cuando** se toca `✕` o se presiona `Escape`,
+    **entonces** la ventana se cierra y el foco vuelve al botón del menú de
+    usuario.
+14. **Dado** una copia de seguridad, **cuando** se hace, **entonces** incluye
     las monedas y cuál es la principal. **Cuando** se restaura una hecha antes de esta versión,
     **entonces** quedan `Pesos` y `Dólares` y las que usen sus datos, con
     `Pesos` como principal.
 
 ### Moneda principal en el Inicio
 
-16. **Dado** una moneda principal guardada, **cuando** se ve el Inicio,
+15. **Dado** una moneda principal guardada, **cuando** se ve el Inicio,
     **entonces** los indicadores muestran las cifras con el signo de esa
     moneda y suman solo lo cargado en ella, sin convertir las otras. Si no
     hay nada cargado en ella, muestran cero con su signo.
+16. **Dado** montos o ingresos cargados en otras monedas, **cuando** se ve el
+    Inicio, **entonces** debajo de los indicadores dice
+    `Solo se suma lo cargado en <nombre de la principal>.`
 
 ## Escenarios
 
-- Error: si no se puede guardar, la ventana sigue abierta con lo marcado y
-  dice `No pudimos guardar tus monedas. Intentá de nuevo.`
-- Vacío: con la app vacía y sin configurar, el campo `Moneda` ofrece `Pesos`.
+- Error: si un cambio no se puede guardar, el interruptor o el campo vuelve a
+  como estaba, o la vista sigue abierta con lo escrito, y dice `No pudimos
+  guardar tus monedas. Intentá de nuevo.`
+- Vacío: con la app vacía y sin tocar "Mis monedas", el campo `Moneda` ofrece
+  `Pesos`.
 - Mobile: a 320 px la lista y los campos van uno debajo del otro, sin scroll
   horizontal, y con el teclado abierto el campo con foco queda visible.
 
@@ -131,16 +143,16 @@ Ver `docs/sdd/accesibilidad.md`.
 
 | Criterio | Qué tiene que poder hacer la persona | Cómo se comprueba usando la app |
 |---|---|---|
-| 1.3.1 Info y relaciones | Escuchar que las monedas son un grupo de casillas y cada una con su nombre, su signo y su ayuda | Recorrer con lector de pantalla |
-| 1.4.3 y 1.4.11 Contraste | Leer los textos y distinguir casillas marcadas, bloqueadas y el foco | Revisar el contraste a mano |
+| 1.3.1 Info y relaciones | Escuchar que las monedas son un grupo de interruptores y cada una con su nombre, su signo y su ayuda | Recorrer con lector de pantalla |
+| 1.4.3 y 1.4.11 Contraste | Leer los textos y distinguir interruptores activados, desactivados y el foco | Revisar el contraste a mano |
 | 1.4.10 Reflow | Usar la ventana a 320 px sin scroll horizontal | Achicar la ventana a 320 px |
-| 2.1.1 Teclado | Marcar, elegir la principal, agregar, cambiar, guardar y salir sin mouse (criterios 4, 5, 7 a 11, 13 y 14) | Hacer el recorrido con teclado |
-| 2.4.3 Orden del foco | Saber dónde queda el foco en cada paso (criterios 1, 5, 7, 8, 10, 11, 13 y 14) | Recorrer los criterios con teclado |
+| 2.1.1 Teclado | Activar, elegir la moneda principal, agregar, editar y salir sin mouse (criterios 4, 5, 7 a 11 y 13) | Hacer el recorrido con teclado |
+| 2.4.3 Orden del foco | Saber dónde queda el foco en cada paso (criterios 1, 4, 5, 7 a 11 y 13) | Recorrer los criterios con teclado |
 | 2.4.7 y 2.4.11 Foco visible y no tapado | Ver siempre dónde está el foco | Recorrer con `Tab` |
-| 2.5.8 Tamaño del objetivo | Tocar cada casilla, `Hacer principal` y `Cambiar` sin errar | Usarlo con el dedo en un teléfono |
-| 3.3.1 y 3.3.3 Errores | Saber qué campo falló y cómo corregirlo (criterio 10) | Agregar con campos vacíos o un nombre repetido |
-| 4.1.2 Nombre, función, valor | Escuchar si cada moneda está marcada, si se puede desmarcar y cuál es la principal | Recorrer la lista con lector de pantalla |
-| 4.1.3 Mensajes de estado | Enterarse de que se guardó sin perder el foco (criterio 11) | Guardar con lector de pantalla |
+| 2.5.8 Tamaño del objetivo | Tocar cada interruptor, `Editar` y `← Volver` sin errar | Usarlo con el dedo en un teléfono |
+| 3.3.1 y 3.3.3 Errores | Saber qué campo falló y cómo corregirlo (criterio 10) | Guardar con campos vacíos, o un nombre o un signo repetidos |
+| 4.1.2 Nombre, función, valor | Escuchar si cada moneda está activada, si se puede desactivar y por qué, y cuál es la principal | Recorrer la lista con lector de pantalla |
+| 4.1.3 Mensajes de estado | Enterarse de que se agregó o se guardó sin perder el foco (criterios 8 y 9) | Agregar con lector de pantalla |
 
 ## Textos de UI
 
@@ -148,18 +160,20 @@ Ver `docs/sdd/accesibilidad.md`.
 |---|---|
 | Opciones del menú de usuario | `Mis monedas` · `Mis datos` |
 | Título de la ventana de datos | `Mis datos` |
-| Título de la ventana | `Mis monedas` |
-| Bajada | `Elegí con qué monedas cargás tus montos.` |
+| Títulos | `Mis monedas` · `Nueva moneda` · `Editar moneda` |
+| Bajada | `Elegí con qué monedas cargás tus montos e ingresos.` |
 | Monedas sugeridas | `Pesos ($)` · `Dólares (US$)` · `Euros (€)` · `Reales (R$)` |
-| Marca de la principal | `Principal` |
-| Ayuda de moneda usada | `La usás en lo que ya cargaste.` |
-| Botones | `Agregar moneda` · `Hacer principal` · `Cambiar` · `Agregar` · `Guardar` · `Cancelar` |
+| Campo de la principal y su ayuda | `Moneda principal` · `Es la que ves en el Inicio.` |
+| Ayudas de interruptor que no se desactiva | `No la podés quitar: es la principal.` · `No la podés quitar: la usás en lo que ya cargaste.` |
+| Botones | `+ Agregar moneda` · `Editar` · `← Volver` · `Cancelar` · `Guardar` |
 | Campos | `Nombre` · `Signo` |
-| Ayudas | `Por ejemplo: Pesos chilenos` · `Por ejemplo: CLP` |
-| Errores por campo | `Escribí el nombre.` · `Escribí el signo.` · `Ya tenés una moneda con ese nombre.` |
-| Mensaje al guardar | `Listo, guardamos tus monedas.` |
-| Aviso al salir sin configurar | `La moneda va a quedar en pesos. La podés cambiar después.` |
-| Botones del aviso | `Seguir` · `Volver` |
+| Ayudas | `Por ejemplo: Pesos chilenos` · `Por ejemplo: CLP$` |
+| Vista previa | `Así se ve: <signo> 1.500,00` |
+| Aviso al editar una moneda usada | `Lo que ya cargaste se va a ver con el nombre y el signo nuevos.` |
+| Errores por campo | `Escribí el nombre.` · `Escribí el signo.` · `Ya tenés una moneda con ese nombre.` · `Ya tenés una moneda con ese signo.` |
+| Mensajes | `Agregamos <nombre>.` · `Guardamos <nombre>.` |
+| Aviso al salir de la vista | `Tenés cambios sin guardar.` · `Seguir editando` · `Descartar` |
+| Aclaración en el Inicio | `Solo se suma lo cargado en <nombre de la principal>.` |
 | Error al guardar | `No pudimos guardar tus monedas. Intentá de nuevo.` |
 
 `Mis datos` reemplaza a `Configuración` en el menú y en el título de su ventana. El glosario
@@ -172,7 +186,7 @@ Deben quedar vacías antes de aprobar.
 ## Definition of Ready
 
 - [x] Los criterios se pueden testear sin interpretar
-- [x] El alcance entra en una iteración (8 tareas o menos)
+- [ ] El alcance entra en una iteración (8 tareas o menos): son 11, ver `tareas.md`
 - [x] No hay preguntas abiertas
 - [x] Textos revisados contra voz y tono y glosario
 - [x] Criterios de accesibilidad identificados
