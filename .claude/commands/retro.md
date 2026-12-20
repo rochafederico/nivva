@@ -10,7 +10,8 @@ mostrá qué vas a cambiar y esperá un "sí". Antes de commitear, pushear,
 abrir el PR o crear issues o comentarios, mostrá el resumen y esperá el OK.
 
 1. `git fetch origin`. Verificá que todas las tareas estén mergeadas en
-   `origin/main`. Si falta alguna, listala y pará.
+   `origin/main`, y también `prueba.md` sin casos en `falla`. Si falta
+   algo, listalo y pará.
 2. Revisá los PRs de la iteración con `gh pr list --search "NNN" --state merged`
    y sus comentarios de review: ahí están las correcciones del humano.
 3. Completá `specs/NNN-descripcion/retro.md` desde la plantilla.

@@ -9,6 +9,7 @@ Respuestas cortas y concretas. Si no aplica, "nada".
 5. **Errores repetidos del agente:** ¿qué hizo mal más de una vez?
 6. **Plan:** ¿qué le faltó o sobró al plan?
 7. **Divergencias:** ¿apareció comportamiento existente que no coincide con una spec?
+8. **Prueba:** ¿qué encontró `prueba.md` que los tests no vieron?
 
 ## Aprendizajes
 
