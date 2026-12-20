@@ -574,7 +574,7 @@ async function testNotificationPopoverCloseButtonAndBadge() {
     const userPopover = popoversById.get('user-menu-btn');
     assert(userPopover !== undefined, 'El botón de usuario inicializa un popover de Bootstrap');
     assert(userPopover.opts?.content.includes('list-group'), 'El popover de usuario renderiza list-group');
-    assert(userPopover.opts?.content.includes('Configuración'), 'El popover de usuario incluye Configuración');
+    assert(/Mis monedas.*Mis datos/.test(userPopover.opts?.content), 'Spec 007, criterio 1: el popover tiene Mis monedas y Mis datos, en ese orden');
     assert(userPopover.opts?.trigger === 'click', 'El popover de usuario usa trigger click');
 
     // Dispatch the panel event as the service would
@@ -601,13 +601,11 @@ async function testNotificationPopoverCloseButtonAndBadge() {
     document.body.appendChild(popoverContent);
     userBtn.setAttribute('aria-describedby', popoverContent.id);
     userBtn.dispatchEvent(new Event('shown.bs.popover'));
-    const settingsOption = popoverContent.querySelector('[data-user-settings]');
-    assert(settingsOption !== null, 'El contenido del popover incluye la acción Configuración');
-    settingsOption.click();
+    popoverContent.querySelector('[data-user-settings]').click(); // si falta Mis datos, falla acá
 
-    assert(userPopover.hideCalls === 1, 'Al elegir Configuración, el popover de usuario se cierra');
+    assert(userPopover.hideCalls === 1, 'Al elegir Mis datos, el popover de usuario se cierra');
     const settingsModal = document.querySelector('#settings-data-modal');
-    assert(settingsModal !== null, 'Al elegir Configuración, se abre el modal de ajustes');
+    assert(settingsModal !== null, 'Al elegir Mis datos, se abre el modal de ajustes');
     userBtn.dispatchEvent(new Event('hidden.bs.popover'));
     userBtn.removeAttribute('aria-describedby');
     settingsModal?.parentElement?.remove();
