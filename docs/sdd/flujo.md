@@ -2,11 +2,11 @@
 
 Cada cambio de comportamiento de Nivva pasa por una **iteración**: una spec
 chica que se aprueba, se planifica, se implementa de a una tarea y se cierra
-con una retro. Cada paso es un PR que un humano valida y mergea.
+con una prueba y una retro. Cada paso es un PR que un humano valida y mergea.
 
 ```
-issue → spec → plan y tareas → tarea 1 … tarea N → retro → learnings
-         PR       PR             PR        PR       PR
+issue → spec → plan y tareas → tarea 1 … tarea N → prueba → retro → learnings
+         PR       PR             PR        PR       PR       PR
 ```
 
 ## Pasos de una iteración
@@ -19,7 +19,8 @@ Carpeta: `specs/NNN-descripcion/`. Rama base de cada PR: `it/NNN-descripcion`
 | 1. Spec | `/spec` | `spec.md` | Historia + escenarios + DoR | se mergea el PR |
 | 2. Plan y tareas | `/plan` | `flujo.md` (si cambia la UI), `plan.md`, `tareas.md` | Interacción + tareas | se mergea el PR |
 | 3. Implementación | `/implementar` | código y tests | — | se mergea cada PR |
-| 4. Cierre | `/retro` | `retro.md`, `docs/sdd/learnings.md` | DoD + aprendizaje | se mergea el PR |
+| 4. Prueba | `/probar` | `prueba.md` y capturas | Aceptación | se mergea el PR sin fallas abiertas |
+| 5. Cierre | `/retro` | `retro.md`, `docs/sdd/learnings.md` | DoD + aprendizaje | se mergea el PR |
 
 Reglas:
 
@@ -39,12 +40,18 @@ Reglas:
   manda: lo que cambie al validar el lienzo se corrige ahí en el mismo PR.
 - Si durante la implementación la spec resulta incompleta o equivocada,
   se frena y se abre un PR que corrige la spec.
+- La prueba recorre la app de `main` en local, con Playwright, cada
+  escenario de la spec, a 320 px y en PC, con teclado, zoom al 200 % y
+  axe. Lo que no se automatiza (teléfono real y lector de pantalla) queda
+  marcado para el humano. Si algo falla, vuelve al paso 3 como tarea nueva
+  o como ajuste a la spec, y la retro espera.
 
 ## Estados de una spec
 
 - **borrador**: está en un PR abierto.
 - **aprobada**: mergeada en `main`, con tareas pendientes.
-- **implementada**: todas sus tareas mergeadas y la retro hecha.
+- **implementada**: todas sus tareas mergeadas, la prueba sin fallas y la
+  retro hecha.
 - **baseline**: describe comportamiento que ya existía antes de este flujo.
 
 El estado vive en el encabezado de `spec.md`, pero la aprobación real es
