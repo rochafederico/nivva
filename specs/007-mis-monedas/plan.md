@@ -34,7 +34,8 @@ Almacén `ajustes`, `keyPath: id` (el respaldo sin IndexedDB solo maneja `id`), 
 `{ id: 'monedas', lista: [{ id, nombre, signo, elegida }], principal: 'ARS', guardada: false }`.
 Semilla: `ARS` Pesos `$`, `USD` Dólares `US$`, `EUR` Euros `€`, `BRL` Reales `R$`. Una propia usa `id` `propia-` más `crypto.randomUUID()`, para que no choque con otra copia.
 Si al iniciar no hay registro, se crea: con algún egreso, gasto o ingreso, `ARS` y `USD` elegidas; si no, `ARS`
-(criterio 3). `guardada` pasa a `true` con `Guardar` y decide el aviso (13). "En uso" (6) se calcula al abrir, con
+(criterio 3). Desde T09 cada interruptor, `Moneda principal` y cada vista guardan el registro entero al momento;
+`guardada` queda solo para saber si se tocó alguna vez. "En uso" (6) se calcula al abrir, con
 los códigos de montos, gastos e ingresos. Forma hablada: la semilla con su nombre sin cambios usa singular y plural
 (peso, dólar, euro, real); si no, el nombre tal cual. La copia agrega `monedas` con el registro; una copia sin él
 deja `ARS` y `USD` con `ARS` principal (15). Al importar sobre datos existentes, una propia de la copia con el
@@ -44,8 +45,8 @@ mismo nombre que una local (sin importar mayúsculas) se une a la local y sus re
 
 | Evento | Emite | Escuchan | `detail` |
 |---|---|---|---|
-| `monedas:saved` | `monedasRepository`, al guardar | `StatsIndicators` (T03); el resto se dibuja al volver a la pantalla | `{}` |
-| `app:notify` | `MisMonedas`, al guardar | `AppToast` | `{ message, type }` |
+| `monedas:saved` | `monedasRepository`, en cada cambio guardado | `StatsIndicators` (T03); el resto se dibuja al volver a la pantalla | `{}` |
+| `app:notify` | `MisMonedas`, al agregar o editar, o si falla | `AppToast` | `{ message, type }` |
 
 ## Accesibilidad
 
@@ -54,12 +55,12 @@ mismo nombre que una local (sin importar mayúsculas) se une a la local y sus re
 | 1.3.1 | [H71](https://www.w3.org/WAI/WCAG22/Techniques/html/H71) `fieldset`/`legend` con la bajada; [H44](https://www.w3.org/WAI/WCAG22/Techniques/html/H44) `label` en casillas y campos | `mis-monedas` |
 | 1.4.3 y 1.4.11 | [G18](https://www.w3.org/WAI/WCAG22/Techniques/general/G18), [G207](https://www.w3.org/WAI/WCAG22/Techniques/general/G207) | A mano (T08) |
 | 1.4.10 | [C31](https://www.w3.org/WAI/WCAG22/Techniques/css/C31) list group apilado | A mano, 320 px (T08) |
-| 2.1.1 | [H91](https://www.w3.org/WAI/WCAG22/Techniques/html/H91) casillas y botones nativos; `hide.bs.modal` evita que `Escape` cierre todo | `mis-monedas`, `mis-monedas-salir` |
+| 2.1.1 | [H91](https://www.w3.org/WAI/WCAG22/Techniques/html/H91) interruptores y botones nativos; en la vista, `Escape` vuelve a la lista y no cierra la ventana | `mis-monedas`, `mis-monedas-salir` |
 | 2.4.3 | [G59](https://www.w3.org/WAI/WCAG22/Techniques/general/G59) foco explícito en cada paso | `mis-monedas`, `mis-monedas-agregar` |
 | 2.4.7 y 2.4.11 | [C15](https://www.w3.org/WAI/WCAG22/Techniques/css/C15) | A mano (T08) |
 | 2.5.8 | [C42](https://www.w3.org/WAI/WCAG22/Techniques/css/C42) | A mano, teléfono (T08) |
 | 3.3.1 y 3.3.3 | [ARIA21](https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA21) `aria-invalid` y `aria-describedby`; [G85](https://www.w3.org/WAI/WCAG22/Techniques/general/G85) | `mis-monedas-agregar` |
-| 4.1.2 | Casilla `disabled` con `aria-describedby` a su ayuda; `Principal` dentro del `label`; [ARIA14](https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA14) `aria-label="Hacer principal Dólares"` | `mis-monedas` |
+| 4.1.2 | Interruptor `role="switch"` con `aria-disabled` (no `disabled`, para el contraste) y `aria-describedby` a su ayuda; `Moneda principal` es un `select` con `label`; [ARIA14](https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA14) `aria-label="Editar Pesos chilenos"` | `mis-monedas` |
 | 4.1.3 | [ARIA22](https://www.w3.org/WAI/WCAG22/Techniques/aria/ARIA22) región de `AppToast` | `mis-monedas` |
 
 ## Riesgos
