@@ -13,5 +13,6 @@ import { tests as monedasRepositorio } from './monedas-repositorio.test.js';
 import { tests as misMonedas } from './mis-monedas.test.js';
 import { tests as misMonedasGuardar } from './mis-monedas-guardar.test.js';
 import { tests as misMonedasPrincipal } from './mis-monedas-principal.test.js';
+import { tests as misMonedasAgregar } from './mis-monedas-agregar.test.js';
 
-export const tests = [...gastos, ...refinanciarRepositorio, ...refinanciarMenu, ...refinanciarCampos, ...planCuotas, ...refinanciarForm, ...refinanciarModal, ...refinanciarDetalle, ...refinanciaciones, ...refinanciarCopia, ...refinanciarResto, ...monedasRepositorio, ...misMonedas, ...misMonedasGuardar, ...misMonedasPrincipal];
+export const tests = [...gastos, ...refinanciarRepositorio, ...refinanciarMenu, ...refinanciarCampos, ...planCuotas, ...refinanciarForm, ...refinanciarModal, ...refinanciarDetalle, ...refinanciaciones, ...refinanciarCopia, ...refinanciarResto, ...monedasRepositorio, ...misMonedas, ...misMonedasGuardar, ...misMonedasPrincipal, ...misMonedasAgregar];
