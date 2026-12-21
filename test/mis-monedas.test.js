@@ -72,6 +72,9 @@ async function criterio6() {
     const ayuda = document.getElementById(euros.getAttribute('aria-describedby'));
     assert(euros.checked && euros.getAttribute('aria-disabled') === 'true', 'marcada y bloqueada');
     assert(ayuda?.textContent === 'La usás en lo que ya cargaste.', 'ayuda asociada');
+    const candados = [...ventana()._modalEl.querySelectorAll('.bi-lock-fill')].map((i) => i.closest('.form-check').querySelector('input').value);
+    assert(candados.join() === 'ARS,EUR', 'candado en la principal y en la que está en uso, no en las demás');
+    assert(ventana()._modalEl.querySelector('.modal-dialog-scrollable'), 'la lista scrollea y el pie queda a la vista');
     $('[data-cancelar]').click();
     await cerrada();
 }
