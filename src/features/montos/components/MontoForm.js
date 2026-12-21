@@ -1,5 +1,6 @@
-// src/components/MontoForm.js
-import monedas from '../../../shared/config/monedas.js';
+// Formulario de un monto. Spec 007, criterio 12: la moneda ofrece las elegidas y viene sin elegir, salvo al editar.
+import { opcionesMoneda } from '../../../shared/config/monedas.js';
+import { ordenarCampos, ordenarEnLinea } from './montoCampos.js';
 import '../../../shared/components/AppForm.js';
 import { aplicarErroresDelMonto, MONTO_FORM_GENERAL_ERROR_MESSAGE } from './montoFormErrores.js';
 
@@ -81,7 +82,7 @@ export class MontoForm extends HTMLElement {
         const form = document.createElement('app-form');
         form.fields = [
             { name: 'monto', type: 'number', label: 'Monto', required: true, min: 0.01 },
-            { name: 'moneda', type: 'select', label: 'Moneda', options: monedas, required: true, placeholder: 'Seleccioná una moneda…' },
+            { name: 'moneda', type: 'select', label: 'Moneda', options: opcionesMoneda(this._monto?.moneda), required: true, placeholder: 'Seleccioná una moneda…' },
             { name: 'vencimiento', type: 'date', label: 'Vencimiento', required: true }
         ];
         form.initialValues = this._monto || {};
@@ -94,10 +95,8 @@ export class MontoForm extends HTMLElement {
             aplicarErroresDelMonto(form);
         }
         this.appendChild(form);
-        this._applyFormLayout(form);
-        if (this.inline) {
-            this._applyInlineLayout(form);
-        }
+        ordenarCampos(form);
+        if (this.inline) ordenarEnLinea(form);
         this._aplicarNombres(form);
     }
 
@@ -106,52 +105,6 @@ export class MontoForm extends HTMLElement {
         const { listo, cancelar } = nombresDeBotones(this._numero);
         form.querySelector('button[type="submit"]')?.setAttribute('aria-label', listo);
         form.querySelector('#cancelBtn')?.setAttribute('aria-label', cancelar);
-    }
-
-    _applyFormLayout(appForm) {
-        const formEl = appForm.querySelector('form');
-        if (!formEl) return;
-
-        const fieldsRow = document.createElement('div');
-        fieldsRow.className = 'row g-2 align-items-start';
-        const fieldNames = ['monto', 'moneda', 'vencimiento'];
-        const fields = fieldNames.map(fieldName => formEl.querySelector(`[data-field-name="${fieldName}"]`));
-        if (fields.some(field => field === null)) return;
-        fields.forEach(field => {
-            field.classList.add('col-12', 'col-md-4');
-            fieldsRow.appendChild(field);
-        });
-
-        formEl.insertBefore(fieldsRow, formEl.firstChild);
-
-        const actionRow = formEl.querySelector('[data-form-actions="true"]');
-        if (actionRow) {
-            formEl.appendChild(actionRow);
-        }
-    }
-
-    _applyInlineLayout(form) {
-        const formEl = form.querySelector('form');
-        if (!formEl) return;
-        const actionRow = formEl.querySelector('[data-form-actions="true"]');
-        const generalError = formEl.querySelector('[data-monto-general-error="true"]');
-
-        if (generalError) {
-            generalError.classList.add('w-100', 'mt-0');
-            if (actionRow) {
-                formEl.insertBefore(generalError, actionRow);
-            }
-        }
-
-        if (actionRow) {
-            actionRow.classList.remove('mt-0', 'mt-2', 'mt-md-4', 'flex-shrink-0');
-            actionRow.classList.add('mt-3', 'justify-content-end', 'w-100');
-            const cancelBtn = actionRow.querySelector('#cancelBtn');
-            const saveBtn = actionRow.querySelector('button[type="submit"]');
-            cancelBtn?.classList.remove('btn-primary');
-            cancelBtn?.classList.add('btn-outline-secondary', 'btn-sm');
-            saveBtn?.classList.add('btn-sm');
-        }
     }
 }
 customElements.define('monto-form', MontoForm);
