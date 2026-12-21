@@ -131,6 +131,14 @@ la ventana no tiene `Guardar`.
     Inicio, **entonces** debajo de los indicadores dice
     `Solo se suma lo cargado en <nombre de la principal>.`
 
+### Eliminar todo
+
+17. **Dado** datos o monedas guardadas, **cuando** se confirma `Eliminar todo`
+    en `Mis datos`, **entonces** se vacía toda la base, también las monedas, y
+    al volver al Inicio quedan como al abrir Nivva por primera vez: `Pesos`
+    elegida y como principal. Si había monedas guardadas, el mensaje de lo
+    eliminado nombra `Monedas`. La confirmación no cambia.
+
 ## Escenarios
 
 - Error: si un cambio no se puede guardar, el interruptor o el campo vuelve a
