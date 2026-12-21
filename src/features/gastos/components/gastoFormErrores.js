@@ -1,5 +1,5 @@
 // Validación del formulario de gasto: qué le falta a cada campo y cómo mostrarlo.
-import monedas from '../../../shared/config/monedas.js';
+import { monedasActuales } from '../../monedas/monedasRepository.js';
 
 export function fechaValida(fecha) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha || '')) return false;
@@ -11,7 +11,7 @@ export function gastoFormErrores({ descripcion, monto, moneda, fecha } = {}) {
     const errores = {};
     if (!String(descripcion ?? '').trim()) errores.descripcion = 'Ingresá una descripción.';
     if (!(Number(monto) > 0)) errores.monto = 'Ingresá un monto mayor a 0.';
-    if (!monedas.includes(moneda)) errores.moneda = 'Seleccioná una moneda.';
+    if (!monedasActuales().lista.some((m) => m.id === moneda)) errores.moneda = 'Seleccioná una moneda.';
     if (!fechaValida(fecha)) errores.fecha = 'Ingresá una fecha válida.';
     return errores;
 }

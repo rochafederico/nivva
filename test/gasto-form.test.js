@@ -13,13 +13,13 @@ const aviso = (form, nombre) => form.querySelector(`[data-field-name="${nombre}"
 const enviar = (form, detail) => form.form.dispatchEvent(new CustomEvent('form:submit', { detail }));
 
 async function criterio2() {
-    console.log('  Criterio 2: pide cuatro campos, con pesos y hoy elegidos');
+    console.log('  Criterio 2: pide cuatro campos, con hoy elegido y la moneda sin elegir (spec 007)');
     const form = armar();
     const nombres = [...form.querySelectorAll('[data-field-name]')].map((c) => c.dataset.fieldName);
     assert(nombres.join() === 'descripcion,monto,moneda,fecha', 'campos en orden, sin acreedor ni vencimiento');
     const etiquetas = [...form.querySelectorAll('label')].map((l) => l.firstChild.textContent);
     assert(etiquetas.join() === 'Descripción,Monto,Moneda,Fecha', 'etiquetas de la spec');
-    assert(campo(form, 'moneda').value === 'ARS', 'pesos elegido');
+    assert(campo(form, 'moneda').value === '', 'moneda sin elegir (spec 007, criterio 12)');
     const d = new Date();
     assert(campo(form, 'fecha').valueAsDate?.getUTCDate() === d.getDate() || campo(form, 'fecha').value.endsWith(String(d.getDate()).padStart(2, '0')), 'fecha de hoy');
     assert(form.querySelector('button[type="submit"]').textContent === 'Agregar gasto', 'botón Agregar gasto');
