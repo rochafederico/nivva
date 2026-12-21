@@ -116,6 +116,10 @@ la ventana no tiene `Guardar`.
     las monedas y cuál es la principal. **Cuando** se restaura una hecha antes de esta versión,
     **entonces** quedan `Pesos` y `Dólares` y las que usen sus datos, con
     `Pesos` como principal.
+    **Cuando** se elige la copia para importarla, **entonces** la vista previa
+    muestra `Monedas:` con sus nombres y marca la principal, por ejemplo
+    `Monedas: Pesos (principal), Dólares`. Si la copia es de antes de esta
+    versión, esa línea no aparece.
 
 ### Moneda principal en el Inicio
 
