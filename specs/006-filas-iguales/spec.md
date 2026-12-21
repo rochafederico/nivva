@@ -1,6 +1,6 @@
 ---
 id: 006-filas-iguales
-estado: borrador   # borrador | aprobada | implementada | baseline
+estado: aprobada   # borrador | aprobada | implementada | baseline
 issue: "#333"
 ---
 
