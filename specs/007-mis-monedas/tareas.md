@@ -16,13 +16,14 @@ Spec: `specs/007-mis-monedas/spec.md` · Plan: `plan.md`
 | T10 | `Moneda principal`, ayudas con el porqué, sin candado y aclaración en el Inicio | 5, 6, 15, 16 | Elegir Dólares en `Moneda principal`, ver el Inicio en `US$` con la aclaración; Pesos dice por qué no se quita | `MisMonedas.js`, `misMonedasPrincipal.js`, `misMonedasFila.js`, `StatsIndicators.js`, `kpiBanner.js`, `test/mis-monedas-principal.test.js`, `tareas.md` | 190 | pendiente |
 | T11 | Vistas `Nueva moneda` y `Editar moneda`: solo propias, vista previa, signo sin repetir y cambios sin guardar | 7, 8, 9, 10, 11 | Agregar `Pesos chilenos (CLP$)`, intentar con `$`, editarla y salir con algo escrito | `MisMonedas.js`, `monedaVista.js`, `monedaCampos.js`, `misMonedasFila.js`, `test/mis-monedas-agregar.test.js`, `test/mis-monedas-vista.test.js`, `tareas.md` | 200 | pendiente |
 | T12 | Las monedas en la vista previa de importar | 14 | Elegir una copia con monedas y ver `Monedas: Pesos (principal), Dólares`; con una copia vieja no aparece | `ImportDataModal.js`, `vistaPreviaImportar.js`, `test/monedas-copia-vista-previa.test.js`, `test/iteraciones.suite.js`, `tareas.md` | 120 | pendiente |
+| T13 | `Eliminar todo` vacía toda la base y reinicia las monedas | 17 | Importar una copia con una moneda propia como principal, eliminar todo y ver el Inicio en `$` y `Mis monedas` con solo Pesos | `dataActions.js`, `resultadoBorrado.js`, `test/monedas-eliminar-todo.test.js`, `test/iteraciones.suite.js`, `tareas.md` | 120 | pendiente |
 
 Estados: pendiente · en curso · en PR · mergeada.
 Solo una tarea puede estar **en curso**.
 
 ## Orden y dependencias
 
-T01 → T02 → T03 → T04 → T05 → T06 → T07 → T08 → T09 → T10 → T11 → T12
+T01 → T02 → T03 → T04 → T05 → T06 → T07 → T08 → T09 → T10 → T11 → T12 → T13
 
 T09 a T11 cambian el patrón de la ventana después de probarla en el teléfono: la lista se guarda al instante y
 crear o editar es una vista aparte. Quitan el aviso de T07 y el candado del ajuste #363.
