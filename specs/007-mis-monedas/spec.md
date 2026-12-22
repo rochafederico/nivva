@@ -120,6 +120,9 @@ la ventana no tiene `Guardar`.
     muestra `Monedas:` con sus nombres y marca la principal, por ejemplo
     `Monedas: Pesos (principal), Dólares`. Si la copia es de antes de esta
     versión, esa línea no aparece.
+    Arriba cuenta lo mismo que el aviso al terminar de importar, aunque
+    alguno sea 0: `3 egresos · 2 ingresos`. Ya no cuenta montos, y la
+    línea `Ingresos:` aparece siempre, con `Ninguno` si no hay.
 
 ### Moneda principal en el Inicio
 
@@ -185,6 +188,7 @@ Ver `docs/sdd/accesibilidad.md`.
 | Errores por campo | `Escribí el nombre.` · `Escribí el signo.` · `Ya tenés una moneda con ese nombre.` · `Ya tenés una moneda con ese signo.` |
 | Mensajes | `Agregamos <nombre>.` · `Guardamos <nombre>.` |
 | Aviso al salir de la vista | `Tenés cambios sin guardar.` · `Seguir editando` · `Descartar` |
+| Vista previa de importar | `<N> egresos · <N> ingresos` · `Monedas: <nombre> (principal), <nombre>` |
 | Aclaración en el Inicio | `Solo se suma lo cargado en <nombre de la principal>.` |
 | Error al guardar | `No pudimos guardar tus monedas. Intentá de nuevo.` |
 
