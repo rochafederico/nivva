@@ -13,14 +13,18 @@ export function enfocarTitulo(ui) {
     ui._titleEl.focus();
 }
 
-/** La bajada y la lista (criterio 2), el lugar de Agregar moneda (7) y el error al guardar. */
+/** La lista con su bajada y Agregar moneda (criterio 2), el lugar de las vistas (7 y 9), el error y los anuncios (8). */
 export function cuerpoMisMonedas() {
     return `
-        <fieldset>
-            <legend class="fs-6 text-body-secondary mb-3">Elegí con qué monedas cargás tus montos e ingresos.</legend>
-            <div class="mb-3" data-principal></div>
-            <div class="list-group" data-lista></div>
-        </fieldset>
-        <div class="mt-3" data-zona></div>
-        <p class="text-danger mt-3 mb-0" role="alert" data-error hidden>${ERROR}</p>`;
+        <div data-vista-lista>
+            <fieldset>
+                <legend class="fs-6 text-body-secondary mb-3">Elegí con qué monedas cargás tus montos e ingresos.</legend>
+                <div class="mb-3" data-principal></div>
+                <div class="list-group" data-lista></div>
+            </fieldset>
+            <button type="button" class="btn btn-outline-primary mt-3" data-agregar>+ Agregar moneda</button>
+        </div>
+        <div data-vista-moneda hidden></div>
+        <p class="text-danger mt-3 mb-0" role="alert" data-error hidden>${ERROR}</p>
+        <div class="visually-hidden" aria-live="polite" data-anuncio></div>`;
 }
