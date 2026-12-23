@@ -1,4 +1,4 @@
-// Spec 007, T02: criterios 1, 2, 3, 4, 6 y 14. Guardar está en mis-monedas-guardar.
+// Spec 007, T02 y T09: criterios 1 a 4 y 6. Cerrar y el error al guardar están en mis-monedas-guardar.
 import { assert, waitFor } from './setup.js';
 import { openSettingsModal } from '../src/layout/dataActions.js';
 import { addIngreso, deleteAllIngresos } from '../src/features/ingresos/ingresoRepository.js';
@@ -26,6 +26,9 @@ export async function abrir({ ingreso } = {}) {
     await abrirMisMonedas(opener);
 }
 
+/** Criterio 13: lo que hace la ✕ (data-bs-dismiss), que en happy-dom no corre porque no hay Bootstrap. */
+export const cerrar = () => ventana().close();
+
 export async function cerrada() {
     await waitFor(() => !abierta() && document.activeElement === opener);
     return !abierta() && document.activeElement === opener;
@@ -35,34 +38,37 @@ async function criterios1a3() {
     console.log('  Criterios 1 a 3: título con foco, bajada, lista, lo marcado de entrada y Mis datos');
     await abrir();
     assert(ventana()._titleEl.textContent === 'Mis monedas' && document.activeElement === ventana()._titleEl, 'título con foco');
-    assert($('legend').textContent === 'Elegí con qué monedas cargás tus montos.', 'bajada como legend');
+    assert($('legend').textContent === 'Elegí con qué monedas cargás tus montos e ingresos.', 'bajada como legend');
     const nombres = [...ventana()._modalEl.querySelectorAll('label')].map((l) => l.textContent.replace('Principal', '').trim());
     assert(nombres.join(' · ') === 'Pesos ($) · Dólares (US$) · Euros (€) · Reales (R$)', 'lista en orden');
     assert(marcadas() === 'ARS', 'persona nueva: solo Pesos');
-    $('[data-cancelar]').click();
-    $('[data-seguir]').click(); // el aviso del criterio 13 está en mis-monedas-salir
+    cerrar();
     await cerrada();
     await abrir({ ingreso: 'ARS' });
     assert(marcadas() === 'ARS,USD', 'ya usaba: Pesos y Dólares');
-    $('[data-cancelar]').click();
+    cerrar();
     await cerrada();
     openSettingsModal(opener);
     assert(document.querySelector('#settings-data-modal')._titleEl.textContent === 'Mis datos', 'Configuración se llama Mis datos');
     document.querySelector('#settings-data-modal').close();
 }
 
-async function criterios4y14() {
-    console.log('  Criterios 4 y 14: marcar no guarda; Cancelar cierra sin guardar');
+async function criterio4() {
+    console.log('  Criterio 4: activar un interruptor guarda en el momento y el foco queda en él');
     await abrir({ ingreso: 'ARS' });
+    assert(casilla('EUR').getAttribute('role') === 'switch', 'es un interruptor');
     casilla('EUR').click();
-    assert(marcadas() === 'ARS,USD,EUR', 'la casilla cambia');
-    $('[data-cancelar]').click();
-    assert(await cerrada(), 'Cancelar cierra y el foco vuelve al menú');
-    assert(monedasActuales().lista.find((m) => m.id === 'EUR').elegida === false, 'no guardó');
+    await waitFor(() => monedasActuales().guardada);
+    assert(monedasActuales().lista.find((m) => m.id === 'EUR').elegida, 'guardó sin tocar nada más');
+    assert(marcadas() === 'ARS,USD,EUR' && document.activeElement === casilla('EUR'), 'activado y con el foco');
+    cerrar();
+    await cerrada();
     await abrirMisMonedas(opener);
-    assert(marcadas() === 'ARS,USD', 'al volver a abrir, lo de antes');
-    // Escape lo resuelve el modal de Bootstrap (keyboard: true), que en happy-dom no corre: se valida a mano.
-    $('[data-cancelar]').click();
+    assert(marcadas() === 'ARS,USD,EUR', 'al volver a abrir, sigue activado');
+    casilla('EUR').click();
+    await waitFor(() => !monedasActuales().lista.find((m) => m.id === 'EUR').elegida);
+    assert(marcadas() === 'ARS,USD', 'desactivar también guarda');
+    cerrar();
     await cerrada();
 }
 
@@ -75,9 +81,10 @@ async function criterio6() {
     assert(ayuda?.textContent === 'La usás en lo que ya cargaste.', 'ayuda asociada');
     const candados = [...ventana()._modalEl.querySelectorAll('.bi-lock-fill')].map((i) => i.closest('.form-check').querySelector('input').value);
     assert(candados.join() === 'ARS,EUR', 'candado en la principal y en la que está en uso, no en las demás');
-    assert(ventana()._modalEl.querySelector('.modal-dialog-scrollable'), 'la lista scrollea y el pie queda a la vista');
-    $('[data-cancelar]').click();
+    assert(ventana()._modalEl.querySelector('.modal-dialog-scrollable.modal-fullscreen-sm-down'), 'scrollea y en el teléfono ocupa toda la pantalla');
+    assert(!ventana()._modalEl.querySelector('.modal-footer'), 'sin pie de botones');
+    cerrar();
     await cerrada();
 }
 
-export const tests = [criterios1a3, criterios4y14, criterio6];
+export const tests = [criterios1a3, criterio4, criterio6];

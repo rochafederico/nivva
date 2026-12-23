@@ -3,25 +3,28 @@ import { assert, waitFor } from './setup.js';
 import StatsIndicators from '../src/features/stats/components/StatsIndicators.js';
 import { addIngreso } from '../src/features/ingresos/ingresoRepository.js';
 import { borrarMonedas, monedasActuales } from '../src/features/monedas/monedasRepository.js';
-import { $, abrir, casilla, cerrada, ventana } from './mis-monedas.test.js';
+import { $, abrir, casilla, cerrada, cerrar, ventana } from './mis-monedas.test.js';
 
 const principal = () => ventana()._modalEl.querySelector('.badge')?.closest('.form-check').querySelector('input').value;
 const bloqueada = (id) => casilla(id).getAttribute('aria-disabled') === 'true';
 const hacer = (id) => $(`[data-principal="${id}"]`);
 
 async function criterio5() {
-    console.log('  Criterio 5: una sola principal, bloqueada; Hacer principal la cambia y deja ahí el foco');
+    console.log('  Criterio 5: una sola principal, bloqueada; Hacer principal la cambia, la guarda y deja ahí el foco');
     await abrir();
     assert(principal() === 'ARS' && bloqueada('ARS') && !hacer('ARS'), 'arranca en Pesos, sin poder desmarcarla');
     assert(!hacer('USD'), 'una no marcada no tiene Hacer principal');
     casilla('USD').click();
+    await waitFor(() => hacer('USD'));
     assert(hacer('USD')?.getAttribute('aria-label') === 'Hacer principal Dólares', 'marcada: aparece con su nombre');
     hacer('USD').click();
-    assert(principal() === 'USD' && document.activeElement === casilla('USD'), 'pasa a Dólares y el foco queda en ella');
+    await waitFor(() => monedasActuales().principal === 'USD');
+    assert(principal() === 'USD' && document.activeElement === casilla('USD'), 'pasa a Dólares, se guarda y el foco queda en ella');
     assert(bloqueada('USD') && !bloqueada('ARS') && hacer('ARS'), 'Pesos deja de ser principal');
     casilla('ARS').click();
-    assert(!hacer('ARS') && !casilla('ARS').checked, 'al desmarcarla desaparece su Hacer principal');
-    $('[data-cancelar]').click();
+    await waitFor(() => !monedasActuales().lista.find((m) => m.id === 'ARS').elegida);
+    assert(!hacer('ARS'), 'al desactivarla desaparece su Hacer principal');
+    cerrar();
     await cerrada();
 }
 
@@ -30,8 +33,10 @@ async function criterio16() {
     await abrir();
     await addIngreso({ descripcion: 'Sueldo', monto: 1000, moneda: 'ARS', fecha: '2030-02-01' });
     casilla('USD').click();
+    await waitFor(() => hacer('USD'));
     hacer('USD').click();
-    $('[data-guardar]').click();
+    await waitFor(() => monedasActuales().principal === 'USD');
+    cerrar();
     await cerrada();
     assert(monedasActuales().principal === 'USD', 'se guardó la principal');
     const cifras = async () => {

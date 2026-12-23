@@ -3,10 +3,8 @@ import '../../../shared/components/UiModal.js';
 import { guardarMonedas, monedasActuales, monedasEnUso } from '../monedasRepository.js';
 import { filaMoneda } from './misMonedasFila.js';
 import { camposMoneda } from './monedaCampos.js';
-import { cuerpoMisMonedas, enfocarTitulo, pieMisMonedas, prepararVentana } from './misMonedasPlantilla.js';
-import { salidaMisMonedas } from './misMonedasSalir.js';
+import { cuerpoMisMonedas, enfocarTitulo, prepararVentana } from './misMonedasPlantilla.js';
 
-const GUARDADO = 'Listo, guardamos tus monedas.';
 let instancia = null;
 
 export class MisMonedas extends HTMLElement {
@@ -15,11 +13,6 @@ export class MisMonedas extends HTMLElement {
         this.innerHTML = '<ui-modal id="mis-monedas-modal"></ui-modal>';
         this._ui = this.querySelector('ui-modal');
         prepararVentana(this._ui);
-        const pie = pieMisMonedas();
-        pie.querySelector('[data-guardar]').addEventListener('click', () => this.guardar());
-        this._ui.addFooter(pie);
-        this._salida = salidaMisMonedas(this._ui, () => !monedasActuales().guardada && !this._enUso.size);
-        pie.querySelector('[data-cancelar]').addEventListener('click', () => this._salida.salir());
         this._ui._bodyEl.addEventListener('change', (e) => this._cambiar(e));
         this._ui._bodyEl.addEventListener('click', (e) => {
             if (e.target.getAttribute('aria-disabled') === 'true') e.preventDefault();
@@ -29,7 +22,7 @@ export class MisMonedas extends HTMLElement {
         });
     }
 
-    /** Muestra lo guardado (criterio 3). Al cerrar, el foco vuelve a `opener` (criterios 11 y 14). */
+    /** Muestra lo guardado (criterio 3). Se cierra con la ✕ o Escape y el foco vuelve a `opener` (criterio 13). */
     async abrir(opener) {
         const { lista, principal } = monedasActuales();
         this._principal = principal;
@@ -38,30 +31,34 @@ export class MisMonedas extends HTMLElement {
         this._ui._bodyEl.innerHTML = cuerpoMisMonedas();
         this.render();
         this._zona();
-        this._salida.reiniciar();
         this._ui.returnFocusTo(opener);
         await this._ui.open();
         enfocarTitulo(this._ui);
     }
 
-    /** Criterio 11 y escenario de error. */
-    async guardar() {
-        try {
-            await guardarMonedas({ lista: this._lista, principal: this._principal });
-        } catch {
-            this._ui._bodyEl.querySelector('[data-error]').hidden = false;
-            return;
-        }
-        window.dispatchEvent(new CustomEvent('app:notify', { detail: { message: GUARDADO, type: 'success' } }));
-        this._ui.close();
+    /** Cada cambio se guarda en el momento, en fila y sobre lo último guardado. Si falla, vuelve a como estaba y lo dice. */
+    _guardar(cambio, foco) {
+        this._pendientes = (this._pendientes || 0) + 1;
+        this._cola = (this._cola || Promise.resolve()).then(async () => {
+            const { lista = this._lista, principal = this._principal } = cambio();
+            const error = this._ui._bodyEl.querySelector('[data-error]');
+            try {
+                await guardarMonedas({ lista, principal });
+                [this._lista, this._principal, error.hidden] = [lista, principal, true];
+            } catch {
+                error.hidden = false;
+            }
+            if (--this._pendientes === 0 || !error.hidden) this.render(foco);
+        });
+        return this._cola;
     }
 
-    /** Criterios 4 y 5: marcar o desmarcar redibuja la fila; Hacer principal cambia la principal y deja ahí el foco. */
+    /** Criterios 4 y 5: activar o desactivar, o Hacer principal, guarda y deja el foco en esa moneda. */
     _cambiar(e) {
         const id = e.target.dataset.principal || e.target.value;
-        if (e.target.dataset.principal) this._principal = id;
-        else this._lista = this._lista.map((m) => (m.id === id ? { ...m, elegida: e.target.checked } : m));
-        this.render(id);
+        if (e.target.dataset.principal) return this._guardar(() => ({ principal: id }), id);
+        const elegida = e.target.checked;
+        return this._guardar(() => ({ lista: this._lista.map((m) => (m.id === id ? { ...m, elegida } : m)) }), id);
     }
 
     /** Criterios 7 a 10: sin moneda, el botón Agregar moneda; con una, sus campos (vacíos para agregar). */
@@ -76,13 +73,12 @@ export class MisMonedas extends HTMLElement {
 
     _listo(moneda, datos) {
         const id = moneda.id || `propia-${crypto.randomUUID()}`;
-        this._lista = moneda.id ? this._lista.map((m) => (m.id === id ? { ...m, ...datos } : m))
-            : [...this._lista, { id, ...datos, elegida: true }];
         this._zona();
-        this.render(id);
+        return this._guardar(() => ({ lista: moneda.id ? this._lista.map((m) => (m.id === id ? { ...m, ...datos } : m))
+            : [...this._lista, { id, ...datos, elegida: true }] }), id);
     }
 
-    /** Dibuja la lista y, si se indica, deja el foco en la casilla de esa moneda. */
+    /** Dibuja la lista y, si se indica, deja el foco en el interruptor de esa moneda. */
     render(foco) {
         const fila = (m) => filaMoneda(m, { enUso: this._enUso.has(m.id), principal: m.id === this._principal });
         this._ui._bodyEl.querySelector('[data-lista]').innerHTML = this._lista.map(fila).join('');

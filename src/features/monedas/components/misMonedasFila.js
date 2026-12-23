@@ -1,4 +1,4 @@
-// Spec 007, criterios 2, 5, 6 y 9: una fila de "Mis monedas" con su casilla.
+// Spec 007, criterios 2, 4, 5, 6 y 9: una fila de "Mis monedas" con su interruptor.
 export const escapar = (texto) => String(texto).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 /**
@@ -17,8 +17,8 @@ export function filaMoneda(moneda, { enUso, principal }) {
     const hacer = moneda.elegida && !principal ? boton('principal', 'Hacer principal') : '';
     return `
         <div class="list-group-item d-flex align-items-center gap-2 py-2">
-            <div class="form-check d-flex flex-wrap align-items-center column-gap-2 flex-grow-1 ps-0 mb-0">
-                <input class="form-check-input ms-0 mt-0 flex-shrink-0${bloqueada ? ' opacity-50' : ''}" type="checkbox" id="${id}" value="${escapar(moneda.id)}"
+            <div class="form-check form-switch d-flex flex-wrap align-items-center column-gap-2 flex-grow-1 ps-0 mb-0">
+                <input class="form-check-input ms-0 mt-0 flex-shrink-0${bloqueada ? ' opacity-50' : ''}" type="checkbox" role="switch" id="${id}" value="${escapar(moneda.id)}"
                     ${moneda.elegida || bloqueada ? 'checked' : ''} ${bloqueada ? 'aria-disabled="true"' : ''}
                     ${enUso ? `aria-describedby="${id}-ayuda"` : ''}>
                 <label class="form-check-label opacity-100" for="${id}">${escapar(moneda.nombre)} (${escapar(moneda.signo)})${marca}${candado}</label>
