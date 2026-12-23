@@ -5,6 +5,7 @@ import '../../../shared/components/AppSpinner.js';
 import { GastoModel } from '../../gastos/GastoModel.js';
 import { importarDeuda } from './importarDeuda.js';
 import { importarLista, leerLista } from './importarMovimientos.js';
+import { monedasDeLaCopia, vistaPreviaImportar } from './vistaPreviaImportar.js';
 import { importarMonedas } from './importarMonedas.js';
 import {
     trackEvent,
@@ -113,49 +114,8 @@ export class ImportDataModal extends HTMLElement {
         return Array.isArray(leerLista(data, 'ingresos')) && Array.isArray(leerLista(data, 'gastos'));
     }
 
-    #escapeHtml(str) {
-        return String(str ?? '')
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;')
-            .replace(/'/g, '&#39;');
-    }
-
     #showPreview(data) {
-        const deudas = data.deudas || (data.data && data.data.deudas) || [];
-        const ingresos = leerLista(data, 'ingresos');
-        const gastos = leerLista(data, 'gastos');
-        const totalMontos = deudas.reduce((sum, d) => sum + (d.montos?.length || 0), 0);
-
-        const renderCompactList = (items, renderItem) => {
-            if (!items.length) return '<span class="text-muted small">Ninguno</span>';
-            const visible = items.slice(0, 3).map(renderItem).join(', ');
-            const extra = items.length > 3 ? ` <span class="text-muted">+${items.length - 3} más</span>` : '';
-            return `<span class="small">${visible}${extra}</span>`;
-        };
-
-        const exportDate = data.metadata?.exportDate;
-        const exportDateStr = exportDate && !isNaN(new Date(exportDate).getTime())
-            ? `<span class="small text-muted">Exportado: ${new Date(exportDate).toLocaleDateString()}</span>`
-            : '';
-
-        const previewHtml = `
-            <div class="border rounded p-3">
-                <h3 class="h6 text-primary mb-2">📋 Vista previa</h3>
-                <div class="d-flex flex-wrap gap-3 bg-body-tertiary rounded p-2 mb-3">
-                    <span class="small"><strong>${deudas.length + gastos.length}</strong> egresos · <strong>${totalMontos}</strong> montos</span>
-                    ${ingresos.length ? `<span class="small"><strong>${ingresos.length}</strong> ingresos</span>` : ''}
-                    ${exportDateStr}
-                </div>
-                <div class="d-grid gap-1">
-                    <div><span class="fw-semibold small">Egresos: </span>${renderCompactList([...deudas, ...gastos], e => this.#escapeHtml(e.acreedor || e.descripcion))}</div>
-                    ${ingresos.length ? `<div><span class="fw-semibold small">Ingresos: </span>${renderCompactList(ingresos, i => this.#escapeHtml(i.descripcion || 'Ingreso'))}</div>` : ''}
-                </div>
-            </div>
-        `;
-
-        this._fileContent.innerHTML = previewHtml;
+        this._fileContent.innerHTML = vistaPreviaImportar(data);
         this._fileSelector.classList.add('d-none');
         this._importWarning.classList.add('d-none');
         this._importActions.classList.remove('d-none');
@@ -178,6 +138,7 @@ export class ImportDataModal extends HTMLElement {
 
             const { addIngreso } = await import('../../ingresos/ingresoRepository.js');
             const { addGasto } = await import('../../gastos/gastoRepository.js');
+            const monedas = monedasDeLaCopia(this.importData).length;
             const datos = await importarMonedas(this.importData);
             const { importados: importedCount, errores: errorCount } = await importarLista(leerLista(datos, 'deudas'), importarDeuda);
 
@@ -190,7 +151,7 @@ export class ImportDataModal extends HTMLElement {
             const totalErrors = egresosErrors + ingresosErrors;
             const notifyType = totalErrors === 0 ? 'success' : 'warning';
             const notifyMsg = totalErrors === 0
-                ? `✅ Importación exitosa: ${egresos} egresos, ${ingresosImported} ingresos.`
+                ? `✅ Importación exitosa: ${egresos} egresos, ${ingresosImported} ingresos${monedas ? `, ${monedas} monedas` : ''}.`
                 : `⚠️ Importación parcial: ${egresos} egresos importados (${egresosErrors} con error), ${ingresosImported} ingresos (${ingresosErrors} con error).`;
 
             window.dispatchEvent(new CustomEvent('app:notify', { detail: { message: notifyMsg, type: notifyType } }));
