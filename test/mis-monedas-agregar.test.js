@@ -76,7 +76,8 @@ async function criterio10() {
     assert(error('signo') === 'Ya tenés una moneda con ese signo.' && document.activeElement === campo('signo'), 'signo repetido');
     assert(monedasActuales().guardada === false, 'no se guardó nada');
     $(`${VISTA} [data-cancelar-campos]`).click();
-    assert(document.activeElement === $('[data-agregar]'), 'Cancelar vuelve a + Agregar moneda');
+    $('[data-descartar]').click();
+    assert(document.activeElement === $('[data-agregar]'), 'Cancelar y Descartar vuelven a + Agregar moneda');
     cerrar();
     await cerrada();
 }

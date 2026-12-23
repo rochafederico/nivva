@@ -8,6 +8,7 @@ import { campo, completar } from './mis-monedas-agregar.test.js';
 
 const lista = () => !$('[data-vista-lista]').hidden && $('[data-vista-moneda]').hidden;
 
+const aviso = () => $('[data-vista-moneda] [role="alert"]');
 const escape = () => {
     const cierre = new Event('hide.bs.modal', { cancelable: true }); // Escape: el cierre de Bootstrap (keyboard: true)
     ventana()._modalEl.dispatchEvent(cierre);
@@ -33,15 +34,36 @@ async function vistas() {
 }
 
 async function sinCambios() {
-    console.log('  Criterio 11: Cancelar, ← Volver y Escape vuelven a la lista sin guardar');
+    console.log('  Criterio 11: sin escribir nada, Cancelar, ← Volver y Escape vuelven a la lista sin avisar');
     await abrir();
     for (const salir of [() => $('[data-cancelar-campos]').click(), () => $('[data-volver]').click(), escape]) {
         $('[data-agregar]').click();
         assert($('.btn-close').hidden, 'en la vista no está la ✕');
         salir();
-        assert(lista() && document.activeElement === $('[data-agregar]'), 'vuelve la lista con el foco en + Agregar moneda');
+        assert(lista() && !aviso() && document.activeElement === $('[data-agregar]'), 'vuelve la lista con el foco en + Agregar moneda');
     }
     assert(ventana()._titleEl.textContent === 'Mis monedas' && !$('[data-volver]') && !$('.btn-close').hidden, 'vuelve la cabecera de la lista');
+    cerrar();
+    await cerrada();
+}
+
+async function conCambios() {
+    console.log('  Criterio 11: con algo escrito avisa; Seguir editando o Escape vuelven al campo, Descartar a la lista');
+    await abrir();
+    $('[data-agregar]').click();
+    campo('signo').value = 'CLP$';
+    campo('signo').dispatchEvent(new window.Event('input'));
+    campo('signo').focus();
+    $('[data-volver]').click();
+    assert(aviso()?.textContent.includes('Tenés cambios sin guardar.') && document.activeElement === aviso(), 'avisa y el foco va al aviso');
+    $('[data-seguir]').click();
+    assert(!aviso() && document.activeElement === campo('signo'), 'Seguir editando vuelve al campo donde estaba');
+    assert(escape(), 'Escape no cierra la ventana');
+    aviso().dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true, cancelable: true }));
+    assert(!aviso() && document.activeElement === campo('signo'), 'Escape en el aviso hace lo mismo que Seguir editando');
+    $('[data-cancelar-campos]').click();
+    $('[data-descartar]').click();
+    assert(lista() && document.activeElement === $('[data-agregar]') && !monedasActuales().guardada, 'Descartar vuelve sin guardar');
     cerrar();
     await cerrada();
 }
@@ -61,4 +83,4 @@ async function errorAlGuardar() {
     await cerrada();
 }
 
-export const tests = [vistas, sinCambios, errorAlGuardar];
+export const tests = [vistas, sinCambios, conCambios, errorAlGuardar];
