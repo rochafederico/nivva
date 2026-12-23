@@ -39,7 +39,7 @@ async function criterios1a3() {
     await abrir();
     assert(ventana()._titleEl.textContent === 'Mis monedas' && document.activeElement === ventana()._titleEl, 'título con foco');
     assert($('legend').textContent === 'Elegí con qué monedas cargás tus montos e ingresos.', 'bajada como legend');
-    const nombres = [...ventana()._modalEl.querySelectorAll('label')].map((l) => l.textContent.replace('Principal', '').trim());
+    const nombres = [...ventana()._modalEl.querySelectorAll('[data-lista] label')].map((l) => l.textContent.trim());
     assert(nombres.join(' · ') === 'Pesos ($) · Dólares (US$) · Euros (€) · Reales (R$)', 'lista en orden');
     assert(marcadas() === 'ARS', 'persona nueva: solo Pesos');
     cerrar();
@@ -57,6 +57,7 @@ async function criterio4() {
     console.log('  Criterio 4: activar un interruptor guarda en el momento y el foco queda en él');
     await abrir({ ingreso: 'ARS' });
     assert(casilla('EUR').getAttribute('role') === 'switch', 'es un interruptor');
+    assert(document.getElementById('moneda-ARS-ayuda').textContent === 'No la podés quitar: la usás en lo que ya cargaste.', 'en uso y principal: dice solo lo del uso');
     casilla('EUR').click();
     await waitFor(() => monedasActuales().guardada);
     assert(monedasActuales().lista.find((m) => m.id === 'EUR').elegida, 'guardó sin tocar nada más');
@@ -73,14 +74,13 @@ async function criterio4() {
 }
 
 async function criterio6() {
-    console.log('  Criterio 6: una moneda en uso queda marcada y bloqueada, con su ayuda');
+    console.log('  Criterio 6: una moneda en uso queda activada y bloqueada, dice por qué y se ve como las demás');
     await abrir({ ingreso: 'EUR' });
     const euros = casilla('EUR');
     const ayuda = document.getElementById(euros.getAttribute('aria-describedby'));
-    assert(euros.checked && euros.getAttribute('aria-disabled') === 'true', 'marcada y bloqueada');
-    assert(ayuda?.textContent === 'La usás en lo que ya cargaste.', 'ayuda asociada');
-    const candados = [...ventana()._modalEl.querySelectorAll('.bi-lock-fill')].map((i) => i.closest('.form-check').querySelector('input').value);
-    assert(candados.join() === 'ARS,EUR', 'candado en la principal y en la que está en uso, no en las demás');
+    assert(euros.checked && euros.getAttribute('aria-disabled') === 'true', 'activada y bloqueada');
+    assert(ayuda?.textContent === 'No la podés quitar: la usás en lo que ya cargaste.', 'ayuda asociada');
+    assert(euros.className === casilla('USD').className, 'mismo contraste que las demás, sin otra marca');
     assert(ventana()._modalEl.querySelector('.modal-dialog-scrollable.modal-fullscreen-sm-down'), 'scrollea y en el teléfono ocupa toda la pantalla');
     assert(!ventana()._modalEl.querySelector('.modal-footer'), 'sin pie de botones');
     cerrar();

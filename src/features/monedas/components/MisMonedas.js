@@ -2,6 +2,7 @@
 import '../../../shared/components/UiModal.js';
 import { guardarMonedas, monedasActuales, monedasEnUso } from '../monedasRepository.js';
 import { filaMoneda } from './misMonedasFila.js';
+import { campoPrincipal } from './misMonedasPrincipal.js';
 import { camposMoneda } from './monedaCampos.js';
 import { cuerpoMisMonedas, enfocarTitulo, prepararVentana } from './misMonedasPlantilla.js';
 
@@ -16,7 +17,6 @@ export class MisMonedas extends HTMLElement {
         this._ui._bodyEl.addEventListener('change', (e) => this._cambiar(e));
         this._ui._bodyEl.addEventListener('click', (e) => {
             if (e.target.getAttribute('aria-disabled') === 'true') e.preventDefault();
-            else if (e.target.dataset.principal) this._cambiar(e);
             else if ('agregar' in e.target.dataset) this._zona({});
             else if (e.target.dataset.cambiar) this._zona(this._lista.find((m) => m.id === e.target.dataset.cambiar));
         });
@@ -53,10 +53,10 @@ export class MisMonedas extends HTMLElement {
         return this._cola;
     }
 
-    /** Criterios 4 y 5: activar o desactivar, o Hacer principal, guarda y deja el foco en esa moneda. */
+    /** Criterios 4 y 5: activar o desactivar, o elegir la principal, guarda y deja el foco donde estaba. */
     _cambiar(e) {
-        const id = e.target.dataset.principal || e.target.value;
-        if (e.target.dataset.principal) return this._guardar(() => ({ principal: id }), id);
+        const id = e.target.value;
+        if ('monedaPrincipal' in e.target.dataset) return this._guardar(() => ({ principal: id }), 'principal');
         const elegida = e.target.checked;
         return this._guardar(() => ({ lista: this._lista.map((m) => (m.id === id ? { ...m, elegida } : m)) }), id);
     }
@@ -78,11 +78,14 @@ export class MisMonedas extends HTMLElement {
             : [...this._lista, { id, ...datos, elegida: true }] }), id);
     }
 
-    /** Dibuja la lista y, si se indica, deja el foco en el interruptor de esa moneda. */
+    /** Dibuja la principal y la lista. `foco`: 'principal' para su campo, o el id de una moneda para su interruptor. */
     render(foco) {
         const fila = (m) => filaMoneda(m, { enUso: this._enUso.has(m.id), principal: m.id === this._principal });
-        this._ui._bodyEl.querySelector('[data-lista]').innerHTML = this._lista.map(fila).join('');
-        [...this._ui._bodyEl.querySelectorAll('[data-lista] input')].find((c) => c.value === foco)?.focus();
+        const cuerpo = this._ui._bodyEl;
+        cuerpo.querySelector('[data-principal]').innerHTML = campoPrincipal(this._lista, this._principal);
+        cuerpo.querySelector('[data-lista]').innerHTML = this._lista.map(fila).join('');
+        if (foco === 'principal') cuerpo.querySelector('[data-moneda-principal]').focus();
+        else [...cuerpo.querySelectorAll('[data-lista] input')].find((c) => c.value === foco)?.focus();
     }
 }
 

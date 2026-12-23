@@ -18,6 +18,7 @@ export function cuerpoMisMonedas() {
     return `
         <fieldset>
             <legend class="fs-6 text-body-secondary mb-3">Elegí con qué monedas cargás tus montos e ingresos.</legend>
+            <div class="mb-3" data-principal></div>
             <div class="list-group" data-lista></div>
         </fieldset>
         <div class="mt-3" data-zona></div>
