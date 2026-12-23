@@ -6,7 +6,7 @@ import { assert, waitFor } from './setup.js';
 import { formatMoneda } from '../src/shared/config/monedas.js';
 import { $, abrir, cerrada, cerrar, opener, ventana } from './mis-monedas.test.js';
 
-const VISTA = '[data-zona]';
+const VISTA = '[data-vista-moneda]';
 export const campo = (name) => $(`${VISTA} #moneda-campo-${name}`);
 const etiquetas = () => [...ventana()._modalEl.querySelectorAll('[data-lista] label')].map((l) => l.textContent.trim());
 const error = (name) => document.getElementById(`moneda-campo-${name}-error`).textContent;
@@ -76,7 +76,7 @@ async function criterio10() {
     assert(error('signo') === 'Ya tenés una moneda con ese signo.' && document.activeElement === campo('signo'), 'signo repetido');
     assert(monedasActuales().guardada === false, 'no se guardó nada');
     $(`${VISTA} [data-cancelar-campos]`).click();
-    assert(document.activeElement === $('[data-agregar]'), 'Cancelar vuelve a Agregar moneda');
+    assert(document.activeElement === $('[data-agregar]'), 'Cancelar vuelve a + Agregar moneda');
     cerrar();
     await cerrada();
 }
