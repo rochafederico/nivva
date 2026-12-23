@@ -61,13 +61,14 @@ export class MisMonedas extends HTMLElement {
         return this._guardar(() => ({ lista: this._lista.map((m) => (m.id === id ? { ...m, elegida } : m)) }), id);
     }
 
-    /** Criterios 7 a 10: sin moneda, el botón Agregar moneda; con una, sus campos (vacíos para agregar). */
+    /** Criterios 7 a 10: sin moneda, el botón Agregar moneda; con una, sus campos (vacíos para agregar o editar). */
     _zona(moneda) {
         const zona = this._ui._bodyEl.querySelector('[data-zona]');
         zona.innerHTML = '<button type="button" class="btn btn-outline-secondary" data-agregar>Agregar moneda</button>';
         if (!moneda) return;
         const onCancelar = () => { this._zona(); zona.querySelector('button').focus(); };
-        zona.replaceChildren(camposMoneda({ moneda, lista: this._lista, onListo: (datos) => this._listo(moneda, datos), onCancelar }));
+        const enUso = this._enUso.has(moneda.id);
+        zona.replaceChildren(camposMoneda({ moneda, lista: this._lista, enUso, onListo: (datos) => this._listo(moneda, datos), onCancelar }));
         zona.querySelector('input').focus();
     }
 
