@@ -5,8 +5,8 @@ chica que se aprueba, se planifica, se implementa de a una tarea y se cierra
 con una prueba y una retro. Cada paso es un PR que un humano valida y mergea.
 
 ```
-issue → spec → plan y tareas → tarea 1 … tarea N → prueba → retro → learnings
-         PR       PR             PR        PR       PR       PR
+propuesta → UX → spec → plan y tareas → tarea 1 … tarea N → prueba → retro → learnings
+   PR       PR    PR         PR            PR        PR       PR       PR
 ```
 
 ## Por dónde empieza cada cambio
@@ -14,7 +14,8 @@ issue → spec → plan y tareas → tarea 1 … tarea N → prueba → retro �
 | Cambio | Empieza en |
 |---|---|
 | Idea nueva: un área que Nivva no tiene, o algo que choca con la marca o la constitución | `/propuesta` |
-| Mejora de algo que ya existe | `/spec` |
+| Mejora de una pantalla que ya existe | `/ux` |
+| Mejora que no cambia lo que la persona ve o hace en la pantalla | `/spec` |
 
 ## Antes de la spec: la propuesta
 
@@ -22,7 +23,7 @@ issue → spec → plan y tareas → tarea 1 … tarea N → prueba → retro �
 persona, qué busca Nivva, la evidencia a favor y en contra, y qué contenido
 entra. Termina en una decisión del humano:
 
-- **seguir**: pasa a la spec, que toma de acá la historia y el alcance.
+- **seguir**: pasa a `/ux`, o a `/spec` si no toca la pantalla.
 - **falta-informacion**: se resuelve la duda anotada y se actualiza.
 - **descartada**: queda en el repo con el motivo.
 
@@ -33,6 +34,21 @@ Los artefactos (encuesta, boceto, captura, lista) los puede traer la persona
 o sugerir el agente. Se exige la respuesta, no un artefacto en particular, y
 se anota de dónde salió cada dato y si es un hecho o un supuesto.
 
+## Antes de la spec: UX
+
+`/ux` escribe `specs/NNN-description/flujo.md` en su propio PR. Avanza de lo
+abstracto a lo concreto, y se puede volver atrás si falta algo:
+
+| Paso | Qué tiene que quedar respondido | Dónde queda |
+|---|---|---|
+| Investigar | Qué necesita la persona y qué busca Nivva | propuesta |
+| Definir el contenido | Qué información y acciones entran, y qué va primero | `flujo.md` |
+| Ordenar | Cómo se agrupa, dónde vive y cómo se llega | `flujo.md` |
+| Armar la pantalla | Qué se ve a 320 px con datos reales | `flujo.md` |
+| Terminar la pantalla | Textos exactos, componentes y contraste | spec y plan |
+
+Las iteraciones 005 a 008 empezaron antes de este paso y siguen como estaban.
+
 ## Pasos de una iteración
 
 Carpeta: `specs/NNN-description/`. Rama base de cada PR: `it/NNN-description`
@@ -41,7 +57,7 @@ Carpeta: `specs/NNN-description/`. Rama base de cada PR: `it/NNN-description`
 | Paso | Comando | Archivo | Equivale a | Se aprueba cuando |
 |---|---|---|---|---|
 | 1. Spec | `/spec` | `spec.md` | Historia + escenarios + DoR | se mergea el PR |
-| 2. Plan y tareas | `/plan` | `flujo.md` (si cambia la UI), `plan.md`, `tareas.md` | Interacción + tareas | se mergea el PR |
+| 2. Plan y tareas | `/plan` | `plan.md`, `tareas.md` y componentes en `flujo.md` | Tareas | se mergea el PR |
 | 3. Implementación | `/implementar` | código y tests | — | se mergea cada PR |
 | 4. Prueba | `/probar` | `prueba.md` y capturas | Aceptación | se mergea el PR sin fallas abiertas |
 | 5. Cierre | `/retro` | `retro.md`, `docs/sdd/learnings.md` | DoD + aprendizaje | se mergea el PR |
@@ -56,10 +72,10 @@ Reglas:
   está apilado y se mergea la base, se rebasea sobre `main` antes de
   mergearlo.
   Si una tarea no entra, se divide en `tareas.md` antes de implementarla.
-- Si la spec cambia la UI, el PR del plan incluye `flujo.md`: el
-  recorrido en Mermaid, el componente de Bootstrap de cada paso, un
-  wireframe en texto a 320 px y las heurísticas de Nielsen. Así la interacción se valida antes del código.
-- Si el entorno tiene lienzos de diseño, ese PR suma el link a un lienzo
+- Si cambia la UI, `flujo.md` se mergea antes de la spec: contenido, orden,
+  recorrido en Mermaid, wireframe a 320 px y heurísticas de Nielsen. El PR
+  del plan le suma el componente de Bootstrap de cada paso.
+- Si el entorno tiene lienzos de diseño, el PR de UX suma el link a un lienzo
   recorrible del flujo. Si no tiene, no bloquea: el PR lo avisa. `flujo.md`
   manda: lo que cambie al validar el lienzo se corrige ahí en el mismo PR.
 - Si durante la implementación la spec resulta incompleta o equivocada,
