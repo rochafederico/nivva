@@ -91,9 +91,11 @@ la ayuda: lo hecho se calcula cada vez.
     campos opcionales no son pasos. El formulario valida y avisa los errores
     como siempre.
 12. **Dado** el formulario completo, **cuando** se guarda, **entonces** se
-    guarda como siempre, se anuncia `¡Listo! Ya sabés cargar <misión>.`, se
-    abre la lista con esa misión hecha y el foco va a la primera misión sin
-    hacer, o a `Cerrar ayuda` si están todas.
+    guarda como siempre, se anuncia `¡Listo! Ya sabés cargar <misión>.` y
+    se abre la lista con esa misión hecha. Arriba de las misiones, en lugar
+    de la bajada, pregunta `¿Te ayudo con algo más?`. El foco va a la primera
+    misión sin hacer, o a `Cerrar ayuda` si están todas. Lo mismo pasa al
+    terminar cualquier misión.
 13. **Dado** un paso con opciones, **cuando** se toca una que no es la
     resaltada, **entonces** la ayuda sigue con los pasos de esa opción. Si
     en `Elegí Ingreso.` se toca Egreso, el paso siguiente es `Elegí el tipo
@@ -114,8 +116,16 @@ Cada campo es un paso con la instrucción `Completá <campo>.`
 16. `Cargar un gasto con vencimiento` (11 pasos): `Tocá + para agregar.`,
     `Elegí Egreso.`, `Elegí Gasto con vencimiento.`, Acreedor, Tipo de deuda,
     `Tocá Agregar monto.`, Monto, Moneda, Vencimiento, `Tocá Listo.` y `Tocá
-    Guardar.` Si se cancela la fila del monto, el paso vuelve a `Tocá Agregar
-    monto.`
+    Guardar. Si tenés más vencimientos, agregá otro monto o duplicá este.`
+    Con al menos un monto listo, la ayuda acompaña lo que se toque:
+    - Otro `Agregar monto` o `Editar`: Monto, Moneda, Vencimiento y `Tocá
+      Listo.`, y vuelve al paso de guardar.
+    - `Duplicar`: `Elegí la nueva fecha de vencimiento y tocá Duplicar.`, y
+      vuelve al paso de guardar. Cerrar esa ventana con `Cancelar` o
+      `Escape` también vuelve al paso de guardar, sin reiniciar la misión.
+    - `Eliminar` o cancelar la fila: si no queda ningún monto, el paso
+      vuelve a `Tocá Agregar monto.`
+    - El interruptor de pagado funciona como siempre, sin paso propio.
 17. `Cargar un gasto` (8 pasos): `Tocá + para agregar.`, `Elegí Egreso.`,
     `Elegí Gasto.`, Descripción, Monto, Moneda, Fecha y `Tocá Agregar gasto.`
 18. `Gestionar tus datos`: `Abrí tu menú de usuario.`, `Elegí Mis
@@ -140,12 +150,16 @@ Cada campo es un paso con la instrucción `Completá <campo>.`
 
 ## Escenarios
 
-- Error: si no se puede guardar, la ventana sigue abierta con lo escrito y dice
-  `No pudimos guardarlo. Intentá de nuevo.`
-- Vacío: es justamente cuando aparece (criterio 1). Si después se elimina todo, la
-  ventana vuelve a aparecer la próxima vez que se entre.
-- Mobile: a 320 px las opciones y los campos van uno debajo del otro, sin scroll
-  horizontal, y con el teclado del teléfono abierto el campo con foco queda visible.
+- Error: si un formulario no puede guardar, muestra su error de siempre y la
+  ayuda sigue en el paso del botón que guarda.
+- Vacío: si se elimina todo, ninguna misión queda hecha y la lista se abre
+  sola la próxima vez que se entre.
+- Datos importados: al restaurar una copia, las misiones se marcan según lo
+  que trae.
+- Mobile: a 320 px la burbuja no tapa el control resaltado ni sale de la
+  pantalla, y en el formulario la burbuja no tapa los campos con el
+  teclado abierto.
+- PC: la burbuja aparece junto al control, del lado donde entra.
 
 ## Accesibilidad (WCAG 2.2 AA)
 
@@ -153,37 +167,80 @@ Ver `docs/sdd/accesibilidad.md`.
 
 | Criterio | Qué tiene que poder hacer la persona | Cómo se comprueba usando la app |
 |---|---|---|
-| 1.3.1 Info y relaciones | Escuchar la pregunta y que las seis opciones son un grupo del que se elige una; escuchar cada campo con su nombre y su ayuda | Recorrer con lector de pantalla |
-| 1.4.3 y 1.4.11 Contraste | Leer los textos y distinguir la opción elegida, campos, botones y foco | Revisar el contraste a mano |
-| 1.4.10 Reflow | Usar la ventana a 320 px sin scroll horizontal | Achicar la ventana a 320 px |
-| 2.1.1 Teclado | Elegir una opción, completar, guardar y saltear sin mouse (criterios 5, 7, 10 y 11) | Hacer el recorrido con teclado |
-| 2.4.3 Orden del foco | Saber dónde queda el foco en cada paso (criterios 1, 5, 8, 10, 11 y 12) | Recorrer los criterios con teclado |
-| 2.4.7 y 2.4.11 Foco visible y no tapado | Ver siempre dónde está el foco | Recorrer con `Tab` |
-| 2.5.8 Tamaño del objetivo | Tocar cada opción y `Ahora no` sin errar | Usarlo con el dedo en un teléfono |
-| 3.3.1 y 3.3.3 Errores | Saber qué campo falló y cómo corregirlo (criterio 12) | Guardar con campos vacíos |
-| 4.1.2 Nombre, función, valor | Escuchar qué opción está elegida | Elegir una opción con lector de pantalla |
-| 4.1.3 Mensajes de estado | Enterarse de que se guardó sin perder el foco (criterio 8) | Guardar con lector de pantalla |
+| 1.3.1 Info y relaciones | Escuchar la lista como un grupo de misiones y cuáles están hechas | Recorrer con lector de pantalla |
+| 1.4.3 y 1.4.11 Contraste | Leer la burbuja y distinguir el control resaltado sobre lo atenuado | Revisar el contraste a mano |
+| 1.4.10 Reflow | Hacer cada misión a 320 px sin scroll horizontal | Achicar la ventana a 320 px |
+| 2.1.1 Teclado | Elegir, hacer y cerrar cada misión sin mouse (criterios 4, 8 a 11, 13 y 14) | Hacer cada misión con teclado |
+| 2.4.3 Orden del foco | Saber dónde queda el foco en cada paso (criterios 1, 4, 8, 11, 12 y 14) | Recorrer los criterios con teclado |
+| 2.4.7 y 2.4.11 Foco visible y no tapado | Que la burbuja nunca tape el foco | Recorrer con `Tab` |
+| 2.5.8 Tamaño del objetivo | Tocar cada misión y `Cerrar ayuda` sin errar | Usarlo con el dedo en un teléfono |
+| 4.1.2 Nombre, función, valor | Escuchar si una misión está hecha | Recorrer la lista con lector de pantalla |
+| 4.1.3 Mensajes de estado | Escuchar la instrucción de cada paso y el aviso al terminar | Hacer una misión con lector de pantalla |
 
 ## Textos de UI
 
 | Lugar | Texto |
 |---|---|
-| Título de la ventana | `Empezá por acá` |
-| Pregunta | `¿Qué te preocupa más este mes?` |
-| Bajada | `Cargá solo eso. El resto puede esperar.` |
-| Opciones | `Tarjeta de crédito` · `Préstamo` · `Alquiler` · `Servicio` · `Familia o conocidos` · `Otro` |
-| Campos | `Acreedor` · `Monto` · `Moneda` · `Vencimiento` |
-| Ayuda de Acreedor | `Por ejemplo: Banco Galicia, el almacén, mi hermana` |
-| Opciones de moneda | `Pesos` · `Dólares` |
-| Botones | `Guardar` · `Ahora no` |
-| Aviso al saltear | `La moneda va a quedar en pesos. La podés cambiar después.` |
-| Botones del aviso | `Seguir` · `Volver` |
-| Errores por campo | `Escribí el acreedor.` · `Ingresá un monto válido.` · `Elegí la moneda.` · `Ingresá una fecha válida.` |
-| Mensaje al guardar | `Listo, ya lo cargaste. Vence el 10 de diciembre de 2026.` |
-| Error al guardar | `No pudimos guardarlo. Intentá de nuevo.` |
+| Título de la lista | `Empezá por acá` |
+| Bajada | `Elegí qué querés aprender. Lo hacés vos y te vamos guiando.` |
+| Misiones | `Cargar un ingreso` · `Cargar un gasto con vencimiento` · `Cargar un gasto` · `Gestionar tus datos` · `Conocer el Inicio` |
+| Marca de hecha | `Hecho` |
+| Al terminar una misión | `¿Te ayudo con algo más?` |
+| Todo hecho | `Ya sabés lo básico. Podés volver acá desde ❓.` |
+| Contador | `Paso 3 de 7` |
+| Pasos | `Tocá + para agregar.` · `Elegí Ingreso.` · `Elegí Egreso.` · `Elegí Gasto con vencimiento.` · `Elegí Gasto.` · `Abrí tu menú de usuario.` · `Elegí Mis datos.` · `Elegí qué querés hacer con tus datos.` · `Tocá Seleccionar archivo.` · `Revisá lo que vas a importar y tocá Importar datos.` · `Elegí el tipo de egreso.` · `Completá <campo>.` · `Tocá Agregar monto.` · `Tocá Listo.` · `Tocá Agregar ingreso.` · `Tocá Agregar gasto.` · `Tocá Guardar. Si tenés más vencimientos, agregá otro monto o duplicá este.` · `Elegí la nueva fecha de vencimiento y tocá Duplicar.` |
+| Al terminar una carga | `¡Listo! Ya sabés cargar un ingreso.` · `… un gasto con vencimiento.` · `… un gasto.` |
+| Al terminar con tus datos | `¡Listo! Guardá ese archivo en un lugar seguro.` · `¡Listo! Ya sabés importar una copia.` |
+| Aviso antes de eliminar todo | `Esto borra todos tus egresos e ingresos y no se puede deshacer.` |
+| Botones | `Cerrar ayuda` · `Siguiente` · `Anterior` · `Volver a la lista` |
+| Botón ❓ (nombre hablado) | `Abrir ayuda` |
 
-`Ahora no` no es un infinitivo como piden los CTAs: es una excepción pedida para
-que saltear se sienta sin culpa.
+## Aclaraciones
+
+- **Pregunta:** ¿la ayuda carga por la persona o la acompaña? → **Respuesta:**
+  la acompaña en las pantallas reales, como en los juegos: dice qué tocar y
+  avanza cuando la persona lo hace. Siempre se puede cerrar.
+- **Pregunta:** ¿qué misiones? → **Respuesta:** cargar un ingreso, un gasto
+  con vencimiento y un gasto, gestionar tus datos y conocer el Inicio.
+  La persona elige por cuál empezar.
+- **Pregunta:** ¿cómo acompaña dentro de una ventana? → **Respuesta:**
+  resalta la ventana entera y señala un paso por vez: cada campo obligatorio
+  y al final el botón que guarda. El formulario valida como siempre.
+- **Pregunta:** ¿qué pasa con la guía rápida del ❓? → **Respuesta:** pasa a
+  ser "Empezá por acá". Su recorrido actual queda como la misión `Conocer el
+  Inicio`, sin tilde.
+- **Pregunta:** ¿se guarda el avance? → **Respuesta:** no, se calcula con los
+  datos. Si hay ingresos, esa misión está hecha. Igual se puede repetir.
+- **Pregunta:** ¿se abre sola? → **Respuesta:** sí, cada vez que se entra con
+  la app vacía. Después, solo desde ❓.
+- **Pregunta:** ¿cómo se marca la copia de seguridad, que no deja rastro en
+  los datos? → **Respuesta:** `Gestionar tus datos` no lleva tilde y queda
+  siempre disponible.
+- **Pregunta:** ¿qué pasa si se toca una opción que no es la resaltada? →
+  **Respuesta:** la ayuda cambia a ese flujo. Por eso exportar, importar y
+  eliminar todo son una sola misión con tres caminos.
+- **Pregunta:** ¿qué pasa al terminar una tarea? → **Respuesta:** la ayuda
+  ofrece más opciones: vuelve a la lista con `¿Te ayudo con algo más?`.
+- **Pregunta:** ¿la ayuda acompaña los caminos internos del gasto con
+  vencimiento? → **Respuesta:** sí: otro monto, editar, duplicar y eliminar.
+  Además sugiere agregar o duplicar si hay más vencimientos. Cerrar la
+  ventana de Duplicar no reinicia la misión.
+- **Pregunta:** ¿la ayuda acompaña eliminar todo? → **Respuesta:** sí, hasta
+  la confirmación de siempre, avisando que no se puede deshacer.
+- **Pregunta:** ¿incluye "Mis monedas"? → **Respuesta:** no por ahora. Se suma
+  cuando la 007 esté implementada, como misión propia: en el menú de usuario
+  `Mis monedas` y `Mis datos` (antes Configuración) son opciones hermanas.
+- **Pregunta:** ¿qué pasa si la persona cancela a mitad de una misión? →
+  **Respuesta:** si se cierra la ventana, la ayuda vuelve al paso 1 de esa
+  misión. El `Cancelar` de la fila de un monto tiene su propia interacción y
+  no reinicia nada.
+- **Pregunta:** ¿qué hace `Escape` en un paso fuera de una ventana? →
+  **Respuesta:** cierra la ayuda.
+- **Pregunta:** ¿qué pasa si falla la descarga de la copia? → **Respuesta:**
+  se ve el aviso de error de siempre; no cambia nada en la ayuda.
+- **Pregunta:** ¿"guía", "tour" o "ayuda"? → **Respuesta:** "ayuda", como el
+  ❓. Las guías del repo prefieren no usar anglicismos y piden CTAs con verbo
+  en infinitivo: `Abrir ayuda` y `Cerrar ayuda`.
 
 ## Preguntas abiertas
 
