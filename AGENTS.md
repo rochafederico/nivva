@@ -25,6 +25,8 @@ implementa specs; nunca al revés.
 5. Toda spec nueva tiene un issue en GitHub. Si no existe, se crea al
    abrir el PR de la spec, con el link a la spec como único contenido.
    La spec se detalla en el repo, nunca en el issue.
+6. Una idea nueva pasa primero por una propuesta en `proposals/`. Que esté
+   mergeada con `decision: seguir` habilita a escribir la spec, nunca código.
 
 ## Límites (los verifica la CI en cada PR)
 
@@ -77,6 +79,10 @@ Si no entra, se parte en PRs apilados más chicos. No se pide excepción.
 ## Ramas
 
 - `main` es la única rama base. No hay `develop`.
-- Etapas del flujo: `sdd/NN-descripcion`.
-- Iteraciones: `it/NNN-descripcion`, donde `NNN-descripcion` es la
-  carpeta de la spec en `specs/`.
+- **Los nombres de ramas nuevas van en inglés**, prefijo y descripción, en
+  minúsculas y con guiones. Las ramas y carpetas que ya existen no se renombran.
+- Etapas del flujo: `sdd/NN-description`, por ejemplo `sdd/27-quick-fixes`.
+- Propuestas: `proposal/idea-name`, por ejemplo `proposal/investment-plan`.
+- Iteraciones: `it/NNN-description`, donde `NNN-description` es la
+  carpeta de la spec en `specs/`. Por eso la carpeta de una iteración nueva
+  también se nombra en inglés, por ejemplo `009-edit-income`.

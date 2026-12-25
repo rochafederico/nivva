@@ -4,9 +4,9 @@
 
 ## Spec y tarea
 
-- Spec: `specs/NNN-descripcion/spec.md`
-- Tarea: T?? de `specs/NNN-descripcion/tareas.md`
-- Tipo: spec · plan y tareas · implementación · prueba · retro · flujo
+- Spec: `specs/NNN-description/spec.md`
+- Tarea: T?? de `specs/NNN-description/tareas.md`
+- Tipo: propuesta · spec · plan y tareas · implementación · prueba · retro · flujo
 
 ## Cómo validarlo
 

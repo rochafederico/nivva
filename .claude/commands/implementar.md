@@ -18,7 +18,7 @@ abrir el PR o crear issues o comentarios, mostrá el resumen y esperá el OK.
    tarea que cambia lo que ve la persona hasta que el humano la pruebe: un
    ajuste a la spec obliga a rehacer todas las de arriba. Tampoco apiles
    sobre un PR de ajuste a la spec sin mergear.
-3. Rama `it/NNN-descripcion` (o `it/NNN-descripcion-T0N` si apilás).
+3. Rama `it/NNN-description` (o `it/NNN-description-T0N` si apilás).
 4. Primero los tests de los criterios que cubre la tarea; después el código.
    Para enviar un formulario con campos numéricos, el test emite `form:submit`
    en su `app-form` con los valores: happy-dom marca `stepMismatch` y el
