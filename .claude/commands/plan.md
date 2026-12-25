@@ -19,17 +19,15 @@ abrir el PR o crear issues o comentarios, mostrá el resumen y esperá el OK.
    spec**, solo su campo `estado`.
 3. Leé la spec, la constitución, `docs/sdd/learnings.md` y el código que
    vas a tocar. Medí las líneas actuales de cada archivo con `wc -l`.
-4. Rama `it/NNN-descripcion-plan` desde `origin/main`.
-5. Si la spec cambia lo que ve o hace la persona, primero completá
-   `flujo.md` desde la plantilla: recorrido en Mermaid, componente de
-   Bootstrap para cada paso, wireframe a 320 px con datos reales (vacío,
-   uno, varios, el mismo día, valores distintos) y heurísticas. El plan elige componentes a
-   partir de ese flujo. Si un paso pide algo que Bootstrap no hace, pará
-   y preguntá si se ajusta la spec o se justifica un componente propio.
-   Si el entorno tiene lienzos de diseño, armá uno con el recorrido y una
-   pantalla por estado a 320 px, y anotá el link en `flujo.md`. Si no tiene,
-   seguí con el wireframe en texto y avisalo en el PR. Si validarlo cambia la
-   interacción, corregí `flujo.md` en este mismo PR.
+4. Rama `it/NNN-description-plan` desde `origin/main`.
+5. Si la spec cambia lo que ve o hace la persona, `flujo.md` ya tiene que
+   estar en `origin/main`: lo hace `/ux`. Si no está, pará. Completale el
+   número de criterio en el recorrido y el componente de Bootstrap de cada
+   paso, y verificá que coincida con la spec mergeada. Si un paso pide algo que
+   Bootstrap no hace, pará y preguntá si se ajusta la spec o se justifica un
+   componente propio.
+   Las iteraciones 005 a 008 empezaron antes de `/ux`: si les falta
+   `flujo.md`, se completa entero en este PR.
 6. Completá `plan.md` y `tareas.md` desde `docs/sdd/plantillas/`.
    - Cada tarea entra en un PR: 10 archivos, 200 líneas, archivos de
      código de 100 líneas o menos.
