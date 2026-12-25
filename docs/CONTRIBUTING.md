@@ -12,9 +12,12 @@ otro PR abierto.
 
 | Tipo | Patrón |
 |------|--------|
-| Iteración (spec, plan, tareas, retro) | `it/NNN-descripcion` |
-| Cambios al flujo | `sdd/NN-descripcion` |
-| Hotfix en producción | `hotfix/descripcion-corta` |
+| Iteración (spec, plan, tareas, retro) | `it/NNN-description` |
+| Cambios al flujo | `sdd/NN-description` |
+| Propuesta de una idea nueva | `proposal/idea-name` |
+| Hotfix en producción | `hotfix/short-description` |
+
+Los nombres de ramas nuevas van en inglés. Las que ya existen no se renombran.
 
 Un PR apilado se cambia de base a `main` cuando se mergea el anterior.
 

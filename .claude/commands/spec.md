@@ -14,9 +14,13 @@ abrir el PR o crear issues o comentarios, mostrá el resumen y esperá el OK.
    `docs/sdd/accesibilidad.md` y las specs relacionadas en `specs/`
    (incluida la baseline del área). Podés leer el código para entender
    cómo funciona hoy, pero lo describís en palabras de la persona.
-3. Si hay un issue, leelo con `gh issue view`. Si no hay, lo creás en
+3. Si es una idea nueva, verificá que su propuesta esté en `origin/main` con
+   `decision: seguir`. Si no, pará y proponé `/propuesta`. Si está, tomá de
+   ahí la historia, el contexto y el alcance, y enlazala en el contexto.
+   Si hay un issue, leelo con `gh issue view`. Si no hay, lo creás en
    el paso 10: toda spec nueva tiene su issue.
-4. Elegí el próximo número libre `NNN` y creá la rama `it/NNN-descripcion`.
+4. Elegí el próximo número libre `NNN` y creá la rama `it/NNN-description`,
+   con la descripción en inglés (ver "Ramas" en `AGENTS.md`).
 5. Antes de escribir, hacé un barrido de ambigüedades. Para cada categoría
    que toque la spec, revisá si los criterios la resuelven; si no, preguntá.
    No inventes comportamiento: si no sabés, preguntá.
@@ -35,7 +39,7 @@ abrir el PR o crear issues o comentarios, mostrá el resumen y esperá el OK.
    Hacé como máximo 5 preguntas por ronda, las de más impacto primero,
    cada una con una opción recomendada. Anotá cada respuesta en
    "Aclaraciones" de la spec.
-6. Copiá `docs/sdd/plantillas/spec.md` a `specs/NNN-descripcion/spec.md`
+6. Copiá `docs/sdd/plantillas/spec.md` a `specs/NNN-description/spec.md`
    y completala con `estado: borrador`.
    - **La spec es 100 % funcional.** Describe lo que la persona ve, escucha
      con lector de pantalla y puede hacer con mouse, dedo o teclado.
@@ -51,7 +55,7 @@ abrir el PR o crear issues o comentarios, mostrá el resumen y esperá el OK.
 9. Abrí el PR hacia `main` con la plantilla. No lo mergees.
 10. Si la spec no salió de un issue, creá uno con `gh issue create`:
     título igual al de la spec y cuerpo **solo con el link** a
-    `specs/NNN-descripcion/spec.md` en `main`. No copies la spec al
+    `specs/NNN-description/spec.md` en `main`. No copies la spec al
     issue: el detalle vive en el repo. Enlazá el issue en la descripción
     del PR.
 

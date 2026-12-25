@@ -11,8 +11,8 @@ abrir el PR o crear issues o comentarios, mostrá el resumen y esperá el OK.
 
 1. `git fetch origin`. Verificá que todas las tareas de `tareas.md` estén
    mergeadas en `origin/main`. Si falta alguna, listala y pará.
-2. Rama `it/NNN-descripcion-prueba` sobre `origin/main`. Armá
-   `specs/NNN-descripcion/prueba.md` desde la plantilla: un caso por
+2. Rama `it/NNN-description-test` sobre `origin/main`. Armá
+   `specs/NNN-description/prueba.md` desde la plantilla: un caso por
    escenario y por criterio de la spec, más la revisión fija.
 3. Levantá la app en local: `npm ci`, `npm run build` y `npx vite preview`.
    Arrancá siempre con los datos del navegador vacíos y cargá los datos

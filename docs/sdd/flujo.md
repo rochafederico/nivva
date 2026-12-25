@@ -9,9 +9,33 @@ issue → spec → plan y tareas → tarea 1 … tarea N → prueba → retro �
          PR       PR             PR        PR       PR       PR
 ```
 
+## Por dónde empieza cada cambio
+
+| Cambio | Empieza en |
+|---|---|
+| Idea nueva: un área que Nivva no tiene, o algo que choca con la marca o la constitución | `/propuesta` |
+| Mejora de algo que ya existe | `/spec` |
+
+## Antes de la spec: la propuesta
+
+`/propuesta` escribe `proposals/<idea-name>/propuesta.md`: qué necesita la
+persona, qué busca Nivva, la evidencia a favor y en contra, y qué contenido
+entra. Termina en una decisión del humano:
+
+- **seguir**: pasa a la spec, que toma de acá la historia y el alcance.
+- **falta-informacion**: se resuelve la duda anotada y se actualiza.
+- **descartada**: queda en el repo con el motivo.
+
+Mergear una propuesta registra la decisión. No aprueba una spec ni habilita
+a escribir código.
+
+Los artefactos (encuesta, boceto, captura, lista) los puede traer la persona
+o sugerir el agente. Se exige la respuesta, no un artefacto en particular, y
+se anota de dónde salió cada dato y si es un hecho o un supuesto.
+
 ## Pasos de una iteración
 
-Carpeta: `specs/NNN-descripcion/`. Rama base de cada PR: `it/NNN-descripcion`
+Carpeta: `specs/NNN-description/`. Rama base de cada PR: `it/NNN-description`
 (o una rama apilada sobre la anterior).
 
 | Paso | Comando | Archivo | Equivale a | Se aprueba cuando |
