@@ -1,5 +1,5 @@
 // PreToolUse (Edit|Write|MultiEdit): solo se toca código con spec y tareas aprobadas.
-// Aprobada = mergeada en origin/main. La rama debe ser it/NNN-descripcion.
+// Aprobada = mergeada en origin/main. La rama debe ser it/NNN-description.
 import { leerEntrada, git, ramaActual, rutaRelativa, bloquear } from './comun.mjs';
 
 const entrada = leerEntrada();
@@ -11,12 +11,12 @@ const rama = ramaActual();
 const iteracion = rama.match(/^it\/(\d{3}-[a-z0-9-]+)$/)?.[1];
 
 if (rama === 'main') {
-  bloquear('No se edita código en main. Creá la rama it/NNN-descripcion de la iteración.');
+  bloquear('No se edita código en main. Creá la rama it/NNN-description de la iteración.');
 }
 if (!iteracion) {
   bloquear(
     `La rama "${rama}" no es de iteración. El código solo se toca en ramas ` +
-      'it/NNN-descripcion con una spec aprobada.',
+      'it/NNN-description con una spec aprobada.',
   );
 }
 
