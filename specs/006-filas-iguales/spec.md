@@ -44,7 +44,9 @@ cifra como define la spec 007 (`US$ 4.124,00` se dice `4124 dólares`).
    "Ingresos" o "Egresos", **entonces** tiene siempre la misma forma: a la
    izquierda el ícono o las iniciales que tiene hoy, al lado el título y
    debajo `tipo · fecha`; a la derecha el monto, debajo el estado si
-   corresponde, y al final un botón ⋮.
+   corresponde, y al final un botón ⋮. Un monto de un gasto con vencimiento
+   muestra además, junto a `Vence · 01 nov`, la etiqueta de su tipo de
+   deuda (`Préstamo`, `Tarjeta`), que hoy no se ve en estas listas.
 2. **Dado** una fila, **cuando** se ve debajo del título, **entonces** dice
    `Ingreso · 01 nov` en un ingreso, `Vence · 01 nov` en un monto de un gasto
    con vencimiento y `Gasto · 01 nov` en un gasto. La fecha siempre es día
@@ -124,8 +126,9 @@ cifra como define la spec 007 (`US$ 4.124,00` se dice `4124 dólares`).
 ### Lector de pantalla
 
 22. **Dado** el lector de pantalla, **cuando** recorre cualquier fila,
-    **entonces** dice, en este orden, el título, el tipo, la fecha y el monto
-    en la forma hablada y, en un monto con vencimiento, su estado.
+    **entonces** dice, en este orden, el título, el tipo, la fecha, en un
+    monto con vencimiento su tipo de deuda, y el monto en la forma hablada
+    y, en un monto con vencimiento, su estado.
 23. **Dado** el lector de pantalla, **cuando** llega a un botón ⋮, **entonces**
     se llama `Acciones del ingreso Sueldo octubre, 752500 pesos`,
     `Acciones del monto de Laura, 437532 pesos` o
@@ -188,6 +191,9 @@ decidió. Lo decidido también se refleja en los criterios.
   "Editar ingreso" (forma hablada y criterios 4 y 16).
 - **Pregunta:** ¿Se mantiene el ícono o las iniciales a la izquierda de cada
   fila? → **Respuesta:** sí, como hoy (criterio 1).
+- **Pregunta:** ¿El monto con vencimiento muestra la etiqueta del tipo de
+  deuda, que hoy está oculta en "Todo" y "Egresos"? → **Respuesta:** sí,
+  junto a `tipo · fecha` (criterios 1 y 22).
 - **Pregunta:** ¿Qué pasa al tocar una fila de ingreso o de gasto fuera del
   botón ⋮? → **Respuesta:** nada (criterio 8).
 
