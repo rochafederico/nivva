@@ -9,9 +9,51 @@ issue → spec → plan y tareas → tarea 1 … tarea N → prueba → retro �
          PR       PR             PR        PR       PR       PR
 ```
 
+## Por dónde empieza cada cambio
+
+| Cambio | Empieza en |
+|---|---|
+| Idea nueva: un área que Nivva no tiene, o algo que choca con la marca o la constitución | `/propuesta` |
+| Mejora de algo que ya existe | `/spec` |
+
+## Antes de la spec: la propuesta
+
+`/propuesta` escribe `proposals/<idea-name>/propuesta.md`: qué necesita la
+persona, qué busca Nivva, la evidencia a favor y en contra, y qué contenido
+entra. Termina en una decisión del humano:
+
+- **seguir**: pasa a la spec, que toma de acá la historia y el alcance.
+- **falta-informacion**: se resuelve la duda anotada y se actualiza.
+- **descartada**: queda en el repo con el motivo.
+
+Mergear una propuesta registra la decisión. No aprueba una spec ni habilita
+a escribir código.
+
+Los artefactos (encuesta, boceto, captura, lista) los puede traer la persona
+o sugerir el agente. Se exige la investigación, no un artefacto en particular, y
+se anota de dónde salió cada dato y si es un hecho o un supuesto.
+
+## Investigación
+
+Siempre se empieza por **cómo lo resuelve hoy la gente**. Se elige el método
+según la duda, combinando lo que la gente dice (entrevista, encuesta,
+comentarios) con lo que hace (observación, datos de uso, prueba de uso).
+
+| Cambio | Mínimo |
+|---|---|
+| Idea nueva | Dos métodos distintos. Uno, entrevista u observación, empezando con cinco personas. Algún paso se hace con la gente: mapa del recorrido, tarjetas, codiseño o prueba cooperativa |
+| Corrección de una falla | Ninguna nueva: alcanza con mostrar la falla |
+
+- La opinión de quien hace Nivva sirve para saber qué preguntar. Es un supuesto.
+- En una idea nueva, quienes participan votan qué problema va primero, un voto
+  por persona, y reciben un resumen de lo aprendido y lo decidido. Si Nivva
+  elige otra cosa, explica por qué. El merge sigue siendo del humano.
+- Participar es voluntario. Lo aprendido va a `docs/investigacion/`, sin
+  nombres ni montos: qué se preguntó, cómo, a cuántas personas y qué no se sabe.
+
 ## Pasos de una iteración
 
-Carpeta: `specs/NNN-descripcion/`. Rama base de cada PR: `it/NNN-descripcion`
+Carpeta: `specs/NNN-description/`. Rama base de cada PR: `it/NNN-description`
 (o una rama apilada sobre la anterior).
 
 | Paso | Comando | Archivo | Equivale a | Se aprueba cuando |
