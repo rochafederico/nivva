@@ -19,8 +19,12 @@ abrir el PR o crear issues o comentarios, mostrá el resumen y esperá el OK.
    ahí la historia, el contexto y el alcance, y enlazala en el contexto.
    Si hay un issue, leelo con `gh issue view`. Si no hay, lo creás en
    el paso 10: toda spec nueva tiene su issue.
-4. Elegí el próximo número libre `NNN` y creá la rama `it/NNN-description`,
-   con la descripción en inglés (ver "Ramas" en `AGENTS.md`).
+   Si cambia lo que ve o hace la persona, `flujo.md` tiene que estar en
+   `origin/main`. Si no está, pará y proponé `/ux`. Los criterios salen de
+   ese recorrido; si al escribirlos algo no cierra, corregilo en su propio PR.
+4. Usá el número y la carpeta que ya creó `/ux`. Si no hay, elegí el próximo
+   número libre `NNN`. Creá la rama `it/NNN-description`, con la descripción
+   en inglés (ver "Ramas" en `AGENTS.md`).
 5. Antes de escribir, hacé un barrido de ambigüedades. Para cada categoría
    que toque la spec, revisá si los criterios la resuelven; si no, preguntá.
    No inventes comportamiento: si no sabés, preguntá.
