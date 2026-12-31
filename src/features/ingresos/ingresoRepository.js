@@ -33,6 +33,14 @@ export function updateIngreso(ingreso) {
     });
 }
 
+export function deleteIngreso(id) {
+    return _withIngresosStore('readwrite', (store, resolve, reject) => {
+        const request = store.delete(id);
+        request.onsuccess = () => resolve();
+        request.onerror = (e) => reject(new Error('Error deleting ingreso: ' + e.target.errorCode));
+    });
+}
+
 export function listIngresos({ mes } = {}) {
     return _withIngresosStore('readonly', (store, resolve, reject) => {
         const resolveRows = (rows) => resolve(mes ? rows.filter(row => row.periodo === mes) : rows);

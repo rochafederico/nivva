@@ -28,12 +28,12 @@ async function armar(tag) {
 }
 
 async function criterio15y23() {
-    console.log('  Criterios 15 y 23: cada ingreso tiene su ⋮ con nombre y la opción Editar');
+    console.log('  Criterios 15 y 23: cada ingreso tiene su ⋮ con nombre y las opciones Editar y Eliminar');
     for (const tag of ['ingreso-list', 'debt-list']) {
         const { id, lista, fin } = await armar(tag);
         const menu = lista.querySelector(`[data-ingreso-id="${id}"] menu-button`);
         assert(boton(lista, id).getAttribute('aria-label') === 'Acciones del ingreso Sueldo octubre, 752500 pesos', `${tag}: nombre del ⋮`);
-        assert(menu.options.map((o) => o.text).join() === 'Editar', `${tag}: ofrece Editar`);
+        assert(menu.options.map((o) => o.text).join() === 'Editar,Eliminar', `${tag}: ofrece Editar y Eliminar`);
         fin();
     }
 }

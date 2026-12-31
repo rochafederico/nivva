@@ -23,5 +23,6 @@ import { tests as monedasFormularios } from './monedas-formularios.test.js';
 import { tests as monedasMontos } from './monedas-montos.test.js';
 import { tests as ingresoModal } from './ingreso-modal.test.js';
 import { tests as ingresoAcciones } from './ingreso-acciones.test.js';
+import { tests as ingresoEliminar } from './ingreso-eliminar.test.js';
 
-export const tests = [...gastos, ...refinanciarRepositorio, ...refinanciarMenu, ...refinanciarCampos, ...planCuotas, ...refinanciarForm, ...refinanciarModal, ...refinanciarDetalle, ...refinanciaciones, ...refinanciarCopia, ...refinanciarResto, ...monedasRepositorio, ...misMonedas, ...misMonedasGuardar, ...misMonedasPrincipal, ...misMonedasAgregar, ...monedasDetalle, ...misMonedasSalir, ...monedasCopia, ...monedasCopiaVistaPrevia, ...monedasEliminarTodo, ...monedasFormularios, ...monedasMontos, ...ingresoModal, ...ingresoAcciones];
+export const tests = [...gastos, ...refinanciarRepositorio, ...refinanciarMenu, ...refinanciarCampos, ...planCuotas, ...refinanciarForm, ...refinanciarModal, ...refinanciarDetalle, ...refinanciaciones, ...refinanciarCopia, ...refinanciarResto, ...monedasRepositorio, ...misMonedas, ...misMonedasGuardar, ...misMonedasPrincipal, ...misMonedasAgregar, ...monedasDetalle, ...misMonedasSalir, ...monedasCopia, ...monedasCopiaVistaPrevia, ...monedasEliminarTodo, ...monedasFormularios, ...monedasMontos, ...ingresoModal, ...ingresoAcciones, ...ingresoEliminar];
