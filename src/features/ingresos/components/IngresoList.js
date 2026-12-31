@@ -1,30 +1,21 @@
 // src/features/ingresos/components/IngresoList.js
 // Web Component <ingreso-list>: ingresos del mes seleccionado con el diseño de fila compartido (ListRow).
-// Se actualiza solo al cambiar de mes, al agregar un ingreso o al importar datos.
-import { formatMoneda } from '../../../shared/config/monedas.js';
-import { createListRow } from '../../../shared/components/ListRow.js';
+// Se actualiza al cambiar de mes, al agregar o editar un ingreso o al importar datos.
+import { createIngresoRow } from './IngresoRow.js';
+import { conectarIngresos } from './ingresoAcciones.js';
 import { getSelectedMonth } from '../../../shared/MonthFilter.js';
 import { listIngresos } from '../ingresoRepository.js';
 
 export const INGRESOS_EMPTY_TEXT = 'No tenés ingresos registrados para este período.';
 const RELOAD_EVENTS = ['ui:month', 'ingreso:added', 'data-imported'];
 
-/** Fila de un ingreso: ícono, descripción, fecha y monto en verde con signo +. */
-export function createIngresoRow(ingreso) {
-    return createListRow({
-        avatar: { icon: 'bi-cash-stack', className: 'bg-success-subtle text-success-emphasis' },
-        title: ingreso.descripcion || 'Ingreso',
-        date: ingreso.fecha,
-        amount: `+ ${formatMoneda(ingreso.monto, ingreso.moneda)}`,
-        amountClassName: 'text-success-emphasis',
-    });
-}
+export { createIngresoRow };
 
 export class IngresoList extends HTMLElement {
     connectedCallback() {
         this.classList.add('d-block');
         this.innerHTML = `
-            <div class="table-responsive">
+            <div class="ingreso-list-tabla"> <!-- sin table-responsive: recorta el menú ⋮ -->
                 <table class="table table-hover table-striped mb-0">
                     <tbody></tbody>
                 </table>
@@ -32,11 +23,13 @@ export class IngresoList extends HTMLElement {
         `;
         this._onReload = () => this.load();
         RELOAD_EVENTS.forEach(type => window.addEventListener(type, this._onReload));
+        this._desconectar = conectarIngresos(this, () => this.load());
         this.load();
     }
 
     disconnectedCallback() {
         RELOAD_EVENTS.forEach(type => window.removeEventListener(type, this._onReload));
+        this._desconectar();
     }
 
     async load() {

@@ -465,7 +465,6 @@ async function testFilaIngresoFormatoYTextoPlano() {
     const monto = tr.querySelector('span.text-nowrap.text-success-emphasis');
     assert(monto !== null && monto.textContent === '+ $ 934.480,80', 'El monto debe ir con signo + y en verde, sin cortes');
     assert(tr.querySelector('.debt-card-avatar i.bi-cash-stack') !== null, 'El avatar del ingreso debe ser el ícono de efectivo');
-    assert(tr.querySelector('button') === null, 'Un ingreso no tiene controles ni acción de detalle');
 }
 
 // ===================================================================
