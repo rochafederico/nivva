@@ -10,7 +10,7 @@ import { getSelectedMonth } from '../../../shared/MonthFilter.js';
 // that render into the current (newly created) container node.
 let _monthHandler = null;
 let _dataChangedHandler = null;
-const DATA_CHANGE_EVENTS = ['data-imported', 'ingreso:added', 'ingreso:updated', 'deuda:saved', 'deuda:updated', 'deuda:deleted', 'monto:updated', 'gasto:saved', 'gasto:updated', 'gasto:deleted', 'monedas:saved'];
+const DATA_CHANGE_EVENTS = ['data-imported', 'ingreso:added', 'ingreso:updated', 'ingreso:deleted', 'deuda:saved', 'deuda:updated', 'deuda:deleted', 'monto:updated', 'gasto:saved', 'gasto:updated', 'gasto:deleted', 'monedas:saved'];
 
 // Destino de cada dato al tocarlo: el filtro de Inicio que lo detalla (Balance no tiene listado propio).
 export const DEFAULT_KPI_LINKS = {

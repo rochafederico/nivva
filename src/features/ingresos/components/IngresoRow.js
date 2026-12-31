@@ -1,4 +1,4 @@
-// Fila de un ingreso con su menú ⋮ (spec 006, criterios 15 y 23). Avisa con 'ingreso:edit'.
+// Fila de un ingreso con su menú ⋮ (spec 006, criterios 15 y 23). Avisa con 'ingreso:edit' e 'ingreso:delete'.
 import { createListRow } from '../../../shared/components/ListRow.js';
 import '../../../shared/components/MenuButton.js';
 import { formatMoneda } from '../../../shared/config/monedas.js';
@@ -9,7 +9,7 @@ export function createIngresoRow(ingreso) {
     const menu = document.createElement('menu-button');
     menu.label = '⋮';
     menu.accessibleName = `Acciones del ingreso ${titulo}, ${montoHablado(ingreso.monto, ingreso.moneda)}`;
-    menu.options = [{ value: 'edit', text: 'Editar' }];
+    menu.options = [{ value: 'edit', text: 'Editar' }, { value: 'delete', text: 'Eliminar' }];
     menu.render();
     menu.button.style.cssText = 'scroll-margin-block: 5rem;';
     menu.addEventListener('menu:select', (e) => {
