@@ -25,6 +25,14 @@ export function addIngreso(ingresoModel) {
     });
 }
 
+export function updateIngreso(ingreso) {
+    return _withIngresosStore('readwrite', (store, resolve, reject) => {
+        const request = store.put({ ...new IngresoEntity(ingreso), id: ingreso.id });
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = (e) => reject(new Error('Error updating ingreso: ' + e.target.errorCode));
+    });
+}
+
 export function listIngresos({ mes } = {}) {
     return _withIngresosStore('readonly', (store, resolve, reject) => {
         const resolveRows = (rows) => resolve(mes ? rows.filter(row => row.periodo === mes) : rows);

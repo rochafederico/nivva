@@ -3,6 +3,7 @@ import '../../../shared/components/AppForm.js';
 import '../../../shared/components/AppInput.js';
 import { addIngreso } from '../ingresoRepository.js';
 import { opcionesMoneda } from '../../../shared/config/monedas.js';
+import { ordenarIngresoForm } from './ingresoFormOrden.js';
 
 export class IngresoForm extends HTMLElement {
     constructor() {
@@ -15,7 +16,7 @@ export class IngresoForm extends HTMLElement {
 
     connectedCallback() {
         this.classList.add('d-block');
-        this.render();
+        if (!this.querySelector('app-form')) this.render();
         this.form = this.querySelector('app-form');
         if (this.form && !this._listenersAttached) {
             this.form.addEventListener('form:submit', this._boundOnSubmit);
@@ -43,6 +44,10 @@ export class IngresoForm extends HTMLElement {
             moneda: values.moneda || 'ARS',
             periodo
         };
+        if (this._editando) { // Spec 006: al editar guarda la ventana
+            this.dispatchEvent(new CustomEvent('ingreso:enviar', { detail: { ...ingreso, id: this._editando.id }, bubbles: true }));
+            return;
+        }
         addIngreso(ingreso).then(id => {
             window.dispatchEvent(new CustomEvent('ingreso:added', { detail: { id, ingreso }, bubbles: true, composed: true }));
             this.dispatchEvent(new CustomEvent('ingreso:saved', { detail: { id, ingreso }, bubbles: true, composed: true }));
@@ -51,21 +56,23 @@ export class IngresoForm extends HTMLElement {
         });
     }
 
-    reset() {
+    reset(ingreso = null) {
         const form = this.querySelector('app-form');
         if (form) {
-            form.fields = this._campos();
-            form.initialValues = { moneda: '' };
-            this._applyMobileFirstLayout(form);
+            this._editando = ingreso;
+            form.submitText = ingreso ? 'Guardar cambios' : 'Agregar ingreso';
+            form.fields = this._campos(ingreso?.moneda);
+            form.initialValues = ingreso || { moneda: '' };
+            ordenarIngresoForm(form);
             form.clearValidationState();
         }
     }
 
-    _campos() {
+    _campos(actual) {
         return [
             { name: 'descripcion', label: 'Descripción', type: 'text', required: true },
             { name: 'monto', label: 'Monto', type: 'number', required: true, min: 0.01 },
-            { name: 'moneda', label: 'Moneda', type: 'select', options: opcionesMoneda(), required: true, placeholder: 'Seleccioná una moneda…' },
+            { name: 'moneda', label: 'Moneda', type: 'select', options: opcionesMoneda(actual), required: true, placeholder: 'Seleccioná una moneda…' },
             { name: 'fecha', label: 'Fecha', type: 'date', required: true },
         ];
     }
@@ -77,24 +84,7 @@ export class IngresoForm extends HTMLElement {
         form.submitText = 'Agregar ingreso';
         form.cancelText = 'Cancelar';
         this.appendChild(form);
-        this._applyMobileFirstLayout(form);
-    }
-
-    _applyMobileFirstLayout(appForm) {
-        const formEl = appForm.querySelector('form');
-        const descripcionField = appForm.querySelector('[data-field-name="descripcion"]');
-        const montoField = appForm.querySelector('[data-field-name="monto"]');
-        const monedaField = appForm.querySelector('[data-field-name="moneda"]');
-        const fechaField = appForm.querySelector('[data-field-name="fecha"]');
-        const submitControls = formEl?.lastElementChild;
-        if (!formEl || !descripcionField || !montoField || !monedaField || !fechaField || !submitControls) return;
-
-        const amountRow = document.createElement('div');
-        amountRow.className = 'row g-2 align-items-start ingreso-monto-row';
-        montoField.className = 'mb-0 col-8 align-self-start';
-        monedaField.className = 'mb-0 col-4 align-self-start';
-        amountRow.append(montoField, monedaField);
-        formEl.replaceChildren(descripcionField, amountRow, fechaField, submitControls);
+        ordenarIngresoForm(form);
     }
 }
 
