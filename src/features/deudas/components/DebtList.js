@@ -4,6 +4,7 @@ import { createIngresoRow } from '../../ingresos/components/IngresoList.js';
 import { createGastoRow } from '../../gastos/components/GastoRow.js';
 import { listGastos } from '../../gastos/gastoRepository.js';
 import { conectarGastos } from '../../gastos/components/gastoAcciones.js';
+import { conectarIngresos } from '../../ingresos/components/ingresoAcciones.js';
 import { filasDelMes } from './filasDelMes.js';
 import { getSelectedMonth } from '../../../shared/MonthFilter.js';
 
@@ -39,6 +40,7 @@ export class DebtList extends HTMLElement {
         window.removeEventListener('data-imported', this._onLoad);
         window.removeEventListener('ingreso:added', this._onLoad);
         this._desconectarGastos();
+        this._desconectarIngresos?.();
     }
 
     addEventListeners() {
@@ -59,6 +61,7 @@ export class DebtList extends HTMLElement {
         window.addEventListener('deuda:deleted', this._onLoad);
         window.addEventListener('data-imported', this._onLoad);
         if (this._includeIngresos) window.addEventListener('ingreso:added', this._onLoad);
+        if (this._includeIngresos) this._desconectarIngresos = conectarIngresos(this, () => this.loadDebts());
         this._desconectarGastos = conectarGastos(this);
     }
 
@@ -118,7 +121,6 @@ export class DebtList extends HTMLElement {
         const tableData = allMontos.map(row => {
             const entry = {
                 ...row,
-                _fmtMoneda: this.fmtMoneda.bind(this),
                 _onDetail: async (monto, opener) => {
                     const detailModal = document.getElementById('debtDetailModal');
                     if (!detailModal) return;
@@ -205,10 +207,6 @@ export class DebtList extends HTMLElement {
             });
             tbody.appendChild(rowItem.element);
         });
-    }
-
-    fmtMoneda(moneda, n) {
-        return new Intl.NumberFormat('es-AR', { style: 'currency', currency: moneda }).format(n);
     }
 
     _emptyText() {
